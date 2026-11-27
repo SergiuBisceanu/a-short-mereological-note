@@ -36,6 +36,23 @@ def records_on(sites):
     return records
 
 
+def check_disjoint_cuts(record, inventory, atoms):
+    """Compare the cut record with atom disjointness and preservation of meets."""
+    extent = {support: frozenset().union(*support) for support in subsets(atoms)}
+    assert set(extent.values()) == inventory
+    every_part_visible = record == inventory
+    disjoint_atom_locations = all(a.isdisjoint(b) for a, b in combinations(atoms, 2))
+
+    # A material meet retains the atoms common to the two supports. Its
+    # location can thus be computed before intersecting the spatial regions.
+    preserves_meets = all(
+        extent[left & right] == left_extent & right_extent
+        for left, left_extent in extent.items()
+        for right, right_extent in extent.items()
+    )
+    assert every_part_visible == disjoint_atom_locations == preserves_meets
+
+
 def check_overlapping_covers(sites, inventory, atoms):
     """Return the least overlap budget at which the covers exhibit every proper part."""
     proper = set(inventory) - {frozenset(), sites}
@@ -78,6 +95,7 @@ def check_regions(sites, records):
         repair_budgets = []
         for inventory in inventories:
             atoms = [p for p in inventory if p and not any(q and q < p for q in inventory)]
+            check_disjoint_cuts(record, inventory, atoms)
             repair_budgets.append(check_overlapping_covers(sites, inventory, atoms))
             for part in inventory:
                 observed_counts[part].add(sum(atom <= part for atom in atoms))
@@ -141,5 +159,7 @@ if __name__ == '__main__':
         total_predictions += predictions
     print(f'Total: {total_inventories} inventories, {total_records} cut records, '
           f'{total_predictions} region classifications and atom-count spectra')
+    print(f'Full visibility by disjoint cuts, disjoint atom locations and preservation '
+          f'of meets are equivalent in all {total_inventories} inventories.')
     print(f'Least covering partners and minimum overlap verified in all {total_inventories} '
           f'inventories; sharp universal repair budgets verified for all {total_records} records.')

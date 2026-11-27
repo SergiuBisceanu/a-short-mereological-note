@@ -1,5 +1,5 @@
 \section{What one shared site buys}
-On three named sites, exactly four inventories give only trivial cuts. One is the simple. In each of the other three, two atoms have a private site apiece and share the remaining site. A third atom would use up all three sites as private sites, leaving no place for any two to meet. Two questions about exact occupation distinguish all four.
+Exactly four inventories on three named sites admit only trivial cuts. One is the simple. In each of the other three, two atoms have a private site apiece and share the remaining site. A third atom would use up all three sites as private sites, leaving no place for any two to meet. Two questions about exact occupation distinguish all four.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}lcc@{}}
@@ -18,7 +18,11 @@ There is another way to detect the hidden parts while keeping the original quest
        E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
                   p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
 \]
-Thus $E(p^*)$ is the least partner of $E(p)$ under inclusion, and $E(p)\cap E(p^*)$ is the unavoidable overlap. For $P$ its least partner is $T$. The single shared site $b$ that defeated the disjoint cut is exactly what their cover requires.
+Consequently $E(p^*)$ is the least covering partner of $E(p)$, and $E(p)\cap E(p^*)$ is the overlap every partner must share with it. For $P$ the least partner is $T$. Their cover requires just the site $b$ that defeated the disjoint cut.
+
+\begin{samepage}
+This locates the role of Gilmore and Leonard's \emph{Overlap} principle \cite[\S3]{gilmore}. In a fixed inventory every part appears on a disjoint cut if and only if distinct atoms have disjoint locations. For disjoint atom locations, taking unions shows that $E(p\wedge r)=E(p)\cap E(r)$ for all parts, so $E(p^*)$ is the spatial complement of $E(p)$. Conversely, if two atoms share a site, every covering partner of the first must contain the second. Their shared site prevents a disjoint cut. The three-site simple satisfies the principle and the compound violates it, although they agree on every cut.\par
+\end{samepage}
 
 \begin{theorem}[How much overlap suffices]\label{th:overlap}
 Let the blocks have sizes $n_C$ in elementary sites, and put $d_C=\max(n_C-2,0)$. Given the cut record, the least uniform bound on the size of an allowed overlap that suffices to determine the whole inventory is $\max_C d_C$. The least bound that guarantees every proper part appears as a side of an observed cover is $\sum_C d_C$.

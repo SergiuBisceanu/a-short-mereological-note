@@ -2,7 +2,9 @@
 
 Sergiu Alexandru Bîsceanu
 
-What can all the cuts of a whole tell us about its parts? On three sites a simple whole and a compound can admit the same cuts. Even then, the cuts can force a part to be indivisible if it exists. The paper proves exactly when cuts determine every part of a finite whole and how much overlap is needed to recover the parts they conceal.
+A cut asks whether both sides are the exact locations of parts. On three sites a simple whole and a compound can give the same answer to every cut. Those answers still force any part occupying exactly two sites to be indivisible.
+
+The paper characterizes which regions must be occupied, which could be occupied, and how many atoms an occupant can have given the complete cut record. Under the stated finite Boolean assumptions, the record determines every part exactly when each minimal nonempty successful side has at most two elementary sites. The final theorem gives the least overlap needed to identify all the parts and the least needed to exhibit each one on a cover.
 
 [Read the paper (PDF)](a-short-mereological-note.pdf) · [LaTeX source](source/A_short_mereological_note.tex) · [Notes on the references](references.html)
 
