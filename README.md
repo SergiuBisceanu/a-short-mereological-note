@@ -2,7 +2,7 @@
 
 Sergiu Alexandru Bîsceanu
 
-What can all the cuts of a whole tell us about the occupant of a chosen region? A cut reports whether both sides are exactly occupied. On three sites those answers can leave open whether a pair has an occupant, yet settle that any such part is indivisible and must share one site with another atom.
+What can all the cuts of a whole tell us about the occupant of a chosen region? A cut reports whether both sides are exactly occupied. On three sites those answers can leave open whether a pair has an occupant, yet settle that any such part is indivisible and must share exactly one site with the only other atom.
 
 For a finite Boolean mereology with distinct exact locations and fusion represented by union, the paper characterizes which regions must or may have an occupant and gives every possible atom count. It then asks whether each material distinction can be witnessed by disjoint neighbourhoods. For a given occupied region, the minimum overlap with its material complement is the number of blocks it takes only partly, across inventories with the same cut record. The final theorem gives the least overlap needed to identify all the parts and the least needed to exhibit every part on a cover.
 

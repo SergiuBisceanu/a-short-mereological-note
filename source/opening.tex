@@ -4,10 +4,12 @@ Consider the two accounts in Figure~\ref{fig:wholes}. In the first, a \emph{simp
 \plate{exact-locations}{Each row shows the full location of one atom. In the compound, both rows meet at $b$.}{fig:wholes}
 Try $\{a,b\}\mid\{c\}$. In the simple, neither side has an exact occupant. In the compound, $P$ fills the first side and nothing fills the second. The cut fails in both accounts, as do the other two nontrivial cuts. What, then, could we know about an occupant of $\{a,b\}$?
 
-Represent the parts by the nonzero elements of a finite Boolean algebra, with the empty region assigned to zero. Each part has a distinct exact location, and fusing parts takes the union of their locations. Then inclusion of occupied regions agrees with parthood. If the region of $p$ lies in that of $r$, fusing $p$ with $r$ leaves $r$'s location unchanged and hence gives $r$. A part occupying $a$ alone would therefore be an atom. Any other atom meeting $a$ would contain it, so every other atom would miss $a$. Together they would occupy $\{b,c\}$, and the cut at $a$ would succeed. This rules out a part at any single site. It also rules out every proper nonzero part of an occupant of $\{a,b\}$.
+Represent the parts by the nonzero elements of a finite Boolean algebra, assigning the empty region to zero. The whole fills all three sites, fusion takes unions, and distinct parts have distinct locations. Each atom must have a site of its own, since removing an atom with no such site would leave the whole's location unchanged. Three sites can support at most three atoms. With three, every site would be private and every cut would succeed.
 
-\smallskip\noindent\textbf{The cuts can leave open whether a pair of sites has an occupant and still tell us that anything occupying it must be indivisible.}\par\smallskip
-There are four accounts of these sites in which all three cuts fail. The table gives Wiseman's four connected minimal covers \cite{wiseman} in terms of the answers we would get if we could ask about one side at a time.
+Now suppose a part fills $\{a,b\}$. The whole is then compound, so it has exactly two atoms and the part is one of them. The other atom must occupy $c$. If it missed the pair altogether, the cut at $\{a,b\}$ would succeed. If it occupied both $a$ and $b$, the first atom would have no site of its own.
+
+\smallskip\noindent\textbf{The cuts leave open whether anything fills the pair. If something does, it is indivisible and shares exactly one of its two sites with the other atom.}\par\smallskip
+Which site do they share? Wiseman lists all four connected minimal covers of three named sites \cite{wiseman}. These are precisely the four inventories in which all three nontrivial cuts fail. The table shows what we would learn if we could ask about one side at a time.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}lcc@{}}
@@ -21,4 +23,4 @@ Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Of the four accounts, two put a part at $\{a,b\}$. For an arbitrary region we shall determine when every compatible inventory gives it an occupant, when some do, and how many atoms that occupant can have (Theorem~\ref{th:inverse}).
+In the two inventories where $\{a,b\}$ has an occupant, the shared site is $a$ in one and $b$ in the other. For an arbitrary region, Theorem~\ref{th:inverse} gives the possible occupants and their atom counts. Proposition~\ref{prop:part} gives the least overlap with the rest of the whole.
