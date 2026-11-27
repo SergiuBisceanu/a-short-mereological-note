@@ -8,7 +8,9 @@ Add one vertex to $X$ for each material atom $\alpha$. Keep the order on $X$, le
     {\uparrow}x\cap E(\alpha)\ne\varnothing
     \quad\Longleftrightarrow\quad x\in E(\alpha).
 \]
-The last step uses that $E(\alpha)$ is closed as well as open. For distinct atoms $\alpha,\beta$, their least neighbourhoods in $I$ meet exactly where their locations do. Thus $\alpha\mathrel{\#_I}\beta$ means $E(\alpha)\cap E(\beta)=\varnothing$. All witnesses here are open in the full space $I$. In Figure~\ref{fig:wholes}, every neighbourhood of $(P,T)$ in $I^2$ contains $(b,b)$. The two projections disagree at $(P,T)$, yet their disagreement fails to persist on any neighbourhood. The atoms remain distinct.
+The last step uses that $E(\alpha)$ is closed as well as open. The least neighbourhoods of distinct atoms $\alpha,\beta$ in $I$ meet exactly where their locations do. Thus $\alpha\mathrel{\#_I}\beta$ means $E(\alpha)\cap E(\beta)=\varnothing$. In the compound of Figure~\ref{fig:lifts}, every neighbourhood of $(P,T)$ in $I^2$ contains $(b,b)$. The projections disagree at $(P,T)$, yet their disagreement persists on no neighbourhood there.
+
+\plate{stable-lifts}{Solid vertices are sites, hollow ones are atoms. A face joins vertices with a common extension. Rings mark the stable lift of $\{a,b\}$. The extra ring around $P$ identifies the atom that lies wholly within the selected region.}{fig:lifts}
 
 \begin{theorem}[The obstruction to a cut]\label{th:incidence}
 Restriction to $X$ identifies $\D_I$ with $\D_X$. For an eligible side $U\in\B_X$, its unique stable lift to $I$ is
@@ -18,12 +20,9 @@ Restriction to $X$ identifies $\D_I$ with $\D_X$. For an eligible side $U\in\B_X
 The cut at $U$ succeeds exactly when $\widehat U$ is decidable in $\Sh(I)$. The vertices lying in neither $\widehat U$ nor its negation are precisely the atoms whose locations meet both sides.
 \end{theorem}
 \begin{proof}
-The maximal profiles $M$ are the same in $X$ and $I$. By Theorem~\ref{th:bridge} a stable open on either space is specified by the same choice of maximal profiles. A vertex $\alpha$ belongs to the lift precisely when all maxima in $E(\alpha)$ lie in $U$. Both sets are clopen, so this is equivalent to $E(\alpha)\subseteq U$. On material vertices this is Dempster's lower inverse image for the set-valued map $\alpha\mapsto E(\alpha)$ \cite[\S1]{dempster}. The stable negation of $\widehat U$ is the lift of $X\setminus U$. The two lifts cover every site, and leave out just the atoms that cross from one side to the other.
-
-By the cut criterion of Section~\ref{sec:inverse}, the lifts cover $I$ exactly when the cut succeeds.
+Every added atom lies below a site, so $I$ and $X$ have the same maximal profiles. By Theorem~\ref{th:bridge}, choosing the same maxima identifies their stable opens. The lift contains $\alpha$ precisely when all maxima in $E(\alpha)$ lie in $U$. Both sets are clopen, so this says $E(\alpha)\subseteq U$, the condition for Dempster's lower inverse image \cite[\S1]{dempster}. The negation of $\widehat U$ lifts $X\setminus U$. Between them the lifts cover every site and miss just the atoms crossing the cut. By Section~\ref{sec:inverse}, the cut succeeds exactly when there are none.
 \end{proof}
 
-\plate{stable-lifts}{Solid vertices are sites, hollow ones are atoms. A face joins vertices with a common extension. Rings mark the stable lift of $\{a,b\}$. The extra ring around $P$ on the right tells us which atom lies wholly within the selected region.}{fig:lifts}
 In Figure~\ref{fig:lifts} both spaces have one component and three facets, hence two decidable and eight stable propositions. The lift of $\{a,b\}$ holds at $P$ in the compound and at no atom in the simple. Suppose we learn, for each eligible region, just whether its lift holds at \emph{some} material vertex. This asks whether the region wholly contains a nonzero part. With the atom locations as edges of a hypergraph, it is the edge-detection query of Angluin and Chen \cite[\S1]{angluin}. The minimal regions giving a positive answer are precisely the atom locations, since distinct atoms have incomparable locations. Their unions recover every part.
 
 Restriction also identifies the Booleanizations of $\Sh(I)$ and $\Sh(X)$. In either space the maximal profiles in an open $V$ form a double-negation cover of $V$. A double-negation sheaf thus has sections $\prod_{m\in M\cap V}S_m$ there, for one set $S_m$ at each maximum. Both Booleanizations are equivalent to $\Set^M$. The extra ring at $P$ in Figure~\ref{fig:lifts} is lost under this identification.
