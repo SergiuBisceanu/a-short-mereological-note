@@ -1,12 +1,24 @@
-A whole has a property here that it lacks over there. Does that give me two parts of the whole? Reading Evans on vague identity brought me to this question \cite[p.~208]{evans}. His inference uses the indiscernibility of identicals. A difference of properties distinguishes the things that have them. Here I can distinguish two places. Whether a part occupies either place exactly is a further question.
+Pick two of the three sites $a,b,c$. Could a part of the whole occupy exactly that pair? Suppose that for every division of the sites into two complementary regions we know whether each nonempty side is the exact location of a part. This is one yes or no for the two sides together. Call such a test a \emph{cut}.
 
-Give the whole three places, or \emph{sites}, $a,b,c$, and let any subset count as a region. A \emph{cut} assigns each site to one of two sides. We ask whether a part of the original whole occupies each nonempty side \emph{exactly}. Cutting in this sense is a test one can make without breaking the thing. A part that occupies $a,b$ is present at $b$, though $b$ alone is too small to be its location.
+Consider the two accounts in Figure~\ref{fig:wholes}. In the first, a \emph{simple} whole occupies all three sites and has no proper parts. In the second, the whole has two \emph{atoms}, parts which are themselves simple. The atom $P$ occupies $a,b$ and $T$ occupies $b,c$. Each has a site of its own, and they share $b$ without sharing a part. Varzi uses an extended simple to ask how far a region's structure must be mirrored by its occupant \cite[\S3.3.2]{varzi}. Leonard describes just this pattern of partial interpenetration for two simples \cite[\S3.1]{leonard}.
+\plate{exact-locations}{Each row shows the full location of one atom. In the compound, both rows meet at $b$.}{fig:wholes}
+Try $\{a,b\}\mid\{c\}$. In the simple, neither side has an exact occupant. In the compound, $P$ fills the first side and nothing fills the second. The cut fails in both accounts, as do the other two nontrivial cuts. What, then, could we know about an occupant of $\{a,b\}$?
 
-Consider two accounts. In the first, a \emph{simple} whole occupies all three sites and has no proper parts. In the second, the whole is made of two \emph{atoms}, parts which are themselves simple. The atom $P$ occupies $a,b$ and the atom $T$ occupies $b,c$. They share a place, though they have no part in common.
-\plate{exact-locations}{A dot marks a site occupied by the atom on that row. Each diagram gives a complete account of the same three sites.}{fig:wholes}
-Try the cut $\{a,b\}\mid\{c\}$. In the simple, neither side has an exact occupant. In the compound, $P$ fills the first side and nothing fills the second. The record gives a single answer for the pair of sides. In both cases that answer is no. The other two divisions fail as well.
+Represent the parts by the nonzero elements of a finite Boolean algebra, with the empty region assigned to zero. Each part has a distinct exact location, and fusing parts takes the union of their locations. Then inclusion of occupied regions agrees with parthood. If the region of $p$ lies in that of $r$, fusing $p$ with $r$ leaves $r$'s location unchanged and hence gives $r$. A part occupying $a$ alone would therefore be an atom. Any other atom meeting $a$ would contain it, so every other atom would miss $a$. Together they would occupy $\{b,c\}$, and the cut at $a$ would succeed. This rules out a part at any single site. It also rules out every proper nonzero part of an occupant of $\{a,b\}$.
 
-Suppose now that the parts form a finite classical mereology. Each part has one exact location, distinct parts have distinct locations, and joining parts takes the union of their locations. Parthood then agrees with inclusion among occupied regions. If a part occupied $b$ alone, it would be an atom. Any other atom meeting $b$ would contain it, which distinct atoms cannot do. All the remaining atoms would together occupy $a,c$ exactly, and the cut at $b$ would succeed. The same argument excludes an occupant at any single site. A proper part of a two-site occupant would have to occupy one of those singletons.
-
-\smallskip\noindent\textbf{Even if no cut divides three sites into two exactly occupied sides, the whole may have smaller parts. Any part occupying exactly two of those sites must be indivisible.}\par\smallskip
-Varzi asks when the structure of a region must be mirrored by its occupant and uses an extended simple to show what is at stake \cite[\S3.3.2]{varzi}. Our question runs backwards. Fix the space and keep only the success or failure of each cut. We characterize which regions must have occupants, which can have them, and how many atoms each could contain (Theorem~\ref{th:inverse}). Three sites give the first failure of unique reconstruction. Every larger block where uniqueness fails admits the same two rival accounts, with groups of sites in place of $a,b,c$ (Corollary~\ref{cor:threshold}).
+\smallskip\noindent\textbf{The cuts can leave open whether a pair of sites has an occupant and still tell us that anything occupying it must be indivisible.}\par\smallskip
+There are four accounts of these sites in which all three cuts fail. The table gives Wiseman's four connected minimal covers \cite{wiseman} in terms of the answers we would get if we could ask about one side at a time.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& \multicolumn{2}{c}{Does a part occupy exactly $\{b,c\}$?}\\
+\cmidrule(lr){2-3}
+Exactly $\{a,b\}$? & No & Yes\\
+\midrule
+No & Simple & Two atoms meet at $c$\\
+Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the four accounts, two put a part at $\{a,b\}$. For an arbitrary region we shall determine when every compatible inventory gives it an occupant, when some do, and how many atoms that occupant can have (Theorem~\ref{th:inverse}).

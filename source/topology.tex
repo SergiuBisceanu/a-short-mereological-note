@@ -1,35 +1,35 @@
-\section{From a difference of places to a cut}\label{sec:topology}
-Mormann asks the converse Leibnizian question. Given two distinct places, which properties distinguish them? Take the open sets of a space $X$ as the available positive tests. Distinct places differ on some such test precisely when $X$ is $T_0$. In a Hausdorff space they admit disjoint positive witnesses \cite[Prop.~5.7, Thm.~5.11]{mormann}.
+\section{What counts as a witness to difference}\label{sec:topology}
+Reading Evans led me to ask what follows when a whole has a property here that it lacks there. Evans infers inequality by the indiscernibility of identicals. His final step to definite inequality requires further modal assumptions \cite[p.~208]{evans}. Here the places already differ. The question is what could witness that difference, and what the witness would tell us about their occupants.
 
-The distinction can be stated in terms of equality. Write $\Delta_X=\{(x,x):x\in X\}$. For continuous readings $f,g:Y\to X$, their disagreement set is
+Take the open sets of $X$ as positive tests. Write $x\mathrel{\#_X}y$ if disjoint open neighbourhoods witness the difference between $x$ and $y$. Mormann gives the Leibnizian reading of $T_0$ and $T_2$. Distinct points need only differ on some test for $T_0$. Hausdorff separation requires a pair of disjoint witnesses \cite[Prop.~5.7, Thm.~5.11]{mormann}.
+
+To see what disjoint witnesses give us as observations vary, let $f,g:S\to X$ be continuous readings, and let $\Box$ mean that a claim holds throughout some neighbourhood of the current parameter. At each $s\in S$ consider the principle
 \[
-     \{y:f(y)\ne g(y)\}=(f,g)^{-1}\bigl((X\times X)\setminus\Delta_X\bigr).
+                   f(s)\ne g(s)\ \Longrightarrow\ s\in\operatorname{int}_S\{t\in S:f(t)\ne g(t)\}. \tag{Stab}
 \]
-A closed diagonal therefore makes disagreement open for all $Y,f,g$. Conversely, taking $f,g$ to be the two projections shows that openness of every disagreement set forces the diagonal to be closed. An open rectangle misses the diagonal exactly when its two factors are disjoint. This is the Hausdorff criterion \cite{stacksHausdorff}. To use two open witnesses as the sides of a cut, we must also cover the space. Each side must then be both open and closed, or \emph{clopen}. Such a side is \emph{eligible}. Its exact occupation is a separate condition.
+In modal notation this is $f\ne g\Rightarrow\Box(f\ne g)$, read pointwise. For all $S,f,g$, (Stab) holds exactly when $X$ is Hausdorff. Indeed, disagreement is the inverse image of the complement of the diagonal $\Delta_X$ under $(f,g)$. The two projections from $X^2$ test that complement itself. Its openness says precisely that each unequal pair lies in an open rectangle missing the diagonal, or equivalently that $x\ne y$ implies $x\mathrel{\#_X}y$ \cite{stacksHausdorff}.
 
 \smallskip\noindent\begin{minipage}{\linewidth}\small
-\renewcommand{\arraystretch}{1.22}
+\renewcommand{\arraystretch}{1.17}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
-Condition & What it gives & Consequence for cuts\\
+Condition & Available witnesses & Consequence for cuts\\
 \midrule
-$T_0$ & Each distinct pair differs on some open test. & Its complement can fail to be open.\\
-$T_1$ & Every singleton is closed. & At finite size, every region is eligible.\\
-Hausdorff ($T_2$) & Each pair has disjoint open neighbourhoods. & A connected interval admits no cut with two nonempty eligible sides.\\
-$T_{2\frac12}$ through $T_6$ & Successively stronger conditions on separating points and closed sets. & Even $[0,1]$ satisfies $T_6$ and has only two clopens.\\
-Totally separated & Each pair differs on a clopen test. & Each pair can be assigned opposite sides.\\
+$T_0$ & Some open distinguishes each distinct pair. & Its complement can fail to be open.\\
+$T_1$ & Either point has an open excluding the other. & At finite size every subset is clopen.\\
+Hausdorff ($T_2$) & Distinct points have disjoint open witnesses. & The two witnesses can leave sites uncovered.\\
+$T_{2\frac12}$ through $T_6$ & Successively stronger separation conditions. & Even $[0,1]$ has only the two trivial clopens.\\
+Totally separated & A clopen distinguishes each pair. & Each pair can be assigned opposite sides.\\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Separation conditions and the divisions they permit. From $T_3$ upwards we use the Hausdorff conventions \cite{steen}.}
+\captionof{table}{Separation and eligible cuts. From $T_3$ upwards we use the Hausdorff conventions \cite{steen}.}
 \end{minipage}\par\medskip
 
-The sheaf topos $\Sh(X)$ remembers exactly these open tests. In $\Sh(X)$ the open $U$ is the subsheaf of the terminal sheaf $1$ with a section over $V$ exactly when $V\subseteq U$. Every subobject of $1$ has this form. Hence $\mathcal O(X)\cong\Sub_{\Sh(X)}(1)$. The order on these subobjects is implication \cite{maclane}. In Paasch's treatment subobjects serve as generalized parts \cite[\S13]{paasch}. Here they give us the regions we can test. Under the \emph{Arbitrary Partition} principle of Casati and Varzi, a part exactly occupies every subregion its whole pervades \cite[\S4.1, (P.10)]{calosi}. Every eligible cut would then succeed.
+To form a cut, disjoint open witnesses must together cover $X$. Each is then \emph{clopen}. Both accounts in Figure~\ref{fig:wholes} use the same discrete space. Every distinct pair has disjoint witnesses and every subset is clopen. They still disagree about the occupant of $\{a,b\}$. The extra assumption that every pervaded subregion has an exact occupant is Casati and Varzi's \emph{Arbitrary Partition} principle \cite[\S4.1, (P.10)]{calosi}.
 
-A proposition $U$ is \emph{decidable} when $U$ and $\neg U$ cover $X$ and \emph{stable} when $\neg\neg U=U$. Here $\neg U=\operatorname{int}(X\setminus U)$. The \emph{logical (space)invariant} is the inclusion of Boolean algebras
+In the sheaf topos $\Sh(X)$ the open sets are precisely the subobjects of the terminal object $1$ \cite{maclane}. Paasch considers subobjects as generalized parts \cite[\S13]{paasch}. Here they describe the regions available for testing. A proposition $U$ is \emph{decidable} if $U$ and $\neg U$ cover $X$, and \emph{stable under double negation} if $\neg\neg U=U$, where $\neg U=\operatorname{int}(X\setminus U)$. Here stability means that double negation leaves the proposition fixed. In (Stab) it meant that an inequality persists locally. The \emph{logical (space)invariant} is the inclusion of Boolean algebras
 \[
  \B_X=\Clop(X)\ \hookrightarrow\ \D_X=\RO(X),
  \qquad \RO(X)=\{U:\operatorname{int}\overline U=U\}.
 \]
-The join of two stable regions is $U\vee_{\D_X}V=\neg\neg(U\cup V)$. In topos notation the same inclusion is $\Gamma(1+1)\hookrightarrow\Gamma(\Omega_{\neg\neg})$, with $\Gamma$ denoting global sections and $\Omega_{\neg\neg}$ the classifier of stable propositions.
-
-The diagonal test itself makes sense without points. In the product locale, its open exterior is generated by the rectangles $u\times v$ with $u\wedge v=0$. Johnstone explains how closedness of this diagonal can diverge from Hausdorff separation of points \cite[\S4]{johnstonePointless}. At finite size the points let us calculate the closure explicitly.
+The join of $U,V$ in $\D_X$ is $\neg\neg(U\cup V)$. In topos notation the inclusion is $\Gamma(1+1)\hookrightarrow\Gamma(\Omega_{\neg\neg})$, with $\Gamma$ denoting global sections and $\Omega_{\neg\neg}$ classifying stable propositions. The diagonal test also makes sense without points. Its open exterior in the product locale is generated by rectangles $u\times v$ with $u\wedge v=0$. Johnstone explains how closedness of the localic diagonal can diverge from Hausdorff separation of points \cite[\S4]{johnstonePointless}.

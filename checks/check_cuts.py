@@ -7,7 +7,7 @@ occupancy and cut answers below come directly from the unions of its atoms.
 from collections import defaultdict
 from math import prod
 
-from itertools import combinations
+from itertools import combinations, product
 
 
 def subsets(items):
@@ -51,10 +51,11 @@ def check_disjoint_cuts(record, inventory, atoms):
         for right, right_extent in extent.items()
     )
     assert every_part_visible == disjoint_atom_locations == preserves_meets
+    return disjoint_atom_locations
 
 
 def check_overlapping_covers(sites, inventory, atoms):
-    """Return the least overlap budget at which the covers exhibit every proper part."""
+    """Return the exhibition budget and the least cost of exhibiting each proper part."""
     proper = set(inventory) - {frozenset(), sites}
     partners = defaultdict(set)
     sides_by_overlap = [set() for _ in range(len(sites) + 1)]
@@ -78,7 +79,7 @@ def check_overlapping_covers(sites, inventory, atoms):
         seen.update(new_sides)
         assert seen == {r for r, cost in first_appearance.items() if cost <= budget}
         if seen == proper:
-            return budget
+            return budget, first_appearance
     raise AssertionError('The unrestricted covers failed to exhibit a proper part')
 
 
@@ -93,13 +94,30 @@ def check_regions(sites, records):
         assert (len(inventories) == 1) == all(len(block) <= 2 for block in blocks)
         observed_counts = defaultdict(set)
         repair_budgets = []
+        separated_inventories = []
+        minimum_overlap = {}
         for inventory in inventories:
             atoms = [p for p in inventory if p and not any(q and q < p for q in inventory)]
-            check_disjoint_cuts(record, inventory, atoms)
-            repair_budgets.append(check_overlapping_covers(sites, inventory, atoms))
+            if check_disjoint_cuts(record, inventory, atoms):
+                separated_inventories.append(inventory)
+            budget, first_appearance = check_overlapping_covers(sites, inventory, atoms)
+            repair_budgets.append(budget)
+            for part, cost in first_appearance.items():
+                separated_from_complement = all(
+                    inside.isdisjoint(outside)
+                    for inside in atoms if inside <= part
+                    for outside in atoms if not outside <= part
+                )
+                assert separated_from_complement == (cost == 0) == (part in record)
+                minimum_overlap[part] = min(cost, minimum_overlap.get(part, cost))
             for part in inventory:
                 observed_counts[part].add(sum(atom <= part for atom in atoms))
+        assert separated_inventories == [record]
+        assert (len(separated_inventories) == len(inventories)) == all(
+            len(block) <= 2 for block in blocks
+        )
         assert max(repair_budgets) == sum(max(0, len(b) - 2) for b in blocks)
+        assert set(minimum_overlap) == possible - {frozenset(), sites}
         for region in regions:
             sections = [region & block for block in blocks]
             whole_blocks = all(not s or s == b for s, b in zip(sections, blocks))
@@ -110,10 +128,25 @@ def check_regions(sites, records):
             nonsingle = sum(len(s) >= 2 for s in sections)
             predicted = set() if singleton_slice else set(range(touched, len(region) - nonsingle + 1))
             assert observed_counts[region] == predicted, (sites, record, region)
+            if region in minimum_overlap:
+                partial_blocks = sum(bool(s) and s != b for s, b in zip(sections, blocks))
+                assert minimum_overlap[region] == partial_blocks, (sites, record, region)
         assert len(forced) == 2 ** len(blocks)
         assert len(possible) == prod(
             2 if len(b) == 1 else 2 ** len(b) - len(b) for b in blocks
         )
+
+
+def check_two_partial_blocks():
+    """Six sites first allow an occupant to take only part of two different blocks."""
+    left, right = frozenset('abc'), frozenset('def')
+    sites = left | right
+    record = frozenset((frozenset(), left, right, sites))
+    local = [records_on(block)[frozenset((frozenset(), block))] for block in (left, right)]
+    inventories = [frozenset(a | b for a in first for b in second)
+                   for first, second in product(*local)]
+    assert len(set(inventories)) == 16
+    check_regions(sites, {record: inventories})
 
 
 def check_two_questions(sites, records):
@@ -157,9 +190,12 @@ if __name__ == '__main__':
         total_inventories += inventory_count
         total_records += len(records)
         total_predictions += predictions
+    check_two_partial_blocks()
     print(f'Total: {total_inventories} inventories, {total_records} cut records, '
           f'{total_predictions} region classifications and atom-count spectra')
     print(f'Full visibility by disjoint cuts, disjoint atom locations and preservation '
           f'of meets are equivalent in all {total_inventories} inventories.')
     print(f'Least covering partners and minimum overlap verified in all {total_inventories} '
           f'inventories; sharp universal repair budgets verified for all {total_records} records.')
+    print('Per-region minimum overlap and the separation criterion verified for every record, '
+          'including the 16 inventories on two three-site blocks.')

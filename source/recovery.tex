@@ -1,28 +1,21 @@
 \section{What one shared site buys}
-Exactly four inventories on three named sites admit only trivial cuts. One is the simple. In each of the other three, two atoms have a private site apiece and share the remaining site. A third atom would use up all three sites as private sites, leaving no place for any two to meet. Two questions about exact occupation distinguish all four.
-\begin{center}\small
-\renewcommand{\arraystretch}{1.16}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-& \multicolumn{2}{c}{Does a part occupy exactly $\{b,c\}$?}\\
-\cmidrule(lr){2-3}
-Exactly $\{a,b\}$? & No & Yes\\
-\midrule
-No & Simple & Two atoms meet at $c$\\
-Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
-\bottomrule
-\end{tabular}
-\end{center}
-There is another way to detect the hidden parts while keeping the original question about \emph{both} sides. Allow the two regions to meet, provided they still cover the whole, and record which pairs are exactly occupied on both sides. Use proper nonempty regions throughout, since pairing a region with the whole would ask directly whether it was occupied. Write $p^*$ for the material complement of a proper nonzero part $p$. A part $r$ supplies a covering partner precisely when
+In the compound of Figure~\ref{fig:wholes}, $P$ fills $\{a,b\}$ exactly. How much overlap must we allow before $P$ can appear on one side of a division? Allow the two regions to meet, provided they still cover the whole, and record which pairs are exactly occupied on both sides. Use proper nonempty regions throughout, since pairing a region with the whole would ask directly whether it was occupied. Write $p^*$ for the material complement of a proper nonzero part $p$. A part $r$ supplies a covering partner precisely when
 \[
        E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
                   p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
 \]
 Consequently $E(p^*)$ is the least covering partner of $E(p)$, and $E(p)\cap E(p^*)$ is the overlap every partner must share with it. For $P$ the least partner is $T$. Their cover requires just the site $b$ that defeated the disjoint cut.
 
-\begin{samepage}
-This locates the role of Gilmore and Leonard's \emph{Overlap} principle \cite[\S3]{gilmore}. In a fixed inventory every part appears on a disjoint cut if and only if distinct atoms have disjoint locations. For disjoint atom locations, taking unions shows that $E(p\wedge r)=E(p)\cap E(r)$ for all parts, so $E(p^*)$ is the spatial complement of $E(p)$. Conversely, if two atoms share a site, every covering partner of the first must contain the second. Their shared site prevents a disjoint cut. The three-site simple satisfies the principle and the compound violates it, although they agree on every cut.\par
-\end{samepage}
+\begin{proposition}[Separation at a given part]\label{prop:part}
+Let $p$ be a proper nonzero part at $U$. Its cut succeeds if and only if every atom of $p$ is apart in $I$ from every atom of $p^*$. Among inventories with the given cut record and an occupant at $U$, the least possible number of elementary sites shared by that occupant and its material complement is the number of blocks that $U$ meets only partly.
+\end{proposition}
+\begin{proof}
+The shared sites form $E(p)\cap E(p^*)$. Each belongs to the location of an atom of $p$ and of an atom of $p^*$, so this intersection is empty exactly when all those atom pairs are apart in $I$. Since $E(p^*)$ is the least covering partner, emptiness is equivalent to success. In each block that $U$ meets partly some selected atom meets an unselected one, as in Theorem~\ref{th:inverse}. Its construction with one reserved site per partial block attains the bound. On a whole block all atoms belong to the same side.
+\end{proof}
+
+Return to $U=\{a,b\}$. If $U$ has an occupant, the cuts tell us that it is an atom and that a second atom must share one of its sites. Exactly one is shared, since the occupant has a private site. The cut record alone cannot tell us whether the shared site is $a$ or $b$.
+
+Requiring stable separation for every pair of distinct atoms in $I$ has a precise cost. Their locations must be disjoint, and then $E(p\wedge r)=E(p)\cap E(r)$ for all parts $p,r$. This gives the \emph{Overlap} principle \cite[\S3]{gilmore}. Each block then consists of a single atom location. Thus every record has exactly one such inventory up to part names, with one atom per block. By Corollary~\ref{cor:threshold} the record itself forces this choice exactly when every block has at most two sites.
 
 \begin{theorem}[How much overlap suffices]\label{th:overlap}
 Let the blocks have sizes $n_C$ in elementary sites, and put $d_C=\max(n_C-2,0)$. Given the cut record, the least uniform bound on the size of an allowed overlap that suffices to determine the whole inventory is $\max_C d_C$. The least bound that guarantees every proper part appears as a side of an observed cover is $\sum_C d_C$.
