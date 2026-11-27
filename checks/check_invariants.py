@@ -74,6 +74,13 @@ class ProfileSpace:
         assert all(right[left[u]] == neg[neg[u]] for u in opens)
         assert self.clopens == {union(chosen) for chosen in subsets(blocks)}
 
+        # Identify the Boolean inclusion itself: q^{-1} takes each choice
+        # of components to all facets lying in those components.
+        for chosen in subsets(blocks):
+            region = union(chosen)
+            preimage = frozenset(f for f in self.facets if f <= region)
+            assert left[region] == preimage and right[preimage] == region
+
         proper = self.stable - {self.sites}
         coatoms = {a for a in proper if not any(a < b for b in proper)}
         assert self.facets == {self.sites - a for a in coatoms}
@@ -176,12 +183,20 @@ def check_three_sites():
     assert tests.facets == {sites}
     assert (len(discrete.clopens), len(discrete.stable)) == (8, 8)
     assert discrete.facets == {frozenset({s}) for s in sites}
-    for atoms, expected in [((sites,), (4, 3, 0)),
-                            ((frozenset({0, 1}), frozenset({1, 2})), (5, 5, 1))]:
+    chosen_sites = frozenset({0, 1})
+    for atoms, expected, expected_lift in [
+        ((sites,), (4, 3, 0), chosen_sites),
+        ((chosen_sites, frozenset({1, 2})), (5, 5, 1), chosen_sites | {3}),
+    ]:
         model = check_incidence(discrete, atoms, {union(a) for a in subsets(atoms)})
         assert (len(model.clopens), len(model.stable)) == (2, 8)
         by_size = Counter(map(len, model.faces))
         assert tuple(by_size[k] for k in (1, 2, 3)) == expected
+        # Figure 3 numbers a,b,c as 0,1,2 and the first atom as 3.
+        # Selecting the facets at a,b yields the stable choice 110.
+        facets_ab = frozenset(f for f in model.facets if f & chosen_sites)
+        assert model.decode(facets_ab) == expected_lift
+        assert expected_lift in model.stable and expected_lift not in model.clopens
 
 
 if __name__ == "__main__":

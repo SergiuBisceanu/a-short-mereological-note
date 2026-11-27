@@ -1,14 +1,16 @@
 \section{Where a cut fails}\label{sec:incidence}
-Once an inventory $E$ is given, which atoms obstruct a cut? Adjoin its atoms to the profiles of $X$. Keep the order on $X$, leave distinct atoms incomparable, and put $\alpha<x$ exactly when $x\in E(\alpha)$. The original $X$ is a dense open in this \emph{incidence space} $I$. For $x\in X$ the diagonal closure now records occupancy, since
+Adjoin the atoms of a given inventory to the profiles of $X$. Keep the old order, leave distinct atoms incomparable, and put $\alpha<x$ exactly when $x\in E(\alpha)$. In this \emph{incidence space} $I$, the original $X$ is a dense open. For $x\in X$,
 \[
-    (\alpha,x)\in H_I
-    \quad\Longleftrightarrow\quad
-    {\uparrow}x\cap E(\alpha)\ne\varnothing
-    \quad\Longleftrightarrow\quad x\in E(\alpha).
+ (\alpha,x)\in H_I\quad\Longleftrightarrow\quad {\uparrow}x\cap E(\alpha)\ne\varnothing
+ \quad\Longleftrightarrow\quad x\in E(\alpha),
 \]
-The last step uses that $E(\alpha)$ is clopen. Distinct atoms have disjoint open witnesses in $I$ exactly when their locations are disjoint. In Figure~\ref{fig:diagonal}, $P$ and $T$ both occupy $b$. Even their least product neighbourhood contains $(b,b)$, so their inequality has no disjoint witnesses. The shared site explains that entry in the diagonal closure.
+since $E(\alpha)$ is clopen. Two atoms have disjoint open witnesses exactly when their locations are disjoint. In Figure~\ref{fig:diagonal} every neighbourhood of $(P,T)$ contains $(b,b)$ because both atoms occupy $b$.
 
-\plate{stable-lifts}{Solid vertices are sites, hollow ones are atoms. A face joins vertices with a common extension. The rings mark the stable lift of $\{a,b\}$, which includes $P$ in the compound.}{fig:lifts}
+Over discrete sites each facet consists of one site and the atoms there. Facets meet exactly when their sites share an atom, so components are cut blocks. The map $\Phi(\CoINV[I])$ takes a set of blocks to its union. With the sites named, its image in $\Pow(X)$ is exactly the set of successful sides.
+
+\plate{stable-lifts}{The two complexes $\CoINV[I]$. Solid vertices are sites, hollow vertices are atoms. The facets at $a,b,c$ are three edges in the simple, two edges and a triangle in the compound. Rings mark the truth set of $110$.}{fig:lifts}
+
+Both complexes in Figure~\ref{fig:lifts} have one component, so $\LoINV[I]$ takes one bit $d$ to $(d,d,d)$. Of eight stable choices only $000$ and $111$ are decidable. Choosing the facets at $a,b$ gives $110$. Its truth set is $\{a,b\}$ in the simple and $\{a,b,P\}$ in the compound. Every facet through $P$ was chosen, while $w$ also lies in the facet at $c$. The cut fails in both, yet only the compound has an atom at the pair.
 
 \begin{theorem}[The obstruction to a cut]\label{th:incidence}
 Restriction to $X$ identifies $\D_I$ with $\D_X$. For an eligible side $U\in\B_X$, its unique stable lift to $I$ is
@@ -18,9 +20,7 @@ Restriction to $X$ identifies $\D_I$ with $\D_X$. For an eligible side $U\in\B_X
 The cut at $U$ succeeds exactly when $\widehat U$ is decidable in $\Sh(I)$. The vertices lying in neither $\widehat U$ nor its negation are precisely the atoms whose locations meet both sides.
 \end{theorem}
 \begin{proof}
-Every atom lies below a profile of $X$, so $I$ and $X$ have the same maxima. Theorem~\ref{th:bridge} identifies their stable opens. The lift contains $\alpha$ precisely when all maxima in $E(\alpha)$ lie in $U$. Both sets are clopen, so this says $E(\alpha)\subseteq U$, Dempster's lower inverse image condition \cite[\S1]{dempster}. The negation of $\widehat U$ lifts $X\setminus U$. The two lifts cover $X$ and miss just the atoms crossing the cut. By Section~\ref{sec:inverse}, the cut succeeds exactly when there are none.
+Every atom lies below a profile, so $I$ and $X$ have the same maxima and hence the same stable choices by Theorem~\ref{th:bridge}. The lift contains $\alpha$ iff all maxima of $E(\alpha)$ belong to $U$. Both regions are clopen, so this is exactly $E(\alpha)\subseteq U$, Dempster's lower inverse image condition \cite[\S1]{dempster}. The negation lifts $X\setminus U$. Together the lifts cover $X$ and omit exactly the atoms crossing the cut, giving the criterion of Section~\ref{sec:inverse}.
 \end{proof}
 
-Both spaces in Figure~\ref{fig:lifts} have one component and three facets, hence two decidable and eight stable propositions. Only in the compound does the lift of $\{a,b\}$ hold at an atom. Asking for each region whether its lift contains an atom is the edge-detection query of Angluin and Chen, with atom locations as hyperedges \cite[\S1]{angluin}. The inclusion-minimal positive regions are the atom locations, since these are pairwise incomparable. Their unions recover every part.
-
-Restriction also identifies the Booleanizations. In either space the maximal profiles in an open $V$ form a double-negation cover of $V$. A double-negation sheaf has sections $\prod_{m\in M\cap V}S_m$ there, one set $S_m$ per maximum in $M$. Both Booleanizations are thus equivalent to $\Set^M$. The extra ring at $P$ disappears under this identification.
+For each eligible $U$, asking whether its lift contains an atom is the edge-detection query of Angluin and Chen \cite[\S1]{angluin}. The minimal positive regions are the pairwise incomparable atom locations. Their unions recover every part. Both Booleanizations are equivalent to $\Set^M$ for the same set $M$ of maximal profiles. The maxima in each open cover it for double negation, so sections of a double-negation sheaf over it are products of its stalks at the maxima there.
