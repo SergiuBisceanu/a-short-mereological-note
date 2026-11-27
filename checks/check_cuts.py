@@ -36,6 +36,11 @@ def records_on(sites):
     return records
 
 
+def omission_answers(sites, inventory):
+    """Can any nonzero part fit entirely outside the omitted site?"""
+    return {s: any(s not in part for part in inventory if part) for s in sites}
+
+
 def check_disjoint_cuts(record, inventory, atoms):
     """Compare the cut record with atom disjointness and preservation of meets."""
     extent = {support: frozenset().union(*support) for support in subsets(atoms)}
@@ -98,6 +103,8 @@ def check_regions(sites, records):
         minimum_overlap = {}
         for inventory in inventories:
             atoms = [p for p in inventory if p and not any(q and q < p for q in inventory)]
+            omitted = omission_answers(sites, inventory)
+            assert {s for s, yes in omitted.items() if not yes} == frozenset.intersection(*atoms)
             if check_disjoint_cuts(record, inventory, atoms):
                 separated_inventories.append(inventory)
             budget, first_appearance = check_overlapping_covers(sites, inventory, atoms)
@@ -164,15 +171,30 @@ def check_two_questions(sites, records):
             common = frozenset.intersection(*proper)
             assert len(common) == 1
             description = next(iter(common))
-        observed[description] = ab in inventory, bc in inventory
+        answers = omission_answers(sites, inventory)
+        observed[description] = answers['c'], answers['a']
+        assert observed[description] == (ab in inventory, bc in inventory)
     expected = {
         'simple': (False, False),
         'a': (True, False),
         'b': (True, True),
         'c': (False, True),
     }
-    assert len(inventories) == 4 and observed == expected
-    print('Two exact-location questions on three sites:', observed)
+    assert observed == expected
+    # One yes/no question has at most two outcomes. These two realize all four.
+    assert 2 < len(inventories) == len(set(observed.values())) == 4
+    print('Two anonymous pair tests on three sites:', expected)
+
+
+def check_same_omissions(sites, records):
+    """Two or three atoms can give identical cut records and all four omission bits."""
+    one_block = records[frozenset((frozenset(), sites))]
+    for atom_names in [('ab', 'bcd'), ('ab', 'bc', 'bd')]:
+        atoms = tuple(map(frozenset, atom_names))
+        inventory = frozenset(frozenset().union(*family) for family in subsets(atoms))
+        assert len(inventory) == 2 ** len(atoms)
+        assert inventory in one_block
+        assert omission_answers(sites, inventory) == {'a': True, 'b': False, 'c': True, 'd': True}
 
 
 if __name__ == '__main__':
@@ -183,6 +205,8 @@ if __name__ == '__main__':
         check_regions(sites, records)
         if n == 3:
             check_two_questions(sites, records)
+        if n == 4:
+            check_same_omissions(sites, records)
         inventory_count = sum(map(len, records.values()))
         predictions = len(records) * 2 ** n
         print(f'{n} sites: {inventory_count} inventories, {len(records)} cut records, '
@@ -193,6 +217,8 @@ if __name__ == '__main__':
     check_two_partial_blocks()
     print(f'Total: {total_inventories} inventories, {total_records} cut records, '
           f'{total_predictions} region classifications and atom-count spectra')
+    print('Anonymous omission tests recover the sites common to all atoms in every inventory. '
+          'The four-site example has the same answers with two and with three atoms.')
     print(f'Full visibility by disjoint cuts, disjoint atom locations and preservation '
           f'of meets are equivalent in all {total_inventories} inventories.')
     print(f'Least covering partners and minimum overlap verified in all {total_inventories} '

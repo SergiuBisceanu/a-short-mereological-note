@@ -14,22 +14,22 @@ Let $q_K:\fac(K)\to\pi_0 K$ send each facet of a finite complex $K$ to its compo
  \boxed{\LoINV[X]\ \cong\ \Phi(\CoINV[X])},\qquad
  \Phi(K):=\bigl(\Pow(\pi_0 K)\xrightarrow{\,q_K^{-1}\,}\Pow(\fac(K))\bigr).
 \]
-Stable propositions choose facets, decidable ones whole components. The inclusion remembers exactly the multiset of facet counts per component. Facet sizes and intersections can vary. To recover them, evaluate each coatom $u$ (a maximal proper stable proposition) on the same set of profiles $X$. If $|u|_X$ is its truth set, then
+Stable propositions choose facets, decidable ones whole components. Up to isomorphism the inclusion records exactly the multiset of facet counts per component. Suppose we are also given the full set of profiles $X$ and, for each coatom $u$ (a maximal proper stable proposition), the set $|u|_X$ of profiles where it holds. Then
 \[
  \boxed{\CoINV[X]=\bigcup_{u\in\operatorname{Coat}(\D_X)}\Pow\bigl(X\setminus |u|_X\bigr)} .
 \]
 \end{theorem}
 \begin{proof}
-Put $K=\CoINV[X]$ and let $\sigma(x)$ be the facets containing $x$. A choice $J$ of facets holds at $x$ when every facet through $x$ was chosen. For $A\subseteq X$ this gives the adjunction
+Put $K=\CoINV[X]$. If $\sigma(x)$ is the set of facets through $x$, a choice $J$ holds there iff $\sigma(x)\subseteq J$. For $A\subseteq X$ this gives the adjunction
 \[
  R(J)=\{x:\sigma(x)\subseteq J\},\qquad L(A)=\bigcup_{x\in A}\sigma(x),\qquad
  L(A)\subseteq J\ \Longleftrightarrow\ A\subseteq R(J).
 \]
 Each $R(J)$ is open and $L(R(J))=J$, since each facet contains its own maximum. An open $U$ meets $F_m$ iff $m\in U$. Thus $R(L(U))=\neg\neg U$, since both contain $x$ iff every maximal extension of $x$ lies in $U$. This is Esakia's representation by maximal profiles in the finite case \cite[Prop.~3.3, Thm.~3.4]{grilletti}.
 
-A clopen is constant on comparable profiles, hence on components. Unions of components are clopen \cite[Prop.~6.5]{cameron}, giving the map $q_K^{-1}$. A domain atom selects one component. The codomain atoms below its image count the facets there. These counts determine $q_K$ up to relabelling.
+Clopens are exactly unions of components \cite[Prop.~6.5]{cameron}, giving $q_K^{-1}$. Each domain atom selects a component. Counting the codomain atoms below its image gives the number of facets there. These counts determine $q_K$ up to relabelling.
 
-A coatom chooses every facet except one, say $F$. It holds at $x$ exactly when $x\notin F$. Its ordinary complement is $F$, and every face lies in a facet.
+The coatom $u_m$ omitting a maximal profile $m$ holds at $x$ exactly when some open containing $x$ misses $m$. Hence $X\setminus|u_m|_X=\overline{\{m\}}=F_m$. Spendlove and Vandervorst identify these closures as the atoms of the regular-closed algebra \cite[Prop.~2.26]{spendlove}. The full coatom truth table is therefore the vertex--facet incidence table with every entry reversed. The subsets of its recovered facets give all faces.
 \end{proof}
 
-Even one missing coatom can matter. Put two incomparable profiles $x,z$ below every point of a discrete set $M$ of at least two maxima. For one $m\in M$, delete just $x<m$. Both complexes remain connected through $z$. Only the choice $M\setminus\{m\}$ changes its truth set, and the facet at $m$ loses $x$. Finiteness also matters for the diagonal argument. The usual and discrete topologies on $[0,1]$ have the same closed diagonal and different clopens.
+In a finite profile space even one missing column can matter. Put incomparable $x,z$ below every member of a set $M$ of at least two maxima. Delete just $x<m$ for one $m\in M$. Both complexes stay connected through $z$. Only $M\setminus\{m\}$ changes its truth set, yet the facet at $m$ loses $x$. Finiteness matters for the diagonal argument too. The usual and discrete topologies on $[0,1]$ have the same closed diagonal and different clopens.

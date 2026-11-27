@@ -1,17 +1,14 @@
 % !TeX root = A_short_mereological_note.tex
 \section{Where a cut fails}\label{sec:incidence}
-Adjoin the atoms of a given inventory to the profiles of $X$. Keep the old order, leave distinct atoms incomparable, and put $\alpha<x$ exactly when $x\in E(\alpha)$. In this \emph{incidence space} $I$, the original $X$ is a dense open. For $x\in X$,
-\[
- (\alpha,x)\in H_I\quad\Longleftrightarrow\quad {\uparrow}x\cap E(\alpha)\ne\varnothing
- \quad\Longleftrightarrow\quad x\in E(\alpha),
-\]
-since $E(\alpha)$ is clopen. Two atoms have disjoint open witnesses exactly when their locations are disjoint. In Figure~\ref{fig:diagonal} every neighbourhood of $(P,T)$ contains $(b,b)$ because both atoms occupy $b$.
+Adjoin the atoms to $X$, keeping them incomparable and setting $\alpha<x$ exactly when $x\in E(\alpha)$. Then $X$ is dense and open in the \emph{incidence space} $I$. For $x\in X$, the pair $(\alpha,x)$ lies in $H_I$ iff $\uparrow x$ meets $E(\alpha)$, hence iff $x\in E(\alpha)$ since locations are clopen. Two atoms have disjoint open witnesses exactly when their locations are disjoint. In Figure~\ref{fig:diagonal} the shared site $b$ puts $(b,b)$ in every neighbourhood of $(P,T)$.
 
-Over discrete sites each facet consists of one site and the atoms there. Facets meet exactly when their sites share an atom, so components are cut blocks. The map $\Phi(\CoINV[I])$ takes a set of blocks to its union. With the sites named, its image in $\Pow(X)$ is exactly the set of successful sides.
+Over discrete sites a facet consists of a site and the atoms there. Two facets meet exactly when their sites share an atom. The components are therefore the cut blocks, and $\Phi(\CoINV[I])$ picks out their unions, the successful sides.
 
-\plate{stable-lifts}{Recovering the facets. Solid vertices are sites, hollow vertices are atoms. Rings mark where $110$ holds. Each row takes the ordinary complement in the full vertex set $I$.}{fig:lifts}
+\plate{stable-lifts}{Solid vertices are sites, hollow vertices are atoms. Rings show where $110$ holds. The middle column of each panel asks whether any atom belongs to the truth set.}{fig:lifts}
 
-Both logics in Figure~\ref{fig:lifts} have three facets in one component. Only $000$ and $111$ are decidable. Read $101$ as choosing $a,c$ and omitting $b$. It holds at $\{a,c\}$ in both spaces. What remains is the edge $\{b,w\}$ in the simple and the triangle $\{b,P,T\}$ in the compound. Logical negation gives $010$, true only at $b$ in both. Looking just at the three sites would also miss the difference.
+Both wholes in Figure~\ref{fig:lifts} have three facets in one component. The choice $101$ holds at $\{a,c\}$ in both, its negation only at $b$. The ordinary complement of that same truth set is an edge $\{b,w\}$ in the simple and a triangle $\{b,P,T\}$ in the compound. The difference comes from the list of atoms already supplied.
+
+Keep the failed-cut record, and ask one further question about a site. Does any nonzero part fit wholly outside it? This is Angluin and Chen's edge-detection query \cite[\S1]{angluin}. The answer is no exactly at the sites every atom occupies. That means all three sites in the simple and just the shared site in each compound. Since no singleton can be occupied here, $110$ and $011$ ask precisely the two questions of the opening table. Those two answers distinguish all four inventories, which one binary answer cannot do.
 
 \begin{theorem}[The obstruction to a cut]\label{th:incidence}
 Restriction to $X$ identifies $\D_I$ with $\D_X$. For an eligible side $U\in\B_X$, its unique stable lift to $I$ is
@@ -21,7 +18,7 @@ Restriction to $X$ identifies $\D_I$ with $\D_X$. For an eligible side $U\in\B_X
 The cut at $U$ succeeds exactly when $\widehat U$ is decidable in $\Sh(I)$. The vertices lying in neither $\widehat U$ nor its negation are precisely the atoms whose locations meet both sides.
 \end{theorem}
 \begin{proof}
-Every atom lies below a profile, so $I$ and $X$ have the same maxima and hence the same stable choices by Theorem~\ref{th:bridge}. The lift contains $\alpha$ iff all maxima of $E(\alpha)$ belong to $U$. Both regions are clopen, so this is exactly $E(\alpha)\subseteq U$, Dempster's lower inverse image condition \cite[\S1]{dempster}. The negation lifts $X\setminus U$. Together the lifts cover $X$ and omit exactly the atoms crossing the cut, giving the criterion of Section~\ref{sec:inverse}.
+The same maximal profiles $M$ give the stable choices of $I$ and $X$ by Theorem~\ref{th:bridge}. Both Booleanizations are equivalent to $\Set^M$ since $M$ is dense for double negation. The lift contains $\alpha$ iff all maxima of $E(\alpha)$ lie in $U$. Both regions are clopen, so this is Dempster's lower inverse image condition $E(\alpha)\subseteq U$ \cite[eqs.~(1.1)--(1.2)]{dempster}. The negation lifts $X\setminus U$. The two lifts cover $I$ iff no atom crosses the cut.
 \end{proof}
 
-Asking whether the lift of $U\in\B_X$ contains an atom is Angluin and Chen's edge-detection query \cite[\S1]{angluin}. The minimal positive regions are the atom locations. Their unions recover every part. The Booleanizations of $\Sh(I)$ and $\Sh(X)$ are both equivalent to $\Set^M$ because the maxima $M$ are the same, and those in each open cover it for double negation.
+On four sites even all four omission questions can leave the number of atoms open. Take atoms at $\{a,b\},\{b,c,d\}$ or at $\{a,b\},\{b,c\},\{b,d\}$. In both inventories every nontrivial cut fails, and $b$ alone is occupied by every atom. If we can ask the containment question for every eligible region, the minimal positive regions are the atom locations. Their unions give every part.

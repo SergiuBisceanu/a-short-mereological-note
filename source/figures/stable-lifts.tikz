@@ -1,6 +1,7 @@
 % !TeX root = stable-lifts.tex
 % Rings mark the coatom 110. The rows evaluate all three coatoms
 % and take ordinary complements in the corresponding vertex set I.
+% The atom-existence answer uses only whether the truth set meets a hollow vertex.
 \path[use as bounding box] (0,0) rectangle (396,112);
 \tikzset{
   ring/.style={circle,draw=black!94,fill=white,minimum size=10.8pt,
@@ -37,20 +38,24 @@
   \node[tag,below=3pt] at (t) {$T$};
 \end{scope}
 
-\node[smalllabel] at (22,45) {Coatom};
-\foreach \truthx/\facetx/\ruleleft/\ruleright in {78/160/45/192,259/347/221/380}{
+\node[smalllabel] at (16,45) {Coatom};
+\foreach \truthx/\atomx/\facetx/\ruleleft/\ruleright in {
+    63/121/179/39/203,248/306/364/224/389}{
   \node[smalllabel] at (\truthx,45) {Truth set $U$};
+  \node[smalllabel] at (\atomx,45) {Any atom?};
   \node[smalllabel] at (\facetx,45) {Facet $I\setminus U$};
   \draw[line width=.35pt,black!68] (\ruleleft,38.2)--(\ruleright,38.2);
 }
 
-\foreach \rowy/\bits/\simpletruth/\simplefacet/\compoundtruth/\compoundfacet in {
-    30/110/{a,b}/{c,w}/{a,b,P}/{c,T},
-    18/101/{a,c}/{b,w}/{a,c}/{b,P,T},
-     6/011/{b,c}/{a,w}/{b,c,T}/{a,P}}{
-  \node[smalllabel] at (22,\rowy) {$\bits$};
-  \node[smalllabel] at (78,\rowy) {$\{\simpletruth\}$};
-  \node[smalllabel] at (160,\rowy) {$\{\simplefacet\}$};
-  \node[smalllabel] at (259,\rowy) {$\{\compoundtruth\}$};
-  \node[smalllabel] at (347,\rowy) {$\{\compoundfacet\}$};
+\foreach \rowy/\bits/\simpletruth/\simplefacet/\compoundtruth/\compoundanswer/\compoundfacet in {
+    30/110/{a,b}/{c,w}/{a,b,P}/Yes/{c,T},
+    18/101/{a,c}/{b,w}/{a,c}/No/{b,P,T},
+     6/011/{b,c}/{a,w}/{b,c,T}/Yes/{a,P}}{
+  \node[smalllabel] at (16,\rowy) {$\bits$};
+  \node[smalllabel] at (63,\rowy) {$\{\simpletruth\}$};
+  \node[smalllabel] at (121,\rowy) {No};
+  \node[smalllabel] at (179,\rowy) {$\{\simplefacet\}$};
+  \node[smalllabel] at (248,\rowy) {$\{\compoundtruth\}$};
+  \node[smalllabel] at (306,\rowy) {\compoundanswer};
+  \node[smalllabel] at (364,\rowy) {$\{\compoundfacet\}$};
 }

@@ -10,7 +10,7 @@ The entries follow the bibliography’s numbering. Each identifies the passage u
 
 [Learning a Hidden Hypergraph](https://www.jmlr.org/papers/v7/angluin06a.html)
 
-Section 1 defines a query asking whether the chosen vertices contain an entire edge. Taking the atom locations as edges identifies that query with the extra yes-or-no observation supplied by a stable lift.
+Section 1 defines a query asking whether a given set contains an entire edge of a hidden hypergraph. With atom locations as edges, this asks whether any atom fits wholly in the chosen region. It returns a single bit even when several atoms fit. Here the atom locations are incomparable under inclusion, so the inclusion-minimal regions returning yes are precisely their locations.
 
 [Article text](https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf)
 
@@ -58,7 +58,7 @@ Theorem 5.1 characterizes graphs realized by intersections of minimal open neigh
 
 [Upper and Lower Probabilities Induced by a Multivalued Mapping](https://doi.org/10.1214/aoms/1177698950)
 
-Equations (1.1) and (1.2) distinguish a value that meets a set from one wholly contained in it. With an atom as the argument and its location as the value, the difference of these inverse images consists precisely of the atoms that cross the cut.
+Equations (1.1) and (1.2) define the upper and lower inverse images of a set under a multivalued mapping. For a named atom, the first asks whether its location meets the region and the second whether it lies wholly inside. Taking the region to be all sites except one, the second question fails exactly when the atom occupies that omitted site. This is the incidence bit supplied by a coatom evaluation.
 
 [Article text](https://www.stat.purdue.edu/~chuanhai/projects/DS/docs/67Annals.pdf)
 
@@ -106,7 +106,7 @@ Section 3 of the authors’ manuscript gives a countermodel in which materially 
 
 [Esakia Duals of Regular Heyting Algebras](https://doi.org/10.1007/s00012-023-00833-5)
 
-Proposition 3.3 describes regular clopen upsets by their maximal extensions. Theorem 3.4, attributed there to Esakia, gives the Boolean isomorphism by restriction to maximal elements. In a finite poset the maximal subspace is discrete, so its clopens form its entire powerset. Theorem 3 of the note combines this identification with the components of the common-extension complex to express the Boolean inclusion by inverse image. On the incidence space, the image gives the successful sides.
+Proposition 3.3 says that a regular proposition holds at a profile precisely when it holds at every maximal extension of that profile. Theorem 3.4, attributed there to Esakia, identifies the Boolean algebra of regular propositions by restriction to the maximal elements. In a finite poset a coatom omits one maximum. Its truth set therefore consists of the profiles outside that maximum’s downset. The note uses this specialization to identify the incidence information a cut record leaves open.
 
 <a name="hearne"></a>
 
@@ -226,9 +226,19 @@ Section 3, p. 159, defines the connectivity of an edge subset in a fixed hypergr
 
 [Article text, p. 159](https://web.math.princeton.edu/~pds/papers/GM10/paper.pdf#page=7)
 
+<a name="spendlove"></a>
+
+## 24. K. Spendlove and R. Vandervorst
+
+[The Algebra of Semi-flows: A Tale of Two Topologies](https://arxiv.org/abs/2207.06971v2)
+
+Proposition 2.26 identifies the atoms of the regular-closed algebra with the closures of the maximal points. In a finite profile space each such closure is a facet. Ordinary set complement exchanges these regular-closed atoms with the coatoms of the regular-open algebra, giving the reverse formula of Theorem 3.
+
+[Proposition 3.7 in the 2022 version](https://arxiv.org/pdf/2207.06971v1#page=16) · [Proposition 2.26 in the 2025 revision](https://arxiv.org/pdf/2207.06971v2#page=30)
+
 <a name="stacksHausdorff"></a>
 
-## 24. The Stacks Project Authors
+## 25. The Stacks Project Authors
 
 [The Stacks Project · Tag 08ZE](https://stacks.math.columbia.edu/tag/08ZE)
 
@@ -236,7 +246,7 @@ Topology, Lemma 5.3.1, Tag 08ZE. A space is Hausdorff if and only if its diagona
 
 <a name="steen"></a>
 
-## 25. L. A. Steen and J. A. Seebach, Jr.
+## 26. L. A. Steen and J. A. Seebach, Jr.
 
 [Counterexamples in Topology](https://doi.org/10.1007/978-1-4612-6290-9)
 
@@ -246,7 +256,7 @@ The section “Separation Axioms” in the second edition gives the definitions 
 
 <a name="varzi1996"></a>
 
-## 26. A. C. Varzi
+## 27. A. C. Varzi
 
 [Parts, Wholes, and Part-Whole Relations: The Prospects of Mereotopology](https://www.columbia.edu/~av72/papers/Dke_1996.pdf)
 
@@ -254,7 +264,7 @@ Equation (48) defines a whole as self-connected when any two nonzero summands wh
 
 <a name="varzi"></a>
 
-## 27. A. C. Varzi
+## 28. A. C. Varzi
 
 [Spatial Reasoning and Ontology: Parts, Wholes, and Locations](https://www.columbia.edu/~av72/papers/Space_2007.pdf)
 
@@ -262,7 +272,7 @@ Section 3.3.2 describes top mirroring, the assumption that appropriate subregion
 
 <a name="wiseman"></a>
 
-## 28. G. Wiseman
+## 29. G. Wiseman
 
 [Number of Connected Minimal Covers of n Vertices](https://oeis.org/A293510)
 
