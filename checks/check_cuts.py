@@ -1,0 +1,145 @@
+"""Check exact-location predictions and overlapping covers on 1–5 sites.
+
+Site names are fixed. Each inventory includes the formal empty entry. All
+occupancy and cut answers below come directly from the unions of its atoms.
+"""
+
+from collections import defaultdict
+from math import prod
+
+from itertools import combinations
+
+
+def subsets(items):
+    items = tuple(items)
+    for size in range(len(items) + 1):
+        for group in combinations(items, size):
+            yield frozenset(group)
+
+
+def models(sites):
+    regions = [region for region in subsets(sites) if region]
+    for size in range(1, len(sites) + 1):
+        for atoms in combinations(regions, size):
+            unions = {frozenset().union(*group) for group in subsets(atoms)}
+            if sites in unions and len(unions) == 2 ** size:
+                yield atoms
+
+
+def records_on(sites):
+    """Group inventories by every answer to a complementary pair of regions."""
+    records = defaultdict(list)
+    for atoms in models(sites):
+        inventory = frozenset(frozenset().union(*family) for family in subsets(atoms))
+        record = frozenset(region for region in inventory if sites - region in inventory)
+        records[record].append(inventory)
+    return records
+
+
+def check_overlapping_covers(sites, inventory, atoms):
+    """Return the least overlap budget at which the covers exhibit every proper part."""
+    proper = set(inventory) - {frozenset(), sites}
+    partners = defaultdict(set)
+    sides_by_overlap = [set() for _ in range(len(sites) + 1)]
+    for region in proper:
+        for other in proper:
+            if region | other == sites:
+                partners[region].add(other)
+                sides_by_overlap[len(region & other)].add(region)
+    assert set(partners) == proper
+    first_appearance = {}
+    for region, companions in partners.items():
+        complement = frozenset().union(*(a for a in atoms if not a <= region))
+        least = {t for t in companions if all(t <= u for u in companions)}
+        assert least == {complement}
+        first_appearance[region] = min(len(region & t) for t in companions)
+        assert first_appearance[region] == len(region & complement)
+        cheapest = {t for t in companions if len(region & t) == first_appearance[region]}
+        assert cheapest == {complement}
+    seen = set()
+    for budget, new_sides in enumerate(sides_by_overlap):
+        seen.update(new_sides)
+        assert seen == {r for r, cost in first_appearance.items() if cost <= budget}
+        if seen == proper:
+            return budget
+    raise AssertionError('The unrestricted covers failed to exhibit a proper part')
+
+
+def check_regions(sites, records):
+    regions = frozenset(subsets(sites))
+    for record, inventories in records.items():
+        # The intersection and union look directly at every compatible inventory.
+        forced = frozenset.intersection(*inventories)
+        possible = frozenset.union(*inventories)
+        blocks = [r for r in record if r and not any(s and s < r for s in record)]
+        assert forced == record
+        assert (len(inventories) == 1) == all(len(block) <= 2 for block in blocks)
+        observed_counts = defaultdict(set)
+        repair_budgets = []
+        for inventory in inventories:
+            atoms = [p for p in inventory if p and not any(q and q < p for q in inventory)]
+            repair_budgets.append(check_overlapping_covers(sites, inventory, atoms))
+            for part in inventory:
+                observed_counts[part].add(sum(atom <= part for atom in atoms))
+        assert max(repair_budgets) == sum(max(0, len(b) - 2) for b in blocks)
+        for region in regions:
+            sections = [region & block for block in blocks]
+            whole_blocks = all(not s or s == b for s, b in zip(sections, blocks))
+            singleton_slice = any(len(s) == 1 and s != b for s, b in zip(sections, blocks))
+            assert (region in forced) == whole_blocks, (sites, record, region)
+            assert (region not in possible) == singleton_slice, (sites, record, region)
+            touched = sum(bool(s) for s in sections)
+            nonsingle = sum(len(s) >= 2 for s in sections)
+            predicted = set() if singleton_slice else set(range(touched, len(region) - nonsingle + 1))
+            assert observed_counts[region] == predicted, (sites, record, region)
+        assert len(forced) == 2 ** len(blocks)
+        assert len(possible) == prod(
+            2 if len(b) == 1 else 2 ** len(b) - len(b) for b in blocks
+        )
+
+
+def check_two_questions(sites, records):
+    """Read off both answers from each of the four one-block inventories."""
+    inventories = records[frozenset((frozenset(), sites))]
+    ab = frozenset(('a', 'b'))
+    bc = frozenset(('b', 'c'))
+    observed = {}
+    for inventory in inventories:
+        proper = [part for part in inventory if part and part != sites]
+        if not proper:
+            description = 'simple'
+        else:
+            assert len(proper) == 2
+            common = frozenset.intersection(*proper)
+            assert len(common) == 1
+            description = next(iter(common))
+        observed[description] = ab in inventory, bc in inventory
+    expected = {
+        'simple': (False, False),
+        'a': (True, False),
+        'b': (True, True),
+        'c': (False, True),
+    }
+    assert len(inventories) == 4 and observed == expected
+    print('Two exact-location questions on three sites:', observed)
+
+
+if __name__ == '__main__':
+    total_inventories = total_records = total_predictions = 0
+    for n in range(1, 6):
+        sites = frozenset('abcde'[:n])
+        records = records_on(sites)
+        check_regions(sites, records)
+        if n == 3:
+            check_two_questions(sites, records)
+        inventory_count = sum(map(len, records.values()))
+        predictions = len(records) * 2 ** n
+        print(f'{n} sites: {inventory_count} inventories, {len(records)} cut records, '
+              f'{predictions} region classifications and atom-count spectra')
+        total_inventories += inventory_count
+        total_records += len(records)
+        total_predictions += predictions
+    print(f'Total: {total_inventories} inventories, {total_records} cut records, '
+          f'{total_predictions} region classifications and atom-count spectra')
+    print(f'Least covering partners and minimum overlap verified in all {total_inventories} '
+          f'inventories; sharp universal repair budgets verified for all {total_records} records.')

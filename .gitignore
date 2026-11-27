@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+source/A_short_mereological_note.pdf

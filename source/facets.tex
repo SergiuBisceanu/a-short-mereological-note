@@ -1,0 +1,26 @@
+\section{What the diagonal remembers}\label{sec:invariants}
+Suppose there are finitely many profiles of positive test results. Identify places that pass exactly the same tests. On the resulting nonempty finite $T_0$ space put $x\le y$ if every test passed at $x$ is passed at $y$. The opens are the upward-closed sets and $\uparrow x$ is the least neighbourhood of $x$. This order is intrinsic to the sheaf topos. Its principal upsets are exactly the nonempty join-irreducible opens, and $\uparrow x\subseteq\uparrow y$ precisely when $y\le x$.
+
+Write $H_X=\overline{\Delta_X}$. A pair $(x,y)$ lies in $H_X$ exactly when $\uparrow x$ and $\uparrow y$ meet. Thus two profiles remain inseparable by disjoint tests precisely when they have a common extension. This is the upper bound graph of the order, with its diagonal included \cite{mcmorris,chen}.
+
+A family of profiles is \emph{compatible} when a single profile extends them all. These families form the \emph{combinatorial (space)invariant} $\K_X$, the Dowker complex of the order relation \cite{dowker}. Its maximal faces, or \emph{facets}, are $F_m=\downarrow m$ for maximal profiles $m$. One can read them from the diagonal alone. The row $H_X[x]$ is the union of the facets containing $x$, and $H_X[m]=F_m$. Each facet has a private vertex, its own maximum, so the distinct inclusion-minimal rows are exactly the facets.
+
+\begin{theorem}[The two invariants]\label{th:bridge}
+Let $\fac$ be the facets of $\K_X$ and $\com$ its connected components. Write $q:\fac\to\com$ for the map sending each facet to its component. The inclusion $\B_X\hookrightarrow\D_X$ is isomorphic to
+\[
+             q^{-1}:\Pow(\com)\ \hookrightarrow\ \Pow(\fac).
+\]
+If one also knows where each stable proposition holds on $X$, one can recover every facet.
+\end{theorem}
+\begin{proof}
+Let $\sigma(x)$ be the set of facets containing $x$. A set $A$ of profiles selects all the facets it meets. A selection $J$ of facets gives a proposition true wherever all possible maximal extensions are selected. The two operations form a Galois connection,
+\[
+ L(A)=\bigcup_{x\in A}\sigma(x),\qquad R(J)=\{x:\sigma(x)\subseteq J\},
+ \qquad L(A)\subseteq J\ \Longleftrightarrow\ A\subseteq R(J).
+\]
+Each $R(J)$ is open since $\sigma(y)\subseteq\sigma(x)$ for $y\ge x$. Private vertices give $L(R(J))=J$. For an open $U$, membership in $\neg\neg U$ means every extension has a further extension in $U$. At finite size this says that every maximal extension lies in $U$. An open meets a facet exactly when it contains its maximum, so $R(L(U))=\neg\neg U$. Thus the $R(J)$ are exactly the stable opens. This is the finite maximal-point representation of regular opens \cite[Prop.~3.3, Thm.~3.4]{grilletti}.
+
+A clopen has the same truth value at comparable profiles, so two profiles with a common extension receive the same answer. Conversely each union of components is both upward and downward closed. Its selection of facets is $q^{-1}(J)$ for some $J\subseteq\com$. Finally, omitting just one facet $F$ gives the maximal proper stable open $R(\fac\setminus\{F\})=X\setminus F$. Its ordinary complement recovers $F$.
+\end{proof}
+
+The abstract inclusion remembers how many facets lie in each component. It forgets which profiles they share. The distinction matters in the three-site example, where the two accounts give isomorphic inclusions and disagree about a particular part. Finiteness matters too. The usual and discrete topologies on $[0,1]$ have the same diagonal closure as a set of pairs, though one has just two clopens and the other has every subset.

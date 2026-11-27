@@ -1,0 +1,25 @@
+% Each panel uses the same three labelled columns. A row lists the
+% complete extent of one atom. Dots are the observed incidences.
+\path[use as bounding box] (0,0) rectangle (396,94);
+\tikzset{register/.style={draw=black!38,line width=.5pt,dash pattern=on 1pt off 2.2pt}}
+\foreach \offset/\title in {98/The simple,298/The compound}{
+  \begin{scope}[shift={(\offset,0)}]
+    \node[heading] at (0,86) {\title};
+    \foreach \column/\site in {-44/a,0/b,44/c}{
+      \node[tag] at (\column,66) {$\site$};
+      \draw[register] (\column,56)--(\column,10);
+    }
+  \end{scope}
+}
+\begin{scope}[shift={(98,0)}]
+  \node[tag,anchor=east] at (-57,32) {$w$};
+  \draw[edge] (-44,32)--(44,32);
+  \foreach \column in {-44,0,44}{\node[maximum] at (\column,32) {};}
+\end{scope}
+\begin{scope}[shift={(298,0)}]
+  \node[tag,anchor=east] at (-57,45) {$P$};
+  \node[tag,anchor=east] at (-57,19) {$T$};
+  \draw[edge] (-44,45)--(0,45);
+  \draw[edge] (0,19)--(44,19);
+  \foreach \where in {(-44,45),(0,45),(0,19),(44,19)}{\node[maximum] at \where {};}
+\end{scope}

@@ -1,0 +1,24 @@
+\section{What the cuts determine}\label{sec:inverse}
+Suppose the exact locations have been forgotten and the outcomes of all cuts have been kept. By Theorem~\ref{th:incidence} the successful sides are the traces on $X$ of clopens in $I$. Their minimal nonempty members, which we call \emph{blocks}, partition $X$. To find them from an inventory, join two atoms whenever their locations meet. Each connected group must stay together in a cut, and the union of its locations can take a side of its own. Those unions are the blocks. If there are $s$ blocks, a cut with $k$ named sides has $k^s$ successful assignments, allowing empty sides. Asking for more disjoint pieces still gives us the same partition.
+
+An \emph{elementary site} in the following calculation is a connected component of $X$. At finite size every clopen is a union of such components, so these are the smallest units that an eligible region can select. In the opening example the space is discrete and its elementary sites are $a,b,c$.
+
+\begin{theorem}[The inverse cut problem]\label{th:inverse}
+Fix the cut record on the named elementary sites and consider all inventories that give it. A nonempty region $U$ has an exact occupant in every inventory precisely when it is a union of blocks. It has one in some inventory precisely when no block meets $U$ in a single site while also extending outside $U$.
+
+When $U$ can be occupied, let $m$ count its elementary sites, $h$ the blocks it meets, and $t$ the blocks in which it takes at least two sites. Every integer from $h$ to $m-t$ occurs as the number of atoms in its occupant, and those are the only possibilities.
+\end{theorem}
+\begin{proof}
+A union of blocks is always occupied. One atom per block gives the same cuts and occupies only such unions. In any inventory each atom has a private site, because omitting it from the full fusion must change the location. Now consider the atoms of an exact occupant of $U$. In a block that $U$ meets only partly, some selected atom meets an unselected one by connectedness. Their shared site and the selected atom's private site both lie in $U$. A singleton intersection is therefore impossible.
+
+Suppose $U$ takes $d\ge2$ sites of a block. Each selected atom needs a private site. When several atoms are selected, connectedness requires at least one of them to meet a neighbour. Their shared site is private to neither. At most $d-1$ atoms can therefore be selected. To attain any $k$ from $1$ to $d-1$, reserve one of the $d$ sites, partition the others into $k$ nonempty groups, and give each group together with the reserved site to one atom. If the block extends outside $U$, give its remaining sites and the reserved site to one more atom. All the atoms meet and each has a private site, so distinct fusions have distinct locations. Give each unused block or singleton whole block one atom. The choices in different blocks are independent, so their intervals of counts add without gaps.
+\end{proof}
+
+\begin{corollary}\label{cor:threshold}
+The cut record determines the entire inventory, up to names of parts on the given space, if and only if every block contains at most two elementary sites.
+\end{corollary}
+\begin{proof}
+A proper nonempty region of a two-site block is a singleton, so neither it nor any region with that trace can be occupied. When every block has size at most two, the occupied regions are exactly the unions of blocks. In a larger block, partition its sites into three nonempty regions $A,B,C$. One may put a single atom on the block, or two atoms at $A\cup B$ and $B\cup C$. All other blocks can be left as they were. Every cut has the same outcome.
+\end{proof}
+
+Three sites are thus the first place where the inventory can vary. For a pair of sites in that block, $m=2$ and $h=t=1$. The interval of possible counts reduces to one. This proves the opening claim. The assumption that distinct parts have distinct locations matters here. Replace $P$ by two atoms each at $\{a,b\}$ and keep $T$ as before. All the occupied regions stay the same, yet the fusion of the two new atoms is a divisible occupant of $\{a,b\}$.

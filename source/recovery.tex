@@ -1,0 +1,32 @@
+\section{What one shared site buys}
+On three named sites, exactly four inventories give only trivial cuts. One is the simple. In each of the other three, two atoms have a private site apiece and share the remaining site. A third atom would use up all three sites as private sites, leaving no place for any two to meet. Two questions about exact occupation distinguish all four.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& \multicolumn{2}{c}{Does a part occupy exactly $\{b,c\}$?}\\
+\cmidrule(lr){2-3}
+Exactly $\{a,b\}$? & No & Yes\\
+\midrule
+No & Simple & Two atoms meet at $c$\\
+Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is another way to detect the hidden parts while keeping the original question about \emph{both} sides. Allow the two regions to meet, provided they still cover the whole, and record which pairs are exactly occupied on both sides. Use proper nonempty regions throughout, since pairing a region with the whole would ask directly whether it was occupied. Write $p^*$ for the material complement of a proper nonzero part $p$. A part $r$ supplies a covering partner precisely when
+\[
+       E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
+                  p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
+\]
+Thus $E(p^*)$ is the least partner of $E(p)$ under inclusion, and $E(p)\cap E(p^*)$ is the unavoidable overlap. For $P$ its least partner is $T$. The single shared site $b$ that defeated the disjoint cut is exactly what their cover requires.
+
+\begin{theorem}[How much overlap suffices]\label{th:overlap}
+Let the blocks have sizes $n_C$ in elementary sites, and put $d_C=\max(n_C-2,0)$. Given the cut record, the least uniform bound on the size of an allowed overlap that suffices to determine the whole inventory is $\max_C d_C$. The least bound that guarantees every proper part appears as a side of an observed cover is $\sum_C d_C$.
+\end{theorem}
+\begin{proof}
+For a part and its material complement, a block can contribute overlap only if it contains atoms on both sides. Each side then has a private site in that block, so at most $d_C$ sites are shared there. This gives the sum bound. For reconstruction one may work a block at a time. Every proper part contained in a single block appears with its material complement at cost at most $d_C$, since all other blocks belong entirely to the complement. The whole blocks are already known. Fusing the parts found within individual blocks recovers every part.
+
+To see sharpness, give a block of size at least three two atoms with one private site apiece and all the remaining sites shared. In this block a cover that reveals a proper atomic region needs the $n_C-2$ shared sites, even if its partner occupies the entire block. Below that allowance its cover answers agree with those of a single atom on the block. Applying this construction in a largest block gives the lower bound for reconstruction. Apply it simultaneously in every block of size at least three, put one atom on each smaller block, and fuse one of the two atoms from each large block. Even its least partner costs the sum. When all blocks have size at most two, disjoint cuts already exhibit every proper part.
+\end{proof}
+
+For two three-site blocks, one shared site at a time is enough to identify both local inventories and hence all their fusions. To exhibit a fusion made of one hidden atom from each block can take two shared sites at once. Knowing which parts a whole has can require less than seeing each one on a side of its own.

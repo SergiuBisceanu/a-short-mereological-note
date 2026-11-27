@@ -1,0 +1,40 @@
+% Marks encode two independent distinctions. A solid point is a site and
+% an open point a material atom. An extra ring means membership in the
+% stable lift of the choice of a and b. The faces are the profile facets.
+\path[use as bounding box] (0,0) rectangle (396,112);
+\tikzset{
+  ring/.style={circle,draw=black!94,fill=white,minimum size=10.8pt,
+    inner sep=0pt,outer sep=0pt,line width=.8pt}}
+\foreach \offset/\title in {98/The simple,298/The compound}{
+  \node[heading] at (\offset,104) {\title};
+}
+
+\begin{scope}[shift={(98,41)}]
+  \coordinate (a) at (-60,0); \coordinate (b) at (0,32);
+  \coordinate (c) at (60,0);  \coordinate (w) at (0,0);
+  \draw[edge] (a)--(w)--(c) (w)--(b);
+  \foreach \v in {a,b}{\node[ring] at (\v) {};}
+  \foreach \v in {a,b,c}{\node[maximum] at (\v) {};}
+  \node[profile] at (w) {};
+  \node[tag,left=6pt] at (a) {$a$};
+  \node[tag,above=7pt] at (b) {$b$};
+  \node[tag,right=4pt] at (c) {$c$};
+  \node[tag,below=6pt] at (w) {$w$};
+  \node[smalllabel] at (0,-33) {$\{a,b\}$};
+\end{scope}
+\begin{scope}[shift={(298,41)}]
+  \coordinate (a) at (-60,0);  \coordinate (b) at (0,32);
+  \coordinate (c) at (60,0);   \coordinate (p) at (-19,0);
+  \coordinate (t) at (19,0);
+  \path[fill=black!18] (p)--(b)--(t)--cycle;
+  \draw[edge] (a)--(p)--(b)--(t)--(c) (p)--(t);
+  \foreach \v in {a,b,p}{\node[ring] at (\v) {};}
+  \foreach \v in {a,b,c}{\node[maximum] at (\v) {};}
+  \foreach \v in {p,t}{\node[profile] at (\v) {};}
+  \node[tag,left=6pt] at (a) {$a$};
+  \node[tag,above=7pt] at (b) {$b$};
+  \node[tag,right=4pt] at (c) {$c$};
+  \node[tag,below=7pt] at (p) {$P$};
+  \node[tag,below=6pt] at (t) {$T$};
+  \node[smalllabel] at (0,-33) {$\{a,b,P\}$};
+\end{scope}

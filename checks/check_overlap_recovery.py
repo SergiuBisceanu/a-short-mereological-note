@@ -1,0 +1,67 @@
+"""Test the two overlap thresholds on named sites using only successful covers."""
+
+from itertools import combinations, product
+
+from check_cuts import records_on
+
+
+def successful_covers(sites, inventory):
+    """Group the observed unordered pairs of proper occupied regions by cost."""
+    groups = [set() for _ in range(len(sites) + 1)]
+    proper = inventory - {frozenset(), sites}
+    for left, right in combinations(proper, 2):
+        if left | right == sites:
+            groups[len(left & right)].add(frozenset((left, right)))
+    return groups
+
+
+def answers_by_budget(sites, inventories):
+    covers = [successful_covers(sites, inventory) for inventory in inventories]
+    records = [set() for _ in inventories]
+    for budget in range(len(sites) + 1):
+        exposed_in_all = True
+        for record, groups, inventory in zip(records, covers, inventories):
+            record.update(groups[budget])
+            exposed = {region for pair in record for region in pair}
+            if exposed != inventory - {frozenset(), sites}:
+                exposed_in_all = False
+        distinct = len({frozenset(record) for record in records})
+        yield distinct, exposed_in_all
+
+
+def check_thresholds(sites, blocks, inventories):
+    answers = list(answers_by_budget(sites, inventories))
+    inference = next(k for k, (distinct, _) in enumerate(answers)
+                     if distinct == len(inventories))
+    exhibition = next(k for k, (_, exposed) in enumerate(answers) if exposed)
+    costs = [max(0, len(block) - 2) for block in blocks]
+    assert (inference, exhibition) == (max(costs), sum(costs)), (blocks, answers)
+    return answers
+
+
+def check_two_blocks():
+    blocks = (frozenset("abc"), frozenset("def"))
+    local = [records_on(block)[frozenset((frozenset(), block))] for block in blocks]
+    inventories = [frozenset(u | v for u in left for v in right)
+                   for left, right in product(*local)]
+    assert len(set(inventories)) == len(inventories) == 16
+    answers = check_thresholds(frozenset.union(*blocks), blocks, inventories)
+    assert answers[:3] == [(1, False), (16, False), (16, True)]
+    print("Two three-site blocks: budget 1 distinguishes all 16 inventories; "
+          "budget 2 first exhibits every proper part in every inventory.")
+
+
+if __name__ == "__main__":
+    record_count = inventory_count = 0
+    for size in range(1, 6):
+        sites = frozenset(range(size))
+        for record, inventories in records_on(sites).items():
+            blocks = [region for region in record if region
+                      and not any(piece and piece < region for piece in record)]
+            check_thresholds(sites, blocks, inventories)
+            record_count += 1
+            inventory_count += len(inventories)
+    assert (record_count, inventory_count) == (75, 522)
+    print(f"Both sharp thresholds hold for {record_count} cut records "
+          f"and {inventory_count} inventories on up to five sites.")
+    check_two_blocks()

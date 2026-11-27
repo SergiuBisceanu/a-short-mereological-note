@@ -1,0 +1,29 @@
+\section{Where a cut fails}\label{sec:incidence}
+Let $A$ be a finite Boolean algebra of parts, with a formal zero for the empty fusion. An \emph{inventory} assigns each part $p$ its exact location $E(p)\in\B_X$. We assume that $E$ is injective, sends $0$ to $\varnothing$ and $1$ to $X$, and takes fusions to unions. These assumptions make inclusion of locations a test for parthood. Indeed, $E(p)\subseteq E(r)$ implies $E(p\vee r)=E(r)$ and hence $p\le r$. Locations of distinct atoms can still intersect.
+
+Add one vertex to $X$ for each material atom $\alpha$. Keep the order on $X$, leave the new vertices mutually incomparable, and put $\alpha<x$ exactly when $x\in E(\alpha)$. This gives a finite space $I$ in which $X$ is a dense open. We can now read the location of an atom directly from the closure of the diagonal. For $x\in X$,
+\[
+    (\alpha,x)\in H_I
+    \quad\Longleftrightarrow\quad
+    {\uparrow}x\cap E(\alpha)\ne\varnothing
+    \quad\Longleftrightarrow\quad x\in E(\alpha).
+\]
+The last step uses that $E(\alpha)$ is closed as well as open. Two atom vertices likewise lie in $H_I$ precisely when their locations meet. Knowing which vertices are sites and which are atoms therefore recovers all exact locations from the edges alone.
+
+\begin{theorem}[The obstruction to a cut]\label{th:incidence}
+Restriction to $X$ identifies $\D_I$ with $\D_X$. For an eligible side $U\in\B_X$, its unique stable lift to $I$ is
+\[
+            \widehat U=U\ \sqcup\ \{\alpha:E(\alpha)\subseteq U\}.
+\]
+The cut at $U$ succeeds exactly when $\widehat U$ is decidable in $\Sh(I)$. Its undecided vertices are precisely the atoms whose locations meet both sides.
+\end{theorem}
+\begin{proof}
+The maximal profiles $M$ are the same in $X$ and $I$. By Theorem~\ref{th:bridge} a stable open on either space is specified by the same choice of maximal profiles. A vertex $\alpha$ belongs to the lift precisely when all maxima in $E(\alpha)$ lie in $U$. Both sets are clopen, so this is equivalent to $E(\alpha)\subseteq U$. The stable negation of $\widehat U$ is the lift of $X\setminus U$. The two lifts cover every site, and leave out just the atoms that cross from one side to the other.
+
+When no atom crosses, the atoms on either side fuse to an exact occupant of that side. Conversely, exact occupants of complementary sides fuse to the whole by injectivity of $E$. Every atom must then belong to one of these two occupants and lie wholly on its side.
+\end{proof}
+
+\plate{stable-lifts}{Solid vertices are sites, hollow ones are atoms. A face joins vertices with a common extension. Rings mark the stable lift of $\{a,b\}$. The extra ring around $P$ on the right tells us which atom lies wholly within the selected region.}{fig:lifts}
+In Figure~\ref{fig:lifts} both spaces have one component and three facets, hence two decidable and eight stable propositions. The lift of $\{a,b\}$ holds at $P$ in the compound and at no atom in the simple. In fact one extra yes-or-no answer per eligible region suffices to recover every part. Ask whether its lift holds at \emph{any} material vertex. The smallest regions that wholly contain a part are exactly the atom locations, since distinct atoms have incomparable locations. Their unions give the entire inventory.
+
+The agreement extends to the entire \emph{Booleanization}, the topos of double-negation sheaves. In each open the maximal profiles it contains form a double-negation cover, since every nonempty open subset meets one of them. A double-negation sheaf is therefore determined by a set $S_m$ at each $m\in M$, with sections $\prod_{m\in M\cap V} S_m$ over an open $V$. Restriction identifies both Booleanizations with $\Set^M$. What varies between the two accounts is where the same stable propositions hold.

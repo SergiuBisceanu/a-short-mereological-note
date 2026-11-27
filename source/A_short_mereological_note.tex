@@ -1,0 +1,64 @@
+% !TeX program = pdflatex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage[a4paper,hmargin=22.5mm,vmargin=21mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\newcommand{\captionof}[1]{\def\@captype{#1}\caption}
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A short mereological note},
+  pdfauthor={Sergiu Alexandru B\^{\i}sceanu},
+  pdfsubject={Recovering parts from cuts in the sheaf topos of a finite space}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\D}{\mathrm D}
+\newcommand{\K}{\mathrm K}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\RO}{\operatorname{RO}}
+\newcommand{\fac}{\mathcal F}
+\newcommand{\com}{\mathcal C}
+\newcommand{\extent}{E}
+\newcommand{\plate}[3]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}
+    \centering\includegraphics[width=.90\linewidth]{figures/#1.pdf}%
+    \captionof{figure}{#2}\label{#3}%
+  \end{minipage}\par\medskip}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\linespread{1.015}
+\renewcommand{\bibliofont}{\normalfont\small}
+\title{A short mereological note}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\input{opening}
+\input{topology}
+\input{facets}
+\input{occupants}
+\input{inverse}
+\input{recovery}
+\input{references}
+\end{document}

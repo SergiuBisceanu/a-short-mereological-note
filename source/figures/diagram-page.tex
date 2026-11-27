@@ -1,0 +1,40 @@
+% Common print style for both plates. Run XeLaTeX or Tectonic with the
+% manuscript's fonts/ directory next to these files or in their parent.
+\documentclass[11pt]{article}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{fonts/EBGaramond-Regular.ttf}
+  {\newcommand{\platefontpath}{fonts/}}
+  {\newcommand{\platefontpath}{../fonts/}}
+\setmainfont{EBGaramond-Regular.ttf}[
+  Path=\platefontpath,
+  ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond-Bold.ttf]
+\setmathfont{Garamond-Math.otf}[Path=\platefontpath]
+\usepackage{tikz}
+\newsavebox\platebox
+\tikzset{
+  plate/.style={x=1pt,y=1pt,line cap=round,line join=round,
+    font=\fontsize{10.5}{12}\selectfont},
+  edge/.style={draw=black!88,line width=.76pt},
+  maximum/.style={circle,draw=black!94,fill=black!94,minimum size=5.1pt,
+    inner sep=0pt,outer sep=0pt,line width=.65pt},
+  profile/.style={circle,draw=black!94,fill=white,minimum size=5.1pt,
+    inner sep=0pt,outer sep=0pt,line width=.78pt},
+  tag/.style={inner sep=1pt},
+  heading/.style={inner sep=0pt,font=\fontsize{11.5}{13}\selectfont},
+  smalllabel/.style={inner sep=0pt,font=\fontsize{9.6}{11}\selectfont}
+}
+\begin{document}
+\pagestyle{empty}
+\begin{lrbox}{\platebox}
+  \begin{tikzpicture}[plate]
+    \input{\platesource}
+  \end{tikzpicture}
+\end{lrbox}
+\paperwidth=\dimexpr\wd\platebox+2pt\relax
+\paperheight=\dimexpr\ht\platebox+\dp\platebox+2pt\relax
+\hoffset=-1in
+\voffset=-1in
+\shipout\vbox{\offinterlineskip\special{papersize=\the\paperwidth,\the\paperheight}%
+  \kern1pt\hbox{\kern1pt\usebox\platebox}}
+\end{document}
