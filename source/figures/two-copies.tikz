@@ -1,0 +1,33 @@
+% A dot marks membership in the exhibited side, a ring in its least
+% covering partner. At a shared site both marks occupy the same position.
+\path[use as bounding box] (0,0) rectangle (376,79);
+\tikzset{cover rule/.style={draw=black!45,line width=.45pt}}
+
+\node[heading] at (150,73) {First copy};
+\node[heading] at (243,73) {Second copy};
+\draw[cover rule] (117,65)--(183,65) (210,65)--(276,65);
+\foreach \x/\site in {126/a,150/b,174/c,219/d,243/e,267/f}
+  \node[tag] at (\x,56) {$\site$};
+\node[tag,anchor=west] at (5,56) {Chosen side};
+\node[tag] at (337,56) {Shared sites};
+
+\node[tag,anchor=west] at (5,41) {Atom at $\{a,b\}$};
+\node[tag,anchor=west] at (5,25) {Atom at $\{d,e\}$};
+\node[tag,anchor=west] at (5,6) {Their fusion};
+\draw[cover rule] (5,16)--(362,16);
+
+% Least partners are bcdef, abcef and bcef, respectively.
+\foreach \x/\y in {
+  150/41,174/41,219/41,243/41,267/41,
+  126/25,150/25,174/25,243/25,267/25,
+  150/6,174/6,243/6,267/6}
+  \draw[line width=.75pt] (\x,\y) circle[radius=3.8pt];
+\foreach \x/\y in {
+  126/41,150/41,
+  219/25,243/25,
+  126/6,150/6,219/6,243/6}
+  \fill (\x,\y) circle[radius=2pt];
+
+\node[tag] at (337,41) {$b$};
+\node[tag] at (337,25) {$e$};
+\node[tag] at (337,6) {$b,\,e$};

@@ -33,10 +33,10 @@
 \newcommand{\fac}{\mathcal F}
 \newcommand{\com}{\mathcal C}
 \newcommand{\extent}{E}
-\newcommand{\plate}[3]{%
+\newcommand{\plate}[4][.83]{%
   \par\medskip\noindent\begin{minipage}{\linewidth}
-    \centering\includegraphics[width=.90\linewidth]{figures/#1.pdf}%
-    \captionof{figure}{#2}\label{#3}%
+    \centering\includegraphics[width=#1\linewidth]{figures/#2.pdf}%
+    \captionof{figure}{#3}\label{#4}%
   \end{minipage}\par\medskip}
 \linespread{.975}
 \setlength{\emergencystretch}{1.5em}

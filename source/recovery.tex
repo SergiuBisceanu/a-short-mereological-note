@@ -1,5 +1,5 @@
 \section{What one shared site buys}
-In Figure~\ref{fig:wholes}, what would it take to see $P$ on a side? Allow the two regions to overlap. For every pair that covers the whole within the allowed overlap, record whether both regions are exactly occupied. Both must be proper and nonempty, since pairing a region with the whole would ask directly whether it was occupied. Write $p^*$ for the material complement of a proper nonzero part $p$. A part $r$ supplies a covering partner precisely when
+What would it take to see $P$ on a side? Allow the two regions to overlap in at most $k$ sites. For every such pair covering the whole, record whether both sides are exactly occupied. Use proper nonempty regions, since pairing a region with $X$ would test its occupancy directly. Write $p^*$ for the material complement of a proper nonzero part $p$. A part $r$ can partner $p$ precisely when
 \[
        E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
                   p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
@@ -10,16 +10,18 @@ The least partner of $P$ is therefore $T$, and they share $b$. In general $E(p)\
 Let $p$ be a proper nonzero part at $U$. Its cut succeeds if and only if every atom of $p$ is apart in $I$ from every atom of $p^*$. Among inventories with the given cut record and an occupant at $U$, the least possible number of elementary sites shared by that occupant and its material complement is the number of blocks that $U$ meets only partly.
 \end{proposition}
 \begin{proof}
-The shared sites form $E(p)\cap E(p^*)$. Each belongs to the location of an atom of $p$ and of an atom of $p^*$, so this intersection is empty exactly when all those atom pairs are apart in $I$. Since $E(p^*)$ is the least covering partner, emptiness is equivalent to success. In each block that $U$ meets partly some selected atom meets an unselected one, as in Theorem~\ref{th:inverse}. Its construction with one reserved site per partial block attains the bound. Whole blocks contribute nothing to the overlap.
+A site in $E(p)\cap E(p^*)$ belongs to the location of an atom on each side. The intersection is empty exactly when all such pairs are apart in $I$, and then the least partner gives a disjoint cut. In each block that $U$ meets partly, a selected atom meets an unselected one. The construction in Theorem~\ref{th:inverse} attains the bound by reserving one shared site per partial block.
 \end{proof}
 
 A two-site occupant on three sites has just one site to spare after keeping its private site. A fourth site allows more freedom. An atom at $\{a,b,c\}$ could have its partner at $\{c,d\}$ or at $\{b,c,d\}$. The cuts agree, although the atoms share one site in the first case and two in the second.
 
 When distinct atoms are pairwise apart in $I$, their locations are disjoint and $E(p\wedge r)=E(p)\cap E(r)$ for all parts (the \emph{Overlap} principle \cite[\S3]{gilmore}). Every record admits exactly one such inventory up to names, with one atom per block. Corollary~\ref{cor:threshold} says when the record forces it.
 
-Take two copies of the compound in Figure~\ref{fig:wholes}, with atoms at $\{a,b\},\{b,c\}$ and $\{d,e\},\{e,f\}$. One shared site per cover lets each atom appear in turn, with the entire other block on the opposite side. Take the atom at $\{a,b\}$ and the one at $\{d,e\}$. Their fusion fills $\{a,b,d,e\}$. A partner for it must reach $c$ and $f$. The only atoms that reach them bring $b$ and $e$ with them. Together they supply a partner, so the least overlap for this fusion is two.
+Now take two three-site blocks. A yes in the first row of Figure~\ref{fig:copies} gives occupants at $\{a,b\}$ and $\{b,c\}$ within the first block, since no atom crosses between blocks. By the opening table these are its two atoms. A second yes gives the atoms sharing $e$. We can now locate the fusion at $\{a,b,d,e\}$. Any partner must reach $c$ and $f$, and the only atoms that reach them bring $b$ and $e$ with them.
 
-Bittner and Smith observe that the sum of two cells of a partition need not itself be a cell \cite[\S3.5]{bittner}. Here the covers allowing one shared site distinguish all sixteen inventories (four possibilities per block). Their answers settle where the fusion is, although it appears on no successful cover at that allowance. How far apart can these two allowances be?
+\plate[.79]{two-copies}{Dots mark the chosen side, rings its least covering partner. Each row covers the whole. In the last row both middle sites must carry both marks.}{fig:copies}
+
+Bittner and Smith observe that the sum of two cells of a partition need not itself be a cell \cite[\S3.5]{bittner}. Here two affirmative answers single out the pictured inventory. Trying each possible shared site in each block distinguishes all sixteen in six tests. Yet none of the successful covers at that allowance can display the pictured fusion.
 
 \begin{samepage}
 \begin{theorem}[How much overlap suffices]\label{th:overlap}
@@ -29,11 +31,11 @@ Let $n_C$ be the number of elementary sites in block $C$ and put $d_C=\max(n_C-2
 \begin{proof}
 A part and its complement share at most $d_C$ sites in $C$, since whenever both have atoms there, each keeps a private site. Summing gives the exhibition bound.
 
-For identification, work one block at a time. Every proper part of $C$ can appear with its material complement at cost at most $d_C$. The blocks themselves are known. Taking unions of the occupied regions found within them recovers the location of every fusion.
+For identification, work one block at a time. Every nonzero proper part of $C$ can appear with its material complement at cost at most $d_C$. Hence the successful sides strictly inside $C$ give all its occupied proper regions. Adjoin the known blocks and take unions to recover every nonzero part.
 
 For sharpness, give a block of size $n_C\ge3$ two atoms with one private site apiece and all other sites shared. Any cover whose side takes only part of this block must overlap in at least $n_C-2$ sites to succeed. Below that allowance the answers agree with those for one atom filling the block. Taking a largest block gives the identification bound. Repeat the construction in every block of size at least three and leave one atom on each smaller block. The fusion of one atom from each large block costs the full sum to exhibit. If all blocks are smaller, disjoint cuts suffice.
 \end{proof}
 
 For a fixed inventory the exhibition bound is hypergraph Max Cut \cite[\S1]{maxcut}. Take the atoms as vertices, with one hyperedge per named site joining the atoms there. A site contributes one crossing edge precisely when $p$ and $p^*$ share it. Maximizing this count over $p$ gives the bound. Theorem~\ref{th:overlap} compares its worst value over compatible inventories with the allowance needed to identify one.
 
-With $r$ copies of the three-site compound, one shared site per cover still settles the inventory. To exhibit the fusion of one atom from each copy takes $r$. For $r\ge2$ every chosen atom can appear on a side at the one-site allowance. Knowing that fusion takes unions then lets us locate a part that no successful cover at that allowance can show.
+With $r\ge2$ copies of the three-site compound, one shared site per cover still settles the inventory. The fusion of one atom from each copy needs $r$ shared sites to appear. Each constituent can be seen on its own. Since fusion takes unions, those same covers settle where their fusion is, even though none can show it on a side.

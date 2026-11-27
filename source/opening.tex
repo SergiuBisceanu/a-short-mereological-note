@@ -1,15 +1,15 @@
-Pick two of the three sites $a,b,c$. Could a part of the whole occupy exactly that pair? Suppose that for every division of the sites into two complementary regions we know whether each nonempty side is the exact location of a part. This is one yes or no for the two sides together. Call such a test a \emph{cut}.
+Pick two of the three sites $a,b,c$. Could a part of the whole occupy exactly that pair? A \emph{cut} divides the sites into two complementary regions and asks whether each nonempty side is the exact location of a part. We get one yes or no for the two sides together.
 
-Consider the two accounts in Figure~\ref{fig:wholes}. In the first, a \emph{simple} whole occupies all three sites and has no proper parts. In the second, the whole has two \emph{atoms}, parts which are themselves simple. The atom $P$ occupies $a,b$ and $T$ occupies $b,c$. Each has a site of its own, and they share $b$ without sharing a part. Varzi uses an extended simple to ask how far a region's structure must be mirrored by its occupant \cite[\S3.3.2]{varzi}. Leonard describes just this pattern of partial interpenetration for two simples \cite[\S3.1]{leonard}.
+In Figure~\ref{fig:wholes} a \emph{simple} whole occupies all three sites and has no proper parts. The compound has two \emph{atoms}, parts which are themselves simple. The atom $P$ occupies $a,b$ and $T$ occupies $b,c$. They share $b$ without sharing a part. Varzi uses an extended simple to ask how far an occupant must mirror the structure of its region \cite[\S3.3.2]{varzi}. Leonard describes this pattern of partial interpenetration for two simples \cite[\S3.1]{leonard}.
 \plate{exact-locations}{Each row shows the full location of one atom. In the compound, both rows meet at $b$.}{fig:wholes}
-Try $\{a,b\}\mid\{c\}$. In the simple, neither side has an exact occupant. In the compound, $P$ fills the first side and nothing fills the second. The cut fails in both accounts, as do the other two nontrivial cuts. What, then, could we know about an occupant of $\{a,b\}$?
+Try $\{a,b\}\mid\{c\}$. In the simple, neither side has an exact occupant. In the compound, $P$ fills the first side and nothing fills the second. All three nontrivial cuts fail in both accounts. What could they tell us about an occupant of $\{a,b\}$?
 
 Represent the parts by the nonzero elements of a finite Boolean algebra, assigning the empty region to zero. The whole fills all three sites, fusion takes unions, and distinct parts have distinct locations. Each atom must have a site of its own, since removing an atom with no such site would leave the whole's location unchanged. Three sites can support at most three atoms. With three, every site would be private and every cut would succeed.
 
 Now suppose a part fills $\{a,b\}$. The whole is then compound, so it has exactly two atoms and the part is one of them. The other atom must occupy $c$. If it missed the pair altogether, the cut at $\{a,b\}$ would succeed. If it occupied both $a$ and $b$, the first atom would have no site of its own.
 
 \smallskip\noindent\textbf{The cuts leave open whether anything fills the pair. If something does, it is indivisible and shares exactly one of its two sites with the other atom.}\par\smallskip
-Which site do they share? Wiseman lists all four connected minimal covers of three named sites \cite{wiseman}. These are precisely the four inventories in which all three nontrivial cuts fail. The table shows what we would learn if we could ask about one side at a time.
+Which site do they share? Wiseman lists the four connected minimal covers of three named sites \cite{wiseman}, precisely the inventories compatible with these failures. Two questions about one side at a time distinguish them.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}lcc@{}}
@@ -23,4 +23,4 @@ Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
 \bottomrule
 \end{tabular}
 \end{center}
-When $\{a,b\}$ has an occupant, the shared site can be either $a$ or $b$. Theorem~\ref{th:inverse} gives the possible occupants and their atom counts for any region. In Theorem~\ref{th:overlap} a second copy will let us identify a part before we have allowed enough overlap to see it on a side.
+Theorem~\ref{th:inverse} gives the possible occupants and their atom counts for any region. With a second copy of this example we will identify a part before we have allowed enough overlap to see it on a side.

@@ -1,0 +1,55 @@
+% Two views of the same map s |-> (s,1-s), then the least rectangle
+% around (P,T) in the incidence space of the compound. The finite panel
+% lists the whole product {P,a,b} x {T,b,c}, not its convex hull.
+\path[use as bounding box] (0,0) rectangle (396,78);
+\tikzset{
+  axis/.style={draw=black!48,line width=.43pt},
+  window/.style={draw=black!56,line width=.48pt,dash pattern=on 1.4pt off 1.4pt},
+  reading/.style={draw=black!84,line width=.77pt,dash pattern=on 3pt off 1.8pt}}
+
+\node[heading] at (59,72) {Two readings};
+\begin{scope}[shift={(10,14)},x=91pt,y=45pt]
+  \fill[black!11] (.125,0) rectangle (.375,1);
+  \draw[window] (.125,0)--(.125,1) (.375,0)--(.375,1);
+  \draw[axis] (0,1.03)--(0,0)--(1.03,0);
+  \draw[edge] (0,0)--(1,1);
+  \draw[reading] (0,1)--(1,0);
+  \fill (.5,.5) circle[radius=1.7pt];
+  \node[tag,right=2pt] at (1,1) {$f$};
+  \node[tag,right=2pt] at (1,.02) {$g$};
+  \node[smalllabel,below=3pt] at (.25,0) {$J$};
+  \node[smalllabel,below=3pt] at (.5,0) {$\frac{1}{2}$};
+  \node[smalllabel,below=3pt] at (1,0) {$s$};
+\end{scope}
+
+\node[heading] at (187,72) {The ordered pair};
+\begin{scope}[shift={(158,12)},x=49pt,y=49pt]
+  \fill[black!16] (.125,.625) rectangle (.375,.875);
+  \draw[window] (.125,.625) rectangle (.375,.875);
+  \draw[axis] (0,0) rectangle (1,1);
+  \draw[edge] (0,0)--(1,1);
+  \draw[reading] (0,1)--(1,0);
+  \fill (.5,.5) circle[radius=1.7pt];
+  \draw[axis] (.125,-.045)--(.375,-.045) (-.045,.625)--(-.045,.875);
+  \node[smalllabel,below=2.5pt] at (.25,-.045) {$U$};
+  \node[smalllabel,left=3pt] at (-.045,.75) {$V$};
+  \node[tag,right=2pt] at (1,1) {$\Delta$};
+  \node[tag,right=2pt] at (1,.04) {$(f,g)$};
+\end{scope}
+
+\node[heading] at (330,72) {The two atoms};
+\begin{scope}[shift={(286,22)}]
+  \fill[black!7] (-9,-6) rectangle (61,39);
+  \draw[window] (-9,-6) rectangle (61,39);
+  \foreach \x/\name in {0/P,26/a,52/b}{
+    \node[smalllabel,below=2pt] at (\x,-7) {$\name$};
+    \foreach \y in {0,16,32}{\fill[black!57] (\x,\y) circle[radius=1.25pt];}
+  }
+  \foreach \y/\name in {0/T,16/b,32/c}{
+    \node[smalllabel,left=3pt] at (-9,\y) {$\name$};
+  }
+  \draw[fill=white,line width=.9pt] (0,0) circle[radius=2.6pt];
+  \fill (52,16) circle[radius=2.5pt];
+  \draw[axis] (56,16)--(65,16);
+  \node[smalllabel,right=1.2pt] at (65,16) {$(b,b)\in\Delta_I$};
+\end{scope}

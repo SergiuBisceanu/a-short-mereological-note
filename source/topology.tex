@@ -1,15 +1,17 @@
 \section{What counts as a witness to difference}\label{sec:topology}
 Reading Evans led me to ask what follows when a whole has a property here that it lacks there. Evans infers inequality by the indiscernibility of identicals. Definite inequality takes a further modal premise \cite[p.~208]{evans}.
 
-Here the places already differ. What could witness that difference, and what would such a witness tell us about their occupants? Take the open sets of $X$ as positive tests. Write $x\mathrel{\#_X}y$ if disjoint open neighbourhoods witness the difference between $x$ and $y$. Mormann gives the Leibnizian reading of $T_0$ and $T_2$. Distinct points need only differ on some test for $T_0$. Hausdorff separation requires a pair of disjoint witnesses \cite[Prop.~5.7, Thm.~5.11]{mormann}.
+Here the places already differ. What could witness that difference? Take opens of $X$ as positive tests and write $x\mathrel{\#_X}y$ if $x$ and $y$ have disjoint open neighbourhoods. On Mormann's Leibnizian reading, $T_0$ requires a test distinguishing each unequal pair, $T_2$ a pair of disjoint witnesses \cite[Prop.~5.7, Thm.~5.11]{mormann}.
 
-Let $f,g:S\to X$ be two continuous readings of a varying parameter. Write $\Box$ when a claim holds throughout some neighbourhood of its current value.
-
-The principle that disagreement persists locally says that for each $s\in S$,
+For two continuous readings $f,g:S\to X$ of a varying parameter, when does disagreement persist throughout a neighbourhood of its current value? At $s\in S$ the principle is
 \[
                    f(s)\ne g(s)\ \Longrightarrow\ s\in\operatorname{int}_S\{t\in S:f(t)\ne g(t)\}. \tag{Stab}
 \]
-In modal notation this is $f\ne g\Rightarrow\Box(f\ne g)$, read pointwise. For all $S,f,g$, (Stab) holds exactly when $X$ is Hausdorff. Indeed, disagreement is the inverse image of the complement of the diagonal $\Delta_X$ under $(f,g)$. The two projections from $X^2$ test that complement itself. Its openness says precisely that each unequal pair lies in an open rectangle missing the diagonal, or equivalently that $x\ne y$ implies $x\mathrel{\#_X}y$ \cite{stacksHausdorff}.
+In modal notation, $f\ne g\Rightarrow\Box(f\ne g)$. Disagreement is the inverse image of $X^2\setminus\Delta_X$ under $(f,g)$. Taking the two projections tests that complement itself. Thus (Stab) holds for all $S,f,g$ exactly when $\Delta_X$ is closed, the classical Hausdorff criterion \cite{stacksHausdorff}.
+
+Figure~\ref{fig:diagonal} follows a single interval into the product square. The third panel applies the same test to the atoms of Figure~\ref{fig:wholes}. There the site they share forces the rectangle to meet the diagonal.
+
+\plate[.82]{diagonal-witness}{On $J=(1/8,3/8)$, the pair $(s,1-s)$ stays in $U\times V$ off the diagonal, with $U=J$ and $V=1-J$. In the incidence space of Section~\ref{sec:incidence}, even the least neighbourhood of $(P,T)$ (open circle) contains $(b,b)$.}{fig:diagonal}
 
 \smallskip\noindent\begin{minipage}{\linewidth}\small
 \renewcommand{\arraystretch}{1.17}
@@ -27,9 +29,9 @@ Totally separated & A clopen distinguishes each pair. & Each pair can be assigne
 \captionof{table}{Separation and eligible cuts. From $T_3$ upwards we use the Hausdorff conventions \cite{steen}.}
 \end{minipage}\par\medskip
 
-To form a cut, disjoint open witnesses must together cover $X$. Each is then \emph{clopen}. Both accounts in Figure~\ref{fig:wholes} use the same discrete space. Every distinct pair has disjoint witnesses and every subset is clopen. They still disagree about the occupant of $\{a,b\}$. The extra assumption that every pervaded subregion has an exact occupant is Casati and Varzi's \emph{Arbitrary Partition} principle \cite[\S4.1, (P.10)]{calosi}.
+To form a cut, the disjoint opens must cover $X$. Each is then \emph{clopen}. Both accounts in Figure~\ref{fig:wholes} have the same discrete site space and hence the same diagonal. They disagree about the occupant of $\{a,b\}$. Requiring every pervaded subregion to have an exact occupant is Casati and Varzi's \emph{Arbitrary Partition} principle \cite[\S4.1, (P.10)]{calosi}.
 
-In the sheaf topos $\Sh(X)$ the open sets are precisely the subobjects of the terminal object $1$ \cite{maclane}. Paasch considers subobjects as generalized parts \cite[\S13]{paasch}. Here they describe the regions available for testing. A proposition $U$ is \emph{decidable} if $U$ and $\neg U$ cover $X$, and \emph{stable under double negation} if $\neg\neg U=U$, where $\neg U=\operatorname{int}(X\setminus U)$. Here stability means that double negation leaves the proposition fixed. In (Stab) it meant that an inequality persists locally. The \emph{logical (space)invariant} is the inclusion of Boolean algebras
+The opens of $X$ are the subobjects of the terminal object $1$ in $\Sh(X)$ \cite{maclane}. Paasch reads subobjects as generalized parts \cite[\S13]{paasch}. Here they are regions we can test. Write $\neg U=\operatorname{int}(X\setminus U)$. A proposition $U$ is \emph{decidable} if $U$ and $\neg U$ cover $X$, and \emph{stable under double negation} if $\neg\neg U=U$. The \emph{logical (space)invariant} is the inclusion of Boolean algebras
 \[
  \B_X=\Clop(X)\ \hookrightarrow\ \D_X=\RO(X),
  \qquad \RO(X)=\{U:\operatorname{int}\overline U=U\}.

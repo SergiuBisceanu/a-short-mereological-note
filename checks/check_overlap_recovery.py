@@ -47,6 +47,25 @@ def check_two_blocks():
     assert len(set(inventories)) == len(inventories) == 16
     answers = check_thresholds(frozenset.union(*blocks), blocks, inventories)
     assert answers[:3] == [(1, False), (16, False), (16, True)]
+
+    # Try each possible shared site with the other block on the partner's side.
+    probes = {}
+    for block, other in (blocks, blocks[::-1]):
+        for shared in block:
+            left, right = sorted(block - {shared})
+            probes[shared] = (frozenset((left, shared)), other | {shared, right})
+    signatures = [frozenset(site for site, (side, partner) in probes.items()
+                            if side in inventory and partner in inventory)
+                  for inventory in inventories]
+    assert len(probes) == 6 and len(set(signatures)) == 16
+    pictured, = [inventory for inventory, signature in zip(inventories, signatures)
+                 if {"b", "e"} <= signature]
+    fusion = frozenset("abde")
+    whole = frozenset("abcdef")
+    partners = [part for part in pictured if part != whole and part | fusion == whole]
+    least = frozenset("bcef")
+    assert fusion in pictured and least in partners and all(least <= part for part in partners)
+    assert fusion & least == frozenset("be")
     print("Two three-site blocks: budget 1 distinguishes all 16 inventories; "
           "budget 2 first exhibits every proper part in every inventory.")
 

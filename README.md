@@ -4,7 +4,7 @@ Sergiu Alexandru Bîsceanu
 
 What can all the cuts of a whole tell us about the occupant of a chosen region? A cut reports whether both sides are exactly occupied. On three sites those answers can leave open whether a pair has an occupant, yet settle that any such part is indivisible and must share exactly one site with the only other atom.
 
-For a finite Boolean mereology with distinct exact locations and fusion represented by union, the paper characterizes which regions must or may have an occupant and gives every possible atom count. The closure of the diagonal identifies the atoms that obstruct a disjoint cut. Two copies of the three-site example then separate knowing a part from seeing it on a side. One shared site per cover suffices to determine the entire inventory, yet the fusion of one atom from each compound block needs two shared sites to appear. Theorem 6 gives the sharp bounds for both tasks on any given disjoint-cut record.
+For a finite Boolean mereology with distinct exact locations and fusion represented by union, the paper characterizes which regions must or may have an occupant and gives every possible atom count. Once an inventory is given, the diagonal of its incidence space records which atoms share a site. Two copies of the three-site example then separate knowing a part from seeing it on a side. One shared site per cover suffices to determine the entire inventory, yet the fusion of one atom from each compound block needs two shared sites to appear. Theorem 6 gives the sharp bounds for both tasks on any given disjoint-cut record.
 
 [Read the paper (PDF)](a-short-mereological-note.pdf) · [LaTeX source](source/A_short_mereological_note.tex) · [Notes on the references](references.html)
 
@@ -14,10 +14,12 @@ From the root of the repository, run
 
     tectonic source/A_short_mereological_note.tex
 
-The result is written next to the main TeX file. The manuscript also uses standard pdfLaTeX packages. The two vector figures are included in the source. To edit them, change the corresponding TikZ drawing, then rebuild that figure and the manuscript.
+The result is written next to the main TeX file. The manuscript also uses standard pdfLaTeX packages. All four vector figures are included in the source. To edit one, change its TikZ drawing, then rebuild it and the manuscript.
 
     tectonic source/figures/exact-locations.tex
+    tectonic source/figures/diagonal-witness.tex
     tectonic source/figures/stable-lifts.tex
+    tectonic source/figures/two-copies.tex
     tectonic source/A_short_mereological_note.tex
 
 The text and mathematics use Latin Modern. The figures use EB Garamond and Garamond Math. Their font files and licence are in [source/fonts](source/fonts/).
