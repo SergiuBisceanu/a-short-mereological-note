@@ -1,3 +1,4 @@
+% !TeX root = exact-locations.tex
 % Each panel uses the same three labelled columns. A row lists the
 % complete extent of one atom. Dots are the observed incidences.
 \path[use as bounding box] (0,0) rectangle (396,94);

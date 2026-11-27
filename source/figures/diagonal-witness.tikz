@@ -1,3 +1,4 @@
+% !TeX root = diagonal-witness.tex
 % Two views of the same map s |-> (s,1-s), then the least rectangle
 % around (P,T) in the incidence space of the compound. The finite panel
 % lists the whole product {P,a,b} x {T,b,c}, not its convex hull.

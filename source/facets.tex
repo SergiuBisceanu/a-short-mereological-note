@@ -1,19 +1,23 @@
+% !TeX root = A_short_mereological_note.tex
 \section{From compatible profiles to the logic of cuts}\label{sec:invariants}
-Identify places that pass the same positive tests. In the resulting finite $T_0$ space $X$, write $x\le y$ when $y$ passes every test passed by $x$. Opens are upsets. The least neighbourhoods $\uparrow x$ are the nonempty join-irreducible opens, so reverse inclusion recovers the profile order from its sheaf topos.
+Identify places that pass the same positive tests. In the resulting finite $T_0$ space $X$, write $x\le y$ if $y$ passes every test $x$ passes. Opens are upsets. The least neighbourhoods $\uparrow x$ are the nonempty join-irreducible opens, so their reverse inclusion recovers the order from $\Sh(X)$.
 
-Write $H_X=\overline{\Delta_X}$. The least neighbourhoods of $x,y$ meet exactly when the two have a common extension. Thus $H_X$ is the upper bound graph with its diagonal \cite{chen,mcmorris}. Which families admit a single common extension? The \emph{combinatorial (space)invariant} assigns to $X$ the complex
+The least neighbourhoods of $x,y$ meet exactly when the pair has a common extension. Thus $H_X=\overline{\Delta_X}$ is the upper bound graph with its diagonal \cite{chen,mcmorris}. All families with a common extension form a complex, the \emph{combinatorial (space)invariant}
 \[
  \CoINV[X]:=\{A\subseteq X : A\subseteq F_m\text{ for some maximal }m\},\qquad F_m=\{x:x\le m\}.
 \]
 Its maximal faces, or \emph{facets}, are the $F_m$. This is Minian's common-upper-bound complex \cite{minian}, a Dowker complex \cite{dowker}, also called the inseparability complex \cite[Def.~9.1]{cameron}. The diagonal already gives its facets. The row $H_X[x]$ is the union of the facets containing $x$, and $H_X[m]=F_m$ \cite[proof of Thm.~7.3]{cameron}. Since only $F_m$ contains $m$, the minimal rows are precisely the facets.
 
-\begin{theorem}[Computing $\LoINV$ from $\CoINV$]\label{th:bridge}
+\begin{theorem}[What $\LoINV$ remembers]\label{th:bridge}
 Let $q_K:\fac(K)\to\pi_0 K$ send each facet of a finite complex $K$ to its component. Writing $\Pow$ for power set, we have
 \[
  \boxed{\LoINV[X]\ \cong\ \Phi(\CoINV[X])},\qquad
  \Phi(K):=\bigl(\Pow(\pi_0 K)\xrightarrow{\,q_K^{-1}\,}\Pow(\fac(K))\bigr).
 \]
-A stable proposition chooses facets freely. It is decidable precisely when it takes all the facets of every component it meets. Given the truth sets of the stable propositions on $X$, one can recover the facets.
+Stable propositions choose facets, decidable ones whole components. The inclusion remembers exactly the multiset of facet counts per component. Facet sizes and intersections can vary. To recover them, evaluate each coatom $u$ (a maximal proper stable proposition) on the same set of profiles $X$. If $|u|_X$ is its truth set, then
+\[
+ \boxed{\CoINV[X]=\bigcup_{u\in\operatorname{Coat}(\D_X)}\Pow\bigl(X\setminus |u|_X\bigr)} .
+\]
 \end{theorem}
 \begin{proof}
 Put $K=\CoINV[X]$ and let $\sigma(x)$ be the facets containing $x$. A choice $J$ of facets holds at $x$ when every facet through $x$ was chosen. For $A\subseteq X$ this gives the adjunction
@@ -21,9 +25,11 @@ Put $K=\CoINV[X]$ and let $\sigma(x)$ be the facets containing $x$. A choice $J$
  R(J)=\{x:\sigma(x)\subseteq J\},\qquad L(A)=\bigcup_{x\in A}\sigma(x),\qquad
  L(A)\subseteq J\ \Longleftrightarrow\ A\subseteq R(J).
 \]
-Each $R(J)$ is open, and the private maxima give $L(R(J))=J$. An open $U$ meets $F_m$ exactly when it contains $m$. Hence $R(L(U))=\neg\neg U$, since both contain $x$ exactly when all its maximal extensions lie in $U$. This is the finite case of Esakia's representation by maximal profiles \cite[Prop.~3.3, Thm.~3.4]{grilletti}.
+Each $R(J)$ is open and $L(R(J))=J$, since each facet contains its own maximum. An open $U$ meets $F_m$ iff $m\in U$. Thus $R(L(U))=\neg\neg U$, since both contain $x$ iff every maximal extension of $x$ lies in $U$. This is Esakia's representation by maximal profiles in the finite case \cite[Prop.~3.3, Thm.~3.4]{grilletti}.
 
-A clopen is constant on comparable profiles, hence on each facet and throughout its component. Conversely, a union of components is both upward and downward closed \cite[Prop.~6.5]{cameron}. Selecting components $S$ therefore selects precisely the facets $q_K^{-1}(S)$. Finally, omitting just one facet $F$ gives the maximal proper stable open $R(\fac(K)\setminus\{F\})=X\setminus F$. Its ordinary complement recovers $F$.
+A clopen is constant on comparable profiles, hence on components. Unions of components are clopen \cite[Prop.~6.5]{cameron}, giving the map $q_K^{-1}$. A domain atom selects one component. The codomain atoms below its image count the facets there. These counts determine $q_K$ up to relabelling.
+
+A coatom chooses every facet except one, say $F$. It holds at $x$ exactly when $x\notin F$. Its ordinary complement is $F$, and every face lies in a facet.
 \end{proof}
 
-A single component is an atom of the smaller Boolean algebra. Its image contains one atom of the larger algebra per facet in that component. These counts determine $q_K$ up to relabelling. The truth sets recover the overlaps as well. Finiteness matters. On $[0,1]$ the usual and discrete topologies have the same diagonal closure and different clopens.
+Even one missing coatom can matter. Put two incomparable profiles $x,z$ below every point of a discrete set $M$ of at least two maxima. For one $m\in M$, delete just $x<m$. Both complexes remain connected through $z$. Only the choice $M\setminus\{m\}$ changes its truth set, and the facet at $m$ loses $x$. Finiteness also matters for the diagonal argument. The usual and discrete topologies on $[0,1]$ have the same closed diagonal and different clopens.

@@ -1,3 +1,4 @@
+% !TeX root = two-copies.tex
 % A dot marks membership in the exhibited side, a ring in its least
 % covering partner. At a shared site both marks occupy the same position.
 \path[use as bounding box] (0,0) rectangle (376,79);

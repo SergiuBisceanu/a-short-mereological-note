@@ -2,7 +2,10 @@
 
 from itertools import combinations, product
 
-from check_cuts import records_on
+if __package__:
+    from .check_cuts import records_on
+else:
+    from check_cuts import records_on
 
 
 def successful_covers(sites, inventory):

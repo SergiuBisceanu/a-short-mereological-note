@@ -83,7 +83,10 @@ class ProfileSpace:
 
         proper = self.stable - {self.sites}
         coatoms = {a for a in proper if not any(a < b for b in proper)}
-        assert self.facets == {self.sites - a for a in coatoms}
+        recovered_facets = {self.sites - truth for truth in coatoms}
+        assert recovered_facets == self.facets
+        recovered_faces = {face for facet in recovered_facets for face in subsets(facet)}
+        assert recovered_faces == self.faces
         for j in facet_sets:
             coherent = all(not (j & self.stars[x]) or self.stars[x] <= j
                            for x in self.sites)
@@ -183,20 +186,51 @@ def check_three_sites():
     assert tests.facets == {sites}
     assert (len(discrete.clopens), len(discrete.stable)) == (8, 8)
     assert discrete.facets == {frozenset({s}) for s in sites}
-    chosen_sites = frozenset({0, 1})
-    for atoms, expected, expected_lift in [
-        ((sites,), (4, 3, 0), chosen_sites),
-        ((chosen_sites, frozenset({1, 2})), (5, 5, 1), chosen_sites | {3}),
+    a, b, c = range(3)
+    w = p = 3
+    t = 4
+    for atoms, expected, expected_facets in [
+        ((sites,), (4, 3, 0), ({a, w}, {b, w}, {c, w})),
+        ((frozenset({a, b}), frozenset({b, c})), (5, 5, 1),
+         ({a, p}, {b, p, t}, {c, t})),
     ]:
         model = check_incidence(discrete, atoms, {union(a) for a in subsets(atoms)})
         assert (len(model.clopens), len(model.stable)) == (2, 8)
         by_size = Counter(map(len, model.faces))
         assert tuple(by_size[k] for k in (1, 2, 3)) == expected
-        # Figure 3 numbers a,b,c as 0,1,2 and the first atom as 3.
-        # Selecting the facets at a,b yields the stable choice 110.
-        facets_ab = frozenset(f for f in model.facets if f & chosen_sites)
-        assert model.decode(facets_ab) == expected_lift
-        assert expected_lift in model.stable and expected_lift not in model.clopens
+        # The three coatom choices 011, 101 and 110 omit a, b and c.
+        # Determine their truth sets from regular opens before consulting the diagram.
+        truth_by_choice = {u & sites: u for u in model.stable}
+        for omitted, facet in enumerate(expected_facets):
+            choice = sites - {omitted}
+            truth = truth_by_choice[choice]
+            assert model.decode({f for f in model.facets if f & choice}) == truth
+            assert model.sites - truth == facet
+            assert truth not in model.clopens
+
+
+def check_missing_coatom():
+    """Change one order relation and compare every stable truth set by its named maxima."""
+    for k in range(2, 7):
+        maxima = frozenset(range(k))
+        z, x = k, k + 1
+        # The profile z keeps the space connected whichever relation x loses.
+        common_upsets = tuple(frozenset({m}) for m in range(k)) + (maxima | {z},)
+        original = ProfileSpace(common_upsets + (maxima | {x},))
+        original_truth = {u & maxima: u for u in original.stable}
+        assert set(original_truth) == set(subsets(maxima))
+        assert original.clopens == {frozenset(), original.sites}
+        for omitted in maxima:
+            coatom = maxima - {omitted}
+            changed = ProfileSpace(common_upsets + (coatom | {x},))
+            changed_truth = {u & maxima: u for u in changed.stable}
+            assert changed_truth.keys() == original_truth.keys()
+            assert changed.clopens == original.clopens
+            for choice, truth in original_truth.items():
+                expected = truth | {x} if choice == coatom else truth
+                assert changed_truth[choice] == expected
+            assert x not in original_truth[coatom]
+            assert changed.faces < original.faces
 
 
 if __name__ == "__main__":
@@ -216,4 +250,6 @@ if __name__ == "__main__":
         print(f"{n} sites: {dict(counts)}")
         totals.update(counts)
     check_three_sites()
-    print(f"Total: {dict(totals)}. Both three-site examples passed.")
+    check_missing_coatom()
+    print(f"Total: {dict(totals)}. All three coatom rows passed in both three-site examples.")
+    print("Omitting a coatom can change the complex: all choices checked for 2–6 facets.")

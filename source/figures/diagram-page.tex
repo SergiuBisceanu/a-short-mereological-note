@@ -1,3 +1,4 @@
+% !TeX root = stable-lifts.tex
 % Common print style for the plates. Run XeLaTeX or Tectonic with the
 % manuscript's fonts/ directory next to these files or in their parent.
 \documentclass[11pt]{article}
@@ -10,6 +11,15 @@
   ItalicFont=EBGaramond-Italic.ttf,
   BoldFont=EBGaramond-Bold.ttf]
 \setmathfont{Garamond-Math.otf}[Path=\platefontpath]
+% Garamond Math shares glyphs between these Latin capitals and Greek
+% iota, rho and tau. Use the matching text italic so PDF copies retain
+% the Latin site-space and atom names.
+\DeclareSymbolFont{plateletters}{TU}{\rmdefault}{m}{it}
+\AtBeginDocument{%
+  \DeclareMathSymbol{I}{\mathalpha}{plateletters}{`I}%
+  \DeclareMathSymbol{P}{\mathalpha}{plateletters}{`P}%
+  \DeclareMathSymbol{T}{\mathalpha}{plateletters}{`T}%
+}
 \usepackage{tikz}
 \newsavebox\platebox
 \tikzset{

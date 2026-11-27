@@ -2,38 +2,29 @@
 
 Sergiu Alexandru Bîsceanu
 
-What can all the cuts of a whole tell us about the occupant of a chosen region? A cut reports whether both sides are exactly occupied. On three sites those answers can leave open whether a pair has an occupant, yet settle that any such part is indivisible and must share exactly one site with the only other atom.
+[Read the six-page paper](a-short-mereological-note.pdf) · [LaTeX source](source/A_short_mereological_note.tex) · [Annotated references](references.md)
 
-For a finite Boolean mereology with distinct exact locations and fusion represented by union, the paper characterizes which regions must or may have an occupant and gives every possible atom count.
+Pick two of three sites. Could a part occupy exactly that pair? Even if all three nontrivial cuts fail, the pair may have an occupant. If it does, that part must be indivisible and must share exactly one site with the only other atom. Theorem 1 gives the possible occupants and their atom counts for any region, assuming finite Boolean parts, distinct exact locations, and fusion by union.
 
-For a finite space of profiles, the combinatorial invariant $\operatorname{CoINV}[X]$ records which profiles have a common extension. The logical invariant $\operatorname{LoINV}[X]$ records the inclusion of decidable into stable propositions. Theorem 3 computes the second from the first. A stable proposition chooses any facets. It is decidable exactly when it chooses whole connected components. In the incidence space over named discrete sites, those components are the cut blocks and their unions are exactly the successful sides. Figure 3 works out the same choice of two facets for the simple and the compound.
+**What does the logic remember?** The combinatorial (space)invariant, `CoINV[X]`, records the families of profiles with a common extension. Its maximal families are called facets. The logical (space)invariant, `LoINV[X]`, records which stable propositions are decidable. A stable proposition chooses facets. A decidable one chooses whole connected components. Theorem 3 shows that the abstract inclusion remembers exactly how many facets lie in each component. Their sizes and intersections can vary.
 
-Two copies of the three-site example then separate knowing a part from seeing it on a side. One shared site per cover suffices to determine the entire inventory, yet the fusion of one atom from each compound block needs two shared sites to appear. Theorem 6 gives the sharp bounds for both tasks on any given disjoint-cut record.
+**What lets us go backwards?** Keep the truth set of each maximal proper stable proposition on the full set of profiles. Each such proposition omits one facet, and the profiles where it fails to hold are exactly that facet. In Figure 3 the choice `101` holds at the two outer sites in both wholes. What remains is an edge in the simple and a triangle in the compound.
 
-[Read the paper (PDF)](a-short-mereological-note.pdf) · [LaTeX source](source/A_short_mereological_note.tex) · [Notes on the references](references.html)
+With two copies, one shared site per cover suffices to identify every part. The fusion of one atom from each compound block takes two shared sites to appear on a cover. Theorem 6 gives the sharp overlap bounds for both tasks.
 
-## Reproducing the paper
+## Build the paper
 
-From the root of the repository, run
+Run these commands at the repository root with GNU Make, Tectonic (tested with 0.17.0), and Python 3. The first TeX build may download its package bundle. The checks use only the Python standard library.
 
-    tectonic source/A_short_mereological_note.tex
+```sh
+make paper
+make check
+```
 
-The result is written next to the main TeX file. The manuscript also uses standard pdfLaTeX packages. All four vector figures are included in the source. To edit one, change its TikZ drawing, then rebuild it and the manuscript.
+`make paper` rebuilds the four vector figures and writes the [public PDF](a-short-mereological-note.pdf). Edit the manuscript through [its main TeX file](source/A_short_mereological_note.tex), which loads the section files and defines their macros. To edit a figure, change its [TikZ drawing](source/figures/) and run `make paper`. The figure fonts and their licence are [included here](source/fonts/).
 
-    tectonic source/figures/exact-locations.tex
-    tectonic source/figures/diagonal-witness.tex
-    tectonic source/figures/stable-lifts.tex
-    tectonic source/figures/two-copies.tex
-    tectonic source/A_short_mereological_note.tex
+## What the checks cover
 
-The text and mathematics use Latin Modern. The figures use EB Garamond and Garamond Math. Their font files and licence are in [source/fonts](source/fonts/).
-
-## Finite checks
-
-The proofs are in the paper. These independent enumerations use Python 3 and its standard library.
-
-    python3 checks/check_invariants.py
-    python3 checks/check_cuts.py
-    python3 checks/check_overlap_recovery.py
-
-The first program checks the inverse-image formula for the two invariants, the closure of the diagonal, and the atoms recovered by stable lifts on every labelled nonempty finite T₀ space through four sites. It also checks the two truth sets for the facet choice $110$ in Figure 3. The second enumerates all faithful Boolean inventories on one to five discrete sites and checks exact occupancy, the possible atom counts, least covering partners, and minimum overlap for a given occupied region. The third compares the least overlap needed to identify an inventory with the least needed to exhibit every part, including the example of two three-site blocks.
+- [Profile spaces](checks/check_invariants.py) checks both directions of Theorem 3 on every labelled nonempty finite T₀ space through four points and its enumerated incidence spaces. It also checks every row of Figure 3 and examples where omitting one coatom hides a change in a facet.
+- [Disjoint cuts](checks/check_cuts.py) enumerates faithful Boolean inventories on one through five discrete sites, checking possible occupants, atom counts, and least overlaps for a given occupied region.
+- [Overlapping covers](checks/check_overlap_recovery.py) compares the overlap needed to identify an inventory with the overlap needed to exhibit each part, including the two-copy example.
