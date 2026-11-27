@@ -1,12 +1,8 @@
 % !TeX root = A_short_mereological_note.tex
 \section{What the cuts tell us about a region}\label{sec:inverse}
-Let $X$ be a finite nonempty set of named \emph{elementary sites}. A region is specified by its sites. In a finite topological space we take the connected components as sites and their unions as regions, giving exactly the clopen sets.
+Let $X$ be a finite nonempty set of named \emph{sites}. In a finite topological space we take the components as sites, so their unions are just the clopen regions. An \emph{inventory} assigns distinct exact locations $E(p)$ to the Boolean parts, taking $0$ to $\varnothing$, $1$ to $X$ and fusions to unions. The atom locations form a minimal cover \cite[\S2]{hearne}. Conversely, each member of a minimal cover has a private site, so distinct subfamilies have distinct unions. These locations determine parthood, since $E(p)\subseteq E(r)$ gives $E(p\vee r)=E(r)$ and hence $p\le r$.
 
-An \emph{inventory} assigns each part $p$ an exact location $E(p)$. The map $E$ is injective, sends $0$ to $\varnothing$ and $1$ to $X$, and takes fusions to unions. Thus $E(p)\subseteq E(r)$ implies $E(p\vee r)=E(r)$, hence $p\le r$.
-
-The atom locations form a minimal cover of $X$ \cite[\S2]{hearne}. Each atom has a \emph{private site}. Conversely, the private sites of a minimal cover distinguish all subfamily unions, giving an inventory.
-
-Occupants of complementary sides fuse to the whole, so every atom lies on one side. Conversely, if no atom crosses, the atoms on either side fuse to fill it. Joining sites occupied by a common atom gives connected components, or \emph{blocks}. By the exact-set criterion of Järvinen and Radeleczki \cite[Prop.~3.5]{jarvinen}, their unions are exactly the successful sides. Thus the blocks are the minimal nonempty successful sides. With contact read as intersection of locations, one block gives Varzi's self-connection condition \cite[eq.~(48)]{varzi1996}. With $s$ blocks there are $k^s$ successful assignments to $k$ named sides, allowing empty sides.
+A cut succeeds iff no atom crosses it. Join sites occupied by a common atom. By the exact-set criterion of Järvinen and Radeleczki \cite[Prop.~3.5]{jarvinen}, the resulting components, or \emph{blocks}, are the minimal nonempty successful sides. Their unions give all successful sides. A single block gives Varzi's self-connection condition for contact by intersection \cite[eq.~(48)]{varzi1996}. With $s$ blocks there are $k^s$ successful assignments to $k$ named sides, allowing empty sides.
 
 \begin{theorem}[The inverse cut problem]\label{th:inverse}
 Among inventories with the same cut record, a nonempty region $U$ is always occupied exactly when it is a union of blocks. It can be occupied exactly when every block meeting $U$ in a single site lies wholly in $U$.
@@ -14,31 +10,46 @@ Among inventories with the same cut record, a nonempty region $U$ is always occu
 When $U$ can be occupied, let $m$ count its sites, $h$ the blocks it meets, and $t$ the blocks in which it takes at least two sites. The possible atom counts of its occupant are precisely $h,h+1,\ldots,m-t$.
 \end{theorem}
 \begin{proof}
-One atom per block gives the same cuts and occupies only unions of blocks. Select the atoms of an occupant of $U$. In each block that $U$ meets only partly, some selected atom meets an unselected one by connectedness. The selected atom's private site and the shared site both lie in $U$.
+One atom per block occupies only unions of blocks. In a block partly occupied by $U$, some selected atom meets an unselected one. Its private site and the shared site both lie in $U$. More generally, whenever $U$ takes $d\ge2$ sites of a block, at most $d-1$ atoms can be selected there, since several atoms require a shared site as well as their private sites.
 
-If $U$ takes $d\ge2$ sites of a block, connectedness requires a shared site as well as the private sites whenever several atoms are selected. Hence at most $d-1$ are selected. To realize any $1\le k\le d-1$, reserve one site of the trace and partition the others into $k$ nonempty groups. Add the reserved site to each group to form the selected atom locations. If the block extends outside $U$, its remaining sites and the reserved site form one more atom location. The cover is connected and minimal. Give each unused or singleton block one atom. Independent choices yield every total from $h$ to $m-t$.
+For any $1\le k\le d-1$, reserve one site in the trace of $U$ and partition the others into $k$ nonempty groups. Add the reserved site to each group. If the block extends outside $U$, its remaining sites together with the reserved site form one more atom. Give each unused or singleton block one atom. The choices are independent and realize every total in the stated interval.
 \end{proof}
 
-An \emph{omission question} asks whether any nonzero part fits wholly outside one named elementary site. It is an edge-detection query on the remaining sites \cite[\S1]{angluin}. A no means that every atom occupies the omitted site. Our record consists of the cuts, the sites queried and their answers.
+Delete a site $s$. Can a part fill all of $X\setminus\{s\}$? Include the formal zero for the empty region. In the terminology of knowledge spaces, the sites with a yes form the \emph{inner fringe} of $X$. Hockemeyer computes it from a known basis \cite[Thm.~1(i)]{hockemeyer}. Here the atom locations are what we seek.
 
-\begin{corollary}[When the record determines the parts]\label{cor:threshold}
-Cuts alone determine the inventory iff every block has at most two sites. With several blocks, omission answers give the same criterion. On a single three-site block any two distinct questions suffice, and one never does. On a single block of $n\ge4$ sites, let $N$ be the set of sites with a no. Among records that can occur, precisely these determine the inventory.
-\[
-\begin{array}{@{}l@{\quad\Longrightarrow\quad}l@{}}
-\text{Every answer no, at most one site unasked} & \text{one atom at }X.\\
-\text{Some answer yes, }X\setminus N=\{p,q\},\ p\ne q
- & \text{two atoms at }N\cup\{p\},\,N\cup\{q\}.
-\end{array}
-\]
+\begin{corollary}[When exact answers determine the parts]\label{cor:threshold}
+Given all cuts and exact answers for any choice of single-site deletions, the locations of all parts are determined iff every block passes the following test. Count each answer in the block of the omitted site.
+\begin{center}\normalfont\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Sites in the block & Exact answers needed for uniqueness\\
+\midrule
+$1,2$ & Cuts alone suffice.\\
+$3$ & At least two distinct sites queried.\\
+$4$ & Three yeses, or all four queried with zero or two yeses.\\
+$n\ge5$ & $n-1$ yeses.\\
+\bottomrule
+\end{tabular}
+\end{center}
 \end{corollary}
 \begin{proof}
-By Theorem~\ref{th:inverse}, cuts alone fix the inventory iff only unions of blocks can be occupied. This holds exactly when no block has more than two sites. With several blocks each omission question has a yes from another block. On three sites relabel the opening table. Each question splits it into two pairs.
+Adjoin the other blocks whole. In the block $C$ of $s$, filling $C\setminus\{s\}$ requires omitting every atom through $s$, along with its private sites. Thus $s$ is private to exactly one atom and is its only private site. Conversely, removing that atom leaves exactly the required region.
 
-In a compound each atom needs a private site outside $N$. With at most one site available the whole is simple. A yes excludes the simple, so if only $p,q$ remain, one must be private to each of two atoms.
+Theorem~\ref{th:inverse} settles blocks of size at most two, the opening table those of size three. For $n\ge4$, let $G$ be the full set of yes sites and $B=C\setminus G$. Connectedness forces $B\ne\varnothing$. Every proper $G$ occurs. The simple gives $G=\varnothing$. For $|G|\ge2$, take $B\cup\{g\}$ for each $g\in G$. For $|G|=1$, use the construction below. An incomplete record thus allows two distinct completions unless $n-1$ sites have answered yes.
 
-Conversely, adjoin a nonempty $C$ to each class of a partition of the remaining sites into at least two groups. The resulting atoms have private sites and form one block with common intersection $C$. If every answer was no, two unasked sites can be private to two atoms sharing the rest. The simple gives the same replies. With a yes and at least three sites outside $N$, use $C=N$ if nonempty, otherwise take one unasked site if available. Different bipartitions give different inventories. If every site was asked and all answered yes, connectedness requires a shared site and minimality a private one. Swapping their names changes the inventory and preserves the answers.
+If $|B|=1$, its site must join all $n-1$ atoms. If $|B|=|G|=2$, a third atom would need both sites of $B$ privately, leaving no shared site. Both atoms must therefore occupy both sites of $B$. If $G=\varnothing$, a compound needs two private sites per atom and a shared site. Two private groups joined at one further site realize this on every $n\ge5$.
+
+In the remaining cases the answers leave a choice. For $G\ne\varnothing$ and $|B|\ge3$ take $B$ and the pairs $\{g,r\}$ for $g\in G$. Any $r\in B$ works. For $|B|=2$, $|G|\ge3$, delete one site of $B$ from one atom $B\cup\{g\}$. One site of $B$ still joins all atoms, the other still meets at least two.
 \end{proof}
 
-The British philosopher Nick Land asked, ``Does `Three is the smallest unit of irreducible non-unity' sound right to people?''\footnote{See Land's \href{https://x.com/xenocosmography/status/1940619118174261484}{post on X, 3 July 2025} \cite{landPost}. In \href{https://tradition.st/wp-content/uploads/2025/02/Iamblichus-The-Theology-of-Arithmetic.pdf\#page=36}{Nicomachus' account} the triad is likened to an ``unyielding'' person (\href{https://assets.acuity.institute/library/assets/5b5a4ae080b47deb9c8e1efcc67adda1ae247a424a5029ecceadfdba1c5f8031.pdf\#page=37}{{\fontencoding{LGR}\fontfamily{cmr}\selectfont >ateir'hc}}) because three units cannot be divided into two equal groups \cite[p.~52 and n.~7]{psIamblichus}.} Call a compound irreducible under disjoint cuts if every nontrivial cut fails. Two atoms on two sites need a private site apiece, so the cut separates them. A third site lets them meet. Three is the least number of sites on which a compound and a simple can agree on every cut.
+On four sites suppose $bcd$ is the only occupied triple. The atom private at $a$ must meet another with at least two private sites. That accounts for all four sites. The atoms fill $bcd$ and $ar$, where $r$ can be $b,c$ or $d$. The answers settle how many atoms there are and leave open where they meet. On five sites even the count can disappear. One atom filling $abcde$ and two atoms filling $abc,cde$ answer no to every deletion.
 
-For $U=\{a,b\}$ the bounds $h=m-t=1$ force any occupant to be an atom. Both conclusions use distinct exact locations. Two coincident atoms fit on one site, and replacing $P$ by a coincident pair makes the occupant of $U$ divisible without changing a cut.
+\smallskip\noindent\emph{What if we keep asking about pairs?} Within a nonsingleton block a part that fits inside a pair fills it, since no singleton is occupied. On four sites two positive pairs force the inventory. If $ab,ac$ are occupied, both are atoms by Theorem~\ref{th:inverse}. Since $b,c$ must stay private, the atom reaching $d$ can only be $ad$. With $ab$ alone positive its partner could be $acd$ or $bcd$. With every pair negative the simple and two overlapping triples agree.
+
+\noindent\emph{Exact pair criterion.} In a block of at least four sites, draw an edge for each observed yes pair. Every edge is an atom with a private endpoint, so each component with edges is a star, with all its edges meeting at a centre. Let $k$ count the stars and $w$ the sites on no edge. \emph{The inventory is determined iff each star has at least two edges and either $w\le1$, or $w=2$, $k=1$ and a queried no joins the centre to one of the two spare sites.} A pair crossing blocks is occupied iff both sites are singleton blocks.
+
+Indeed, each star of two or more edges fixes its centre. Every further atom needs a private spare site and can meet a star only at its centre. With no spare sites the edges exhaust the atoms and must form one star. With one, a single atom must join it to every centre. For one star with two spare sites, either one triple or two pairs attach them to the centre. Testing either pair distinguishes these inventories.
+
+For the converse suppose $w>0$ and choose a centre for each star. Let $S$ consist of the centres and spare sites. When $|S|\ge3$, adding $S$ as one atom realizes precisely the observed yes pairs, with either orientation of a single-edge star. When $|S|\ge4$ and two spare sites $u,v$ remain, the two atoms $S\setminus\{u\}, S\setminus\{v\}$ can replace $S$ without adding a pair. Here $|S|\le2$ leaves just one star and one spare site.
+
+Distinct locations matter. Two coincident atoms fit on one site. Replacing $P$ by a coincident pair makes the occupant of $ab$ divisible without changing a cut.

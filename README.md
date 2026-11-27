@@ -1,5 +1,5 @@
 # A short mereological note
 
-When all three nontrivial cuts of a three-site whole fail, any part filling a pair is an atom sharing exactly one site with the other atom. For finite Boolean parts with distinct exact locations and fusion by union, we classify the possible occupants. The abstract logic counts facets per component. Two answers about which sites a part can avoid identify the three-site inventory. We characterize when such answers suffice and how much overlap is needed to exhibit every part.
+When every nontrivial cut of a three-site whole fails, a part filling a pair must be an atom sharing exactly one site with the other atom. Two questions about named pairs settle the entire inventory. For finite Boolean parts with distinct locations and fusion by union, we characterize when exact answers about pairs or single-site deletions determine every part. The logic of cuts counts facets per component. One shared site can reveal a fusion that needs two to appear on a cover.
 
 [PDF](a-short-mereological-note.pdf) · [TeX](source/A_short_mereological_note.tex)

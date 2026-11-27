@@ -1,16 +1,16 @@
 % !TeX root = A_short_mereological_note.tex
-Pick two of the three sites $a,b,c$. Could a part of the whole occupy exactly that pair? A \emph{cut} divides the sites into two complementary regions and asks whether each nonempty side has an exact occupant. We get one answer for the two sides together.
+Pick two of the three sites $a,b,c$. Could a part occupy exactly that pair? A \emph{cut} gives one answer for two complementary regions. It succeeds when each nonempty side is the exact location of a part.
 
 In Figure~\ref{fig:wholes} the \emph{simple} fills all three sites and has no proper parts. The compound has two \emph{atoms}, themselves simple. $P$ occupies $a,b$ and $T$ occupies $b,c$. They share $b$ without sharing a part. Varzi asks how far an extended simple must mirror its region \cite[\S3.3.2]{varzi}. Leonard describes this partial interpenetration of two simples \cite[\S3.1]{leonard}.
-\plate{exact-locations}{Each row shows the full location of one atom. In the compound, both rows meet at $b$.}{fig:wholes}
+\plate{exact-locations}{Each row shows one atom's full location. The compound's two atoms meet at $b$.}{fig:wholes}
 Try $\{a,b\}\mid\{c\}$. Neither side has an occupant in the simple. In the compound $P$ fills the first and nothing fills the second. All three nontrivial cuts fail in both accounts.
 
-Take the parts to be the nonzero elements of a finite Boolean algebra, with distinct exact locations and fusion given by union. The whole fills the space. Each atom needs a private site, since removing it would otherwise leave the whole's location unchanged. Three atoms would need all three sites privately and every cut would succeed.
+Take the parts to be the nonzero elements of a finite Boolean algebra, with distinct exact locations and fusion given by union. The whole fills the space. Each atom needs a \emph{private site}, one it alone occupies. Otherwise its removal would leave the whole's location unchanged. Three atoms would need all three sites privately and every cut would succeed.
 
 If a part fills $\{a,b\}$, the whole must therefore have exactly two atoms, one of them the occupant of the pair. The other must reach $c$. If it missed the pair, the cut would succeed. If it occupied the entire pair, the first atom would lose its private site.
 
 \smallskip\noindent\textbf{The cuts leave open whether anything fills the pair. If something does, it is indivisible and shares exactly one of its two sites with the other atom.}\par\smallskip
-Which site do they share? Wiseman lists the four connected minimal covers of three named sites \cite{wiseman}, precisely the inventories compatible with these failures. Two questions about one side at a time distinguish them.
+Which site do they share? Wiseman's four connected minimal covers of three named sites \cite{wiseman} give all possibilities. Two questions about one side at a time distinguish them.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}lcc@{}}
@@ -24,4 +24,6 @@ Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Theorem~\ref{th:inverse} asks what a cut record settles for any region. Corollary~\ref{cor:threshold} asks when answers about one side suffice to locate every part.
+Two atoms on two sites need a private site apiece. A third site lets them meet. Three is therefore the first size on which a compound and a simple can agree on every cut.\footnote{The British philosopher Nick Land asked, ``Does `Three is the smallest unit of irreducible non-unity' sound right to people?'' See Land's \href{https://x.com/xenocosmography/status/1940619118174261484}{post on X, 3 July 2025} \cite{landPost}. In \href{https://tradition.st/wp-content/uploads/2025/02/Iamblichus-The-Theology-of-Arithmetic.pdf\#page=36}{Nicomachus' account} the triad is likened to an ``unyielding'' person (\href{https://assets.acuity.institute/library/assets/5b5a4ae080b47deb9c8e1efcc67adda1ae247a424a5029ecceadfdba1c5f8031.pdf\#page=37}{{\fontencoding{LGR}\fontfamily{cmr}\selectfont >ateir'hc}}) because three units cannot be divided into two equal groups \cite[p.~52 and n.~7]{psIamblichus}.}
+
+Write $ab$ for the region $\{a,b\}$. Here a pair is what remains after deleting one site. On four sites a deletion leaves a triple. With atoms at $ab$ and $bcd$, a part fits inside $abd$ and none fills it.

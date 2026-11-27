@@ -1,6 +1,6 @@
 # Notes on the references
 
-*A short mereological note* · 27 November 2026
+*A short mereological note* · 28 November 2026
 
 The entries follow the bibliography’s numbering. Each identifies the passage used and its bearing on the argument.
 
@@ -10,9 +10,9 @@ The entries follow the bibliography’s numbering. Each identifies the passage u
 
 [Learning a Hidden Hypergraph](https://www.jmlr.org/papers/v7/angluin06a.html)
 
-Section 1 defines an edge-detection query. Does the chosen set contain an entire edge? With atom locations as edges, the minimal regions returning yes are precisely those locations, since each atom has a private site. The paper allows queries on arbitrary sets. The omission question in the note uses only the regions obtained by removing one site from the whole. [Article text, p. 2215](https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf#page=1)
+Section 1 defines an edge-detection query. Does the chosen set contain an entire edge? With atom locations as edges, the minimal regions returning yes are precisely those locations, since each atom has a private site. The paper allows queries on arbitrary sets. The containment test in the note asks whether any part fits inside the region left by deleting one site from the whole. With several cut blocks, a part in another block always fits. Exact occupancy asks whether some part fills the entire remaining region. [Article text, p. 2215](https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf#page=1)
 
-There is an older description in voting theory. Call a region winning if it contains an entire atom. A site is a *veto player* if it belongs to every winning region, equivalently to every minimal winning region. Omitting it makes the remaining region lose. This identifies exactly what the omission answers record. The inverse question adds the successful cuts and asks which atom locations the combined record forces. [Ishikawa and Nakamura (1979), §3, p. 228](https://orsj.org/wp-content/or-archives50/pdf/e_mag/Vol.22_03_225.pdf#page=4) · [Aziz (2008), Proposition 4.4](https://arxiv.org/pdf/0809.0519#page=5)
+There is an older description in voting theory. Call a region winning if it contains an entire atom. A site is a *veto player* if it belongs to every winning region, equivalently to every minimal winning region. Omitting it makes the remaining region lose. This describes the containment answers on a block. The inverse question adds the successful cuts and asks which atom locations the combined record forces. [Ishikawa and Nakamura (1979), §3, p. 228](https://orsj.org/wp-content/or-archives50/pdf/e_mag/Vol.22_03_225.pdf#page=4) · [Aziz (2008), Proposition 4.4](https://arxiv.org/pdf/0809.0519#page=5)
 
 <a name="bittner"></a>
 
@@ -114,13 +114,21 @@ Proposition 3.3 says that a regular proposition holds at a profile precisely whe
 
 [Minimal Covers of Finite Sets](https://web.math.utk.edu/~cwagner/papers/minimal.pdf)
 
-In §2, equation (1), Hearne and Wagner count minimal covers by assigning the points covered once to the members they distinguish, then assigning each remaining point to at least two members. The points covered once are the private sites in the note. The inverse question fixes different data, namely the cut blocks and the sites common to every member. [Counting argument, p. 248](https://web.math.utk.edu/~cwagner/papers/minimal.pdf#page=2)
+In §2, equation (1), Hearne and Wagner count minimal covers by assigning the points covered once to the members they distinguish, then assigning each remaining point to at least two members. The points covered once are the private sites in the note. For a connected cover, the negative containment answers identify the sites common to every member. A positive exact-occupancy answer after deleting a site says that this was the sole private site of a member. This second test applies separately in each cut block. [Counting argument, p. 248](https://web.math.utk.edu/~cwagner/papers/minimal.pdf#page=2)
 
 [Journal record](https://www.sciencedirect.com/science/article/pii/0012365X73901416)
 
+<a name="hockemeyer"></a>
+
+## 13. C. Hockemeyer
+
+[Using the Basis of a Knowledge Space for Determining the Fringe of a Knowledge State](https://doi.org/10.1006/jmps.1997.1170)
+
+Theorem 1(i), p. 276, computes the *inner fringe* of a state from its basis. Applied to a whole block, deleting a site leaves an occupied region precisely when the basis members that avoid that site cover the rest of the block. Here the basis consists of the atom locations. The note asks the inverse question. Given the cut blocks and some of these deletion answers, when are the atom locations forced?
+
 <a name="jarvinen"></a>
 
-## 13. J. Järvinen and S. Radeleczki
+## 14. J. Järvinen and S. Radeleczki
 
 [Pseudo-Kleene Algebras Determined by Rough Sets](https://doi.org/10.1016/j.ijar.2023.108991)
 
@@ -130,7 +138,7 @@ Proposition 3.5 says that a region is exact for a reflexive relation precisely w
 
 <a name="johnstonePointless"></a>
 
-## 14. P. T. Johnstone
+## 15. P. T. Johnstone
 
 [The Point of Pointless Topology](https://doi.org/10.1090/S0273-0979-1983-15080-2)
 
@@ -140,17 +148,17 @@ Section 4, p. 47, explains why a closed localic diagonal gives a stronger axiom 
 
 <a name="landPost"></a>
 
-## 15. N. Land (@xenocosmography)
+## 16. N. Land (@xenocosmography)
 
 [Post on irreducible non-unity, 3 July 2025](https://x.com/xenocosmography/status/1940619118174261484)
 
-Land asks, “Does ‘Three is the smallest unit of irreducible non-unity’ sound right to people?” On the reading developed after Corollary 2, a compound whole has proper parts and is irreducible under disjoint cuts when every nontrivial cut fails. With distinct exact locations and fusion given by union, three is the least number of elementary sites on which a compound and a simple can agree on every such cut. His earlier essays develop the tripod analogy.
+Land asks, “Does ‘Three is the smallest unit of irreducible non-unity’ sound right to people?” On the reading developed in the opening, a compound whole has proper parts and is irreducible under disjoint cuts when every nontrivial cut fails. With distinct exact locations and fusion given by union, three is the least number of elementary sites on which a compound and a simple can agree on every such cut. His earlier essays develop the tripod analogy.
 
 <a name="landTripod"></a>[Reign of the Tripod (2011)](https://oldnicksite.wordpress.com/2011/09/23/reign-of-the-tripod/) · <a name="landTriangles"></a>[Rough Triangles (2013)](https://legrandcontinent.eu/fr/wp-content/uploads/sites/2/2025/06/XENOSYSTEMS_FRAGMENTS-1.pdf#page=25)
 
 <a name="leonard"></a>
 
-## 16. M. Leonard
+## 17. M. Leonard
 
 [What Is Mereological Harmony?](https://doi.org/10.1007/s11229-015-0822-1)
 
@@ -160,7 +168,7 @@ Section 3.1 considers two extended simples whose locations partly coincide, with
 
 <a name="maclane"></a>
 
-## 17. S. Mac Lane and I. Moerdijk
+## 18. S. Mac Lane and I. Moerdijk
 
 [Sheaves in Geometry and Logic: A First Introduction to Topos Theory](https://doi.org/10.1007/978-1-4612-0927-0)
 
@@ -170,7 +178,7 @@ Chapter II develops sheaves on a topological space. Chapter IV, Proposition 7.6 
 
 <a name="mcmorris"></a>
 
-## 18. F. R. McMorris and T. Zaslavsky
+## 19. F. R. McMorris and T. Zaslavsky
 
 [Bound Graphs of a Partially Ordered Set](https://people.math.binghamton.edu/zaslav/Tpapers/bdg.pdf)
 
@@ -180,7 +188,7 @@ The definition of the upper bound graph assigns an edge to two distinct elements
 
 <a name="minian"></a>
 
-## 19. E. G. Minian
+## 20. E. G. Minian
 
 [The Geometry of Relations](https://doi.org/10.1007/s11083-010-9146-4)
 
@@ -190,7 +198,7 @@ In the section on posets, finite spaces and nerves, Minian applies Dowker’s co
 
 <a name="mormann"></a>
 
-## 20. T. Mormann
+## 21. T. Mormann
 
 [Topological Aspects of Epistemology and Metaphysics](https://link.springer.com/chapter/10.1007/978-3-030-51821-9_7)
 
@@ -200,7 +208,7 @@ Section 5, Proposition 5.7 and Theorem 5.11 of the published chapter, identifies
 
 <a name="paasch"></a>
 
-## 21. JT Paasch
+## 22. JT Paasch
 
 [Topos Theory and Mereology](https://doi.org/10.3390/philosophies11040134)
 
@@ -208,17 +216,17 @@ Section 13, pp. 42–46, describes subobjects as generalized parts and orders th
 
 <a name="psIamblichus"></a>
 
-## 22. Pseudo-Iamblichus
+## 23. Pseudo-Iamblichus
 
 [*The Theology of Arithmetic*, trans. Robin Waterfield (Phanes Press, 1988), p. 52](https://tradition.st/wp-content/uploads/2025/02/Iamblichus-The-Theology-of-Arithmetic.pdf#page=36)
 
-In the excerpt headed “From Nicomachus’ Theology”, the triad is likened to an “unyielding” person. Waterfield uses “unyielding” for <span lang="grc">ἀτειρής</span>. The comparison turns on the impossibility of dividing three units into two equal groups. The adjective occurs on p. 18, line 10, of Vittorio de Falco’s Greek edition (Teubner, 1922). Corollary 2 concerns every disjoint cut, including an unequal division of the sites.
+In the excerpt headed “From Nicomachus’ Theology”, the triad is likened to an “unyielding” person. Waterfield uses “unyielding” for <span lang="grc">ἀτειρής</span>. The comparison turns on the impossibility of dividing three units into two equal groups. The adjective occurs on p. 18, line 10, of Vittorio de Falco’s Greek edition (Teubner, 1922). The opening argument concerns every disjoint cut, including an unequal division of the sites.
 
 [Greek text, p. 18, lines 9–11](https://assets.acuity.institute/library/assets/5b5a4ae080b47deb9c8e1efcc67adda1ae247a424a5029ecceadfdba1c5f8031.pdf#page=37) · [Translator’s edition record](https://robinwaterfield.com/book/ps-iamblichus-the-theology-of-arithmetic/)
 
 <a name="robertson"></a>
 
-## 23. N. Robertson and P. D. Seymour
+## 24. N. Robertson and P. D. Seymour
 
 [Graph Minors. X. Obstructions to Tree-Decomposition](https://doi.org/10.1016/0095-8956(91)90061-N)
 
@@ -228,7 +236,7 @@ Section 3, p. 159, defines the connectivity of an edge subset in a fixed hypergr
 
 <a name="spendlove"></a>
 
-## 24. K. Spendlove and R. Vandervorst
+## 25. K. Spendlove and R. Vandervorst
 
 [The Algebra of Semi-flows: A Tale of Two Topologies](https://arxiv.org/abs/2207.06971v2)
 
@@ -238,7 +246,7 @@ Proposition 2.26 identifies the atoms of the regular-closed algebra with the clo
 
 <a name="stacksHausdorff"></a>
 
-## 25. The Stacks Project Authors
+## 26. The Stacks Project Authors
 
 [The Stacks Project · Tag 08ZE](https://stacks.math.columbia.edu/tag/08ZE)
 
@@ -246,7 +254,7 @@ Topology, Lemma 5.3.1, Tag 08ZE. A space is Hausdorff if and only if its diagona
 
 <a name="steen"></a>
 
-## 26. L. A. Steen and J. A. Seebach, Jr.
+## 27. L. A. Steen and J. A. Seebach, Jr.
 
 [Counterexamples in Topology](https://doi.org/10.1007/978-1-4612-6290-9)
 
@@ -256,7 +264,7 @@ The section “Separation Axioms” in the second edition gives the definitions 
 
 <a name="varzi1996"></a>
 
-## 27. A. C. Varzi
+## 28. A. C. Varzi
 
 [Parts, Wholes, and Part-Whole Relations: The Prospects of Mereotopology](https://www.columbia.edu/~av72/papers/Dke_1996.pdf)
 
@@ -264,7 +272,7 @@ Equation (48) defines a whole as self-connected when any two nonzero summands wh
 
 <a name="varzi"></a>
 
-## 28. A. C. Varzi
+## 29. A. C. Varzi
 
 [Spatial Reasoning and Ontology: Parts, Wholes, and Locations](https://www.columbia.edu/~av72/papers/Space_2007.pdf)
 
@@ -272,11 +280,11 @@ Section 3.3.2 describes top mirroring, the assumption that appropriate subregion
 
 <a name="wiseman"></a>
 
-## 29. G. Wiseman
+## 30. G. Wiseman
 
 [Number of Connected Minimal Covers of n Vertices](https://oeis.org/A293510)
 
-Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the opening table. The note shows why two omission answers distinguish the four possibilities. On four sites it gives distinct covers that agree on every omission.
+Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the opening table. Any two of the three one-site deletions distinguish these four covers. On three sites the surviving pair contains a part precisely when it is exactly occupied. On four sites the surviving region is a triple and these two tests can give different answers. Even all four exact answers can leave the shared site undetermined.
 
 In a related worked example, Järvinen and Radeleczki calculate the lower approximation of {a,b} in the fixed path a–b–c as {a}, which singles out b as the site in the pair related to c.
 

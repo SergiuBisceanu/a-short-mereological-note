@@ -1,42 +1,36 @@
 % !TeX root = A_short_mereological_note.tex
 \section{What one shared site buys}
-What would it take to see $P$ on a side? Allow two proper nonempty regions to cover $X$ with at most $k$ sites in common. Record whether both are exactly occupied. Write $p^*$ for the material complement of $p$. A part $r$ can partner $p$ iff
+Allow two proper nonempty regions covering $X$ to share at most $k$ sites. Does each have an exact occupant? Writing $p^*$ for the material complement of $p$, we have
 \[
        E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
                   p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
 \]
-The least partner of $P$ is $T$. In general the unavoidable overlap is $E(p)\cap E(p^*)$. With atom locations as hyperedges, its size is Robertson and Seymour's connectivity function \cite[\S3, p.~159]{robertson}.
+Thus $P$'s least partner is $T$. The unavoidable overlap $E(p)\cap E(p^*)$ has size given by Robertson and Seymour's connectivity function on the hypergraph of atom locations \cite[\S3, p.~159]{robertson}.
 
 \begin{proposition}[Separation at a given part]\label{prop:part}
-For a proper nonzero part $p$ at $U$, the cut succeeds iff every atom of $p$ is apart in $I$ from every atom of $p^*$. Across inventories with these cuts and an occupant at $U$, the least overlap with its material complement is one elementary site per block that $U$ meets only partly.
+For a proper nonzero part $p$ at $U$, the cut succeeds iff each atom of $p$ is apart in $I$ from each atom of $p^*$. Among inventories with these cuts and an occupant at $U$, the least overlap with its complement is one site per block that $U$ meets only partly.
 \end{proposition}
 \begin{proof}
-Every site in $E(p)\cap E(p^*)$ is occupied by an atom from each side. Thus all such pairs are apart iff the least partner gives a disjoint cut. In each partial block a selected atom meets an unselected one. Theorem~\ref{th:inverse} attains the bound with one shared site per partial block.
+The overlap consists of sites occupied by atoms on both sides. Each partial block contributes at least one by connectedness, and the construction in Theorem~\ref{th:inverse} uses just one.
 \end{proof}
 
-An atom at $\{a,b,c\}$ can have its partner at $\{c,d\}$ or $\{b,c,d\}$. The cuts allow one shared site or two.
+An atom filling $\{a,b,c\}$ can have its partner at $\{c,d\}$ or $\{b,c,d\}$ with the same cuts. Pairwise apart atoms satisfy $E(p\wedge r)=E(p)\cap E(r)$ for all parts (the \emph{Overlap} principle \cite[\S3]{gilmore}). Every cut record admits exactly one such inventory up to names, with one atom per block. The cuts force it iff every block has at most two sites.
 
-When distinct atoms are pairwise apart in $I$, their locations are disjoint and $E(p\wedge r)=E(p)\cap E(r)$ for all parts (the \emph{Overlap} principle \cite[\S3]{gilmore}). Every record admits exactly one such inventory up to names, with one atom per block. Corollary~\ref{cor:threshold} says when the record forces it.
+Take two three-site blocks. A yes in the first row of Figure~\ref{fig:copies} identifies the atoms at $\{a,b\}$ and $\{b,c\}$ by the opening table. A second yes identifies the atoms sharing $e$. The fusion of the two marked atoms fills $\{a,b,d,e\}$. A partner reaching $c$ and $f$ must bring both $b$ and $e$.
 
-Now take two three-site blocks. No atom crosses between them. A yes in the first row of Figure~\ref{fig:copies} gives occupants at $\{a,b\}$ and $\{b,c\}$, the two atoms of the first block by the opening table. A second yes gives the atoms sharing $e$. We can locate the fusion at $\{a,b,d,e\}$. Any partner must reach $c$ and $f$, bringing $b$ and $e$ with them.
+\plate[.79]{two-copies}{Dots mark the chosen side, rings its least partner. The fusion needs both middle sites to carry both marks.}{fig:copies}
 
-\plate[.79]{two-copies}{Dots mark the chosen side, rings its least covering partner. Each row covers the whole. In the last row both middle sites must carry both marks.}{fig:copies}
-
-Bittner and Smith observe that a sum of cells need not be a cell \cite[\S3.5]{bittner}. Here two positive answers identify the pictured inventory. Testing all three possible shared sites in each block distinguishes all sixteen inventories in six tests. None of these covers can exhibit the pictured fusion.
+Bittner and Smith observe that a sum of cells can lack a cell of its own \cite[\S3.5]{bittner}. Here six one-site-overlap tests, one for each possible shared site in each block, distinguish all sixteen inventories. Two yeses locate the pictured fusion. None of the six covers can exhibit it.
 
 \begin{samepage}
 \begin{theorem}[How much overlap suffices]\label{th:overlap}
-Let $n_C$ be the number of elementary sites in block $C$ and put $d_C=\max(n_C-2,0)$. Among inventories with the given disjoint-cut record, the least overlap allowance per cover that guarantees identification of the inventory is $\max_C d_C$. The least allowance that guarantees each proper nonzero part appears on some successful cover is $\sum_C d_C$.
+Put $d_C=\max(|C|-2,0)$ for each cut block $C$. Among inventories with these blocks, the least overlap allowance per cover that guarantees identification is $\max_C d_C$. To exhibit each proper nonzero part on some successful cover, the least such allowance is $\sum_C d_C$.
 \end{theorem}
 \end{samepage}
 \begin{proof}
-A part and its complement share at most $d_C$ sites in $C$, since whenever both have atoms there, each keeps a private site. Summing gives the exhibition bound.
+Where both $p$ and $p^*$ have atoms, each keeps a private site. They share at most $d_C$ sites per block, giving the sum bound. For identification, exhibit each proper nonzero part of $C$ with its material complement. This costs at most $d_C$. Thus the successful sides strictly inside $C$ give all its occupied proper regions. Adjoin the blocks themselves and take unions.
 
-For identification, work one block at a time. Every nonzero proper part of $C$ can appear with its material complement at cost at most $d_C$. Hence the successful sides strictly inside $C$ give all its occupied proper regions. Adjoin the known blocks and take unions to recover every nonzero part.
-
-For sharpness, give a largest block of size $n_C\ge3$ two atoms with one private site each and all other sites shared. Below $n_C-2$ no successful cover can split this block, so replacing the two atoms by one preserves the answers. For exhibition, make the same construction in every block of size at least three, with one atom on each smaller block. The fusion of one atom from each large block costs the full sum. If all blocks are smaller, disjoint cuts suffice.
+For sharpness give a largest block of size at least three two atoms with one private site each and all other sites shared. Below $d_C$ no successful side meets the block only partly, so replacing both atoms by one preserves the answers. Repeat the construction in every block of size at least three. The fusion of one atom from each such block costs the full sum. If every block is smaller, disjoint cuts suffice.
 \end{proof}
 
-For a fixed inventory the exhibition bound is hypergraph Max Cut \cite[\S1]{maxcut}. Take atoms as vertices and sites as hyperedges. The edges crossing from $p$ to $p^*$ count exactly the sites they share.
-
-With $r\ge2$ three-site compounds, one shared site per cover still identifies every part. The fusion of one atom from each copy needs $r$ shared sites to appear. Seeing the constituents settles where the fusion is before a single cover can show it.
+For a fixed inventory the exhibition bound is hypergraph Max Cut on the atoms as vertices, with one hyperedge per site \cite[\S1]{maxcut}. The crossing edges count the sites $p$ shares with $p^*$. With $r\ge2$ three-site compounds one shared site per cover still identifies every part. The fusion of one atom from each copy needs $r$ shared sites to appear.

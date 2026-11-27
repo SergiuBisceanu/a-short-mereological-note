@@ -72,6 +72,87 @@ def check_omission_queries(sites, records):
     return observations
 
 
+def exact_deletions_identify_block(block, queried, positives):
+    size = len(block)
+    questions = len(block & queried)
+    yes = len(block & positives)
+    if size <= 2:
+        return True
+    if size == 3:
+        return questions >= 2
+    if size == 4:
+        return yes == 3 or (questions == 4 and yes in (0, 2))
+    return yes == size - 1
+
+
+def check_exact_deletions(sites, records):
+    """Group inventories by observed exact extents, then test the block criterion."""
+    observations = 0
+    for record, inventories in records.items():
+        blocks = cut_blocks(record)
+        full_answers = []
+        for inventory in inventories:
+            yes = frozenset(s for s in sites if sites - {s} in inventory)
+            atoms = [p for p in inventory if p and not any(q and q < p for q in inventory)]
+            private = [atom - frozenset().union(*(a for a in atoms if a != atom))
+                       for atom in atoms]
+            assert yes == frozenset().union(*(p for p in private if len(p) == 1))
+            full_answers.append(yes)
+        for queried in subsets(sites):
+            compatible = Counter(queried & yes for yes in full_answers)
+            observations += len(compatible)
+            for positives, count in compatible.items():
+                unique = all(exact_deletions_identify_block(block, queried, positives)
+                             for block in blocks)
+                assert (count == 1) == unique, (record, queried, positives, count)
+    return observations
+
+
+def exact_pairs_identify_block(block, queried, positives):
+    """Test identifiability from the graph of positive edges and the queried negatives."""
+    if len(block) <= 2:
+        return True
+    local = {edge for edge in queried if edge <= block}
+    if len(block) == 3:
+        return len(local) >= 2
+    degree = Counter(s for edge in local & positives for s in edge)
+    centres = {s for s, count in degree.items() if count >= 2}
+    if not centres or any(edge.isdisjoint(centres) for edge in local & positives):
+        return False
+    uncovered = block - degree.keys()
+    if len(uncovered) <= 1:
+        return True
+    if len(uncovered) != 2 or len(centres) != 1:
+        return False
+    centre = next(iter(centres))
+    negatives = local - positives
+    return any(frozenset((centre, s)) in negatives for s in uncovered)
+
+
+def check_exact_pairs(sites, records):
+    """Group inventories by answers to all choices of exact two-site questions."""
+    pairs = frozenset(frozenset(pair) for pair in combinations(sites, 2))
+    observations = 0
+    for record, inventories in records.items():
+        blocks = cut_blocks(record)
+        ledgers = Counter(inventory & pairs for inventory in inventories)
+        if len(sites) == 4 and len(blocks) == 1:
+            expected = {frozenset(): 7}
+            expected.update({frozenset((pair,)): 2 for pair in pairs})
+            expected.update({frozenset(pair for pair in pairs if s in pair): 1 for s in sites})
+            assert ledgers == expected
+        for queried in subsets(pairs):
+            compatible = Counter()
+            for ledger, multiplicity in ledgers.items():
+                compatible[ledger & queried] += multiplicity
+            observations += len(compatible)
+            for positives, count in compatible.items():
+                unique = all(exact_pairs_identify_block(block, queried, positives)
+                             for block in blocks)
+                assert (count == 1) == unique, (record, queried, positives, count)
+    return observations
+
+
 def check_disjoint_cuts(record, inventory, atoms):
     """Compare the cut record with atom disjointness and preservation of meets."""
     extent = {support: frozenset().union(*support) for support in subsets(atoms)}
@@ -184,7 +265,12 @@ def check_two_partial_blocks():
     inventories = [frozenset(a | b for a in first for b in second)
                    for first, second in product(*local)]
     assert len(set(inventories)) == 16
-    check_regions(sites, {record: inventories})
+    product_record = {record: inventories}
+    check_regions(sites, product_record)
+    exact_records = check_exact_deletions(sites, product_record)
+    pair_records = check_exact_pairs(sites, product_record)
+    print(f'Two three-site blocks: {exact_records} partial exact-deletion records '
+          f'and {pair_records} partial exact-pair records checked.')
 
 
 def check_two_questions(sites, records):
@@ -235,11 +321,15 @@ def check_same_omissions(sites, records):
 if __name__ == '__main__':
     total_inventories = total_records = total_predictions = 0
     total_omission_records = 0
+    total_exact_records = 0
+    total_pair_records = 0
     for n in range(1, 6):
         sites = frozenset('abcde'[:n])
         records = records_on(sites)
         check_regions(sites, records)
         total_omission_records += check_omission_queries(sites, records)
+        total_exact_records += check_exact_deletions(sites, records)
+        total_pair_records += check_exact_pairs(sites, records)
         if n == 3:
             check_two_questions(sites, records)
         if n == 4:
@@ -256,6 +346,10 @@ if __name__ == '__main__':
           f'{total_predictions} region classifications and atom-count spectra')
     print(f'Unique identification checked for all {total_omission_records} observed combinations '
           'of cut record, queried sites, and omission answers.')
+    print(f'Exact single-deletion criterion checked for all {total_exact_records} '
+          'observed combinations of cut record, queried sites, and exact answers.')
+    print(f'Exact pair criterion checked for all {total_pair_records} '
+          'observed combinations of cut record, queried pairs, and exact answers.')
     print('Anonymous omission tests recover the sites common to all atoms in every inventory. '
           'The four-site example has the same answers with two and with three atoms.')
     print(f'Full visibility by disjoint cuts, disjoint atom locations and preservation '

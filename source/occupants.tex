@@ -1,20 +1,22 @@
 % !TeX root = A_short_mereological_note.tex
 \section{Where a cut fails}\label{sec:incidence}
-Adjoin the atoms to $X$, keeping them incomparable and setting $\alpha<x$ iff $x\in E(\alpha)$. This gives the \emph{incidence space} $I$ with $X$ dense and open. The pair $(\alpha,x)$ lies in $H_I$ iff $\uparrow x$ meets the clopen $E(\alpha)$, hence iff $x\in E(\alpha)$. Two atoms are apart exactly when their locations are disjoint. The shared site $b$ puts $(b,b)$ in every neighbourhood of $(P,T)$ in Figure~\ref{fig:diagonal}. Over discrete sites each facet is a site together with its atoms. Its component is the corresponding cut block, with its atoms adjoined. Thus $\Phi(\CoINV[I])$ selects unions of blocks as successful sides.
+Adjoin the atoms to $X$ as incomparable points, with $\alpha<x$ iff $x\in E(\alpha)$. In this \emph{incidence space} $I$, $X$ is dense and open. The pair $(\alpha,x)$ lies in $H_I$ iff $\uparrow x$ meets the clopen $E(\alpha)$, hence iff $x\in E(\alpha)$. Two atoms are apart iff their locations are disjoint. In Figure~\ref{fig:diagonal} every neighbourhood of $(P,T)$ contains $(b,b)$. Over discrete sites each facet consists of a site and its atoms. A component consists of a cut block and its atoms, so $\Phi(\CoINV[I])$ gives exactly the successful sides.
 
-\plate{stable-lifts}{Solid vertices are sites, hollow vertices are atoms. Rings show where $110$ holds. The middle column of each panel asks whether any atom belongs to the truth set.}{fig:lifts}
+\plate{stable-lifts}{Solid vertices are sites, hollow ones atoms. Rings mark the truth set of $110$.}{fig:lifts}
 
-Both wholes in Figure~\ref{fig:lifts} have three facets in one component. In both, $101$ holds at $\{a,c\}$ and its negation only at $b$. Its ordinary complement is the edge $\{b,w\}$ or the triangle $\{b,P,T\}$, according to the list of atoms already supplied. The middle columns ask only whether any atom fits. On three sites no singleton can be occupied in this block, so rows $110$ and $011$ reproduce the two exact-occupancy questions of the opening table.
+Both wholes in Figure~\ref{fig:lifts} have three facets in one component. In both, $101$ holds at $\{a,c\}$ and its negation only at $b$. The ordinary complement of its truth set gives the facet $\{b,w\}$ or $\{b,P,T\}$ once the atoms are supplied. No singleton in this block is occupied, so the middle column in rows $110$ and $011$ answers the opening questions.
 
 \begin{theorem}[The obstruction to a cut]\label{th:incidence}
-Restriction to $X$ identifies $\D_I$ with $\D_X$. For an eligible side $U\in\B_X$, its unique stable lift to $I$ is
+Restriction to $X$ identifies $\D_I$ with $\D_X$. The unique stable lift of $U\in\B_X$ is
 \[
             \widehat U=U\ \sqcup\ \{\alpha:E(\alpha)\subseteq U\}.
 \]
-The cut at $U$ succeeds exactly when $\widehat U$ is decidable in $\Sh(I)$. The vertices lying in neither $\widehat U$ nor its negation are precisely the atoms whose locations meet both sides.
+The cut succeeds iff $\widehat U$ is decidable in $\Sh(I)$. The vertices in neither $\widehat U$ nor its negation are exactly the atoms crossing the cut.
 \end{theorem}
 \begin{proof}
-The same maximal profiles $M$ give the stable choices of $I$ and $X$ by Theorem~\ref{th:bridge}. Both Booleanizations are equivalent to $\Set^M$ since $M$ is dense for double negation. The lift contains $\alpha$ iff all maxima of $E(\alpha)$ lie in $U$. Both regions are clopen, so this is Dempster's lower inverse image condition $E(\alpha)\subseteq U$ \cite[eqs.~(1.1)--(1.2)]{dempster}. The negation lifts $X\setminus U$. The two lifts cover $I$ iff no atom crosses the cut.
+The maximal profiles $M$ are unchanged. They give the stable choices by Theorem~\ref{th:bridge} and are dense for double negation, so both Booleanizations are equivalent to $\Set^M$. The lift contains $\alpha$ iff every maximum of $E(\alpha)$ lies in $U$. Both regions are clopen, giving Dempster's lower inverse image $E(\alpha)\subseteq U$ \cite[eqs.~(1.1)--(1.2)]{dempster}. The negation lifts $X\setminus U$. Together they cover $I$ iff no atom crosses.
 \end{proof}
 
-On a block of four or more sites two omission answers always leave an alternative. Even a complete record can leave four. If $b$ alone is common to all atoms on $a,b,c,d$, two atoms can divide the other three sites in three ways, or three atoms can each take one. With atoms at $\{a,b\}$ and $\{b,c,d\}$, omitting $c$ leaves a region containing the first atom though no part fills it exactly. If every eligible region can be tested for containment, the minimal positive regions give the atom locations and their unions give every part.
+The middle column tests \emph{containment} \cite[\S1]{angluin}. Does any atom fit outside $s$? A second block always supplies one. In a single block of at most three sites the criterion is again Corollary~\ref{cor:threshold}. For $n\ge4$, let $N$ be the observed no sites. Each atom contains $N$. If all answers are no and at most one site is unasked, distinct atoms would need distinct private sites outside $N$, so only a simple is possible. If some answer is yes and only $p,q$ lie outside $N$, each must be private, forcing the two atoms $N\cup\{p\}$ and $N\cup\{q\}$.
+
+These exhaust uniqueness. With only no answers and at least two unasked sites, either take a simple or give two atoms one such site apiece and share the rest. With a yes and $|X\setminus N|\ge3$, adjoin $N$ to each side of any bipartition of $X\setminus N$ if $N\ne\varnothing$. If $N$ is empty and a site remains unasked, use it alone as the shared set. In either case two different bipartitions give different inventories. If all sites answered yes, any compatible inventory is compound and connected, hence has both shared and private sites. Swapping one of each changes their incidences and preserves every answer. With containment queries on \emph{all} regions, the minimal positive regions are the atoms.
