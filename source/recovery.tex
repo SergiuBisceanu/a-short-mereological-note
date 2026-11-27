@@ -1,20 +1,20 @@
 % !TeX root = A_short_mereological_note.tex
 \section{What one shared site buys}
-What would it take to see $P$ on a side? Allow proper nonempty regions to cover $X$ with at most $k$ sites in common. Record whether both are exactly occupied. Pairing a region with $X$ would test its occupancy directly. Write $p^*$ for the material complement of $p$. A part $r$ can partner $p$ precisely when
+What would it take to see $P$ on a side? Allow two proper nonempty regions to cover $X$ with at most $k$ sites in common. Record whether both are exactly occupied. Write $p^*$ for the material complement of $p$. A part $r$ can partner $p$ iff
 \[
        E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
                   p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
 \]
-The least partner of $P$ is therefore $T$, and they share $b$. In general $E(p)\cap E(p^*)$ consists of the sites every partner shares with $p$. With atom locations as hyperedges, its size is Robertson and Seymour's connectivity function on the atoms of $p$ \cite[\S3, p.~159]{robertson}.
+The least partner of $P$ is $T$. In general the unavoidable overlap is $E(p)\cap E(p^*)$. With atom locations as hyperedges, its size is Robertson and Seymour's connectivity function \cite[\S3, p.~159]{robertson}.
 
 \begin{proposition}[Separation at a given part]\label{prop:part}
-Let $p$ be a proper nonzero part at $U$. Its cut succeeds if and only if every atom of $p$ is apart in $I$ from every atom of $p^*$. Among inventories with the given cut record and an occupant at $U$, the least possible number of elementary sites shared by that occupant and its material complement is the number of blocks that $U$ meets only partly.
+For a proper nonzero part $p$ at $U$, the cut succeeds iff every atom of $p$ is apart in $I$ from every atom of $p^*$. Across inventories with these cuts and an occupant at $U$, the least overlap with its material complement is one elementary site per block that $U$ meets only partly.
 \end{proposition}
 \begin{proof}
 Every site in $E(p)\cap E(p^*)$ is occupied by an atom from each side. Thus all such pairs are apart iff the least partner gives a disjoint cut. In each partial block a selected atom meets an unselected one. Theorem~\ref{th:inverse} attains the bound with one shared site per partial block.
 \end{proof}
 
-On three sites an atom filling a pair has just one site to spare. On four, an atom at $\{a,b,c\}$ can have its partner at $\{c,d\}$ or $\{b,c,d\}$. The same cuts allow one shared site or two.
+An atom at $\{a,b,c\}$ can have its partner at $\{c,d\}$ or $\{b,c,d\}$. The cuts allow one shared site or two.
 
 When distinct atoms are pairwise apart in $I$, their locations are disjoint and $E(p\wedge r)=E(p)\cap E(r)$ for all parts (the \emph{Overlap} principle \cite[\S3]{gilmore}). Every record admits exactly one such inventory up to names, with one atom per block. Corollary~\ref{cor:threshold} says when the record forces it.
 
@@ -22,7 +22,7 @@ Now take two three-site blocks. No atom crosses between them. A yes in the first
 
 \plate[.79]{two-copies}{Dots mark the chosen side, rings its least covering partner. Each row covers the whole. In the last row both middle sites must carry both marks.}{fig:copies}
 
-Bittner and Smith observe that the sum of two cells of a partition need not itself be a cell \cite[\S3.5]{bittner}. Here two affirmative answers single out the pictured inventory. Trying each possible shared site in each block distinguishes all sixteen in six tests. Yet none of the successful covers at that allowance can display the pictured fusion.
+Bittner and Smith observe that a sum of cells need not be a cell \cite[\S3.5]{bittner}. Here two positive answers identify the pictured inventory. Testing all three possible shared sites in each block distinguishes all sixteen inventories in six tests. None of these covers can exhibit the pictured fusion.
 
 \begin{samepage}
 \begin{theorem}[How much overlap suffices]\label{th:overlap}
@@ -34,9 +34,9 @@ A part and its complement share at most $d_C$ sites in $C$, since whenever both 
 
 For identification, work one block at a time. Every nonzero proper part of $C$ can appear with its material complement at cost at most $d_C$. Hence the successful sides strictly inside $C$ give all its occupied proper regions. Adjoin the known blocks and take unions to recover every nonzero part.
 
-For sharpness, give a block of size $n_C\ge3$ two atoms with one private site apiece and all other sites shared. Any cover whose side takes only part of this block must overlap in at least $n_C-2$ sites to succeed. Below that allowance the answers agree with those for one atom filling the block. Taking a largest block gives the identification bound. Repeat the construction in every block of size at least three and leave one atom on each smaller block. The fusion of one atom from each large block costs the full sum to exhibit. If all blocks are smaller, disjoint cuts suffice.
+For sharpness, give a largest block of size $n_C\ge3$ two atoms with one private site each and all other sites shared. Below $n_C-2$ no successful cover can split this block, so replacing the two atoms by one preserves the answers. For exhibition, make the same construction in every block of size at least three, with one atom on each smaller block. The fusion of one atom from each large block costs the full sum. If all blocks are smaller, disjoint cuts suffice.
 \end{proof}
 
-For a fixed inventory the exhibition bound is hypergraph Max Cut \cite[\S1]{maxcut}. Take atoms as vertices and each site as a hyperedge joining the atoms there. The edges crossing from $p$ to $p^*$ count their shared sites. Maximizing over $p$ gives the bound.
+For a fixed inventory the exhibition bound is hypergraph Max Cut \cite[\S1]{maxcut}. Take atoms as vertices and sites as hyperedges. The edges crossing from $p$ to $p^*$ count exactly the sites they share.
 
-With $r\ge2$ copies of the three-site compound, one shared site per cover still settles the inventory. The fusion of one atom from each copy needs $r$ shared sites to appear. We can see each constituent on its own. Those covers settle where the fusion is before we can see it on a side.
+With $r\ge2$ three-site compounds, one shared site per cover still identifies every part. The fusion of one atom from each copy needs $r$ shared sites to appear. Seeing the constituents settles where the fusion is before a single cover can show it.

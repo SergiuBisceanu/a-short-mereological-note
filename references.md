@@ -10,9 +10,9 @@ The entries follow the bibliography’s numbering. Each identifies the passage u
 
 [Learning a Hidden Hypergraph](https://www.jmlr.org/papers/v7/angluin06a.html)
 
-Section 1 defines a query asking whether a given set contains an entire edge of a hidden hypergraph. With atom locations as edges, this asks whether any atom fits wholly in the chosen region. It returns a single bit even when several atoms fit. Here the atom locations are incomparable under inclusion, so the inclusion-minimal regions returning yes are precisely their locations.
+Section 1 defines an edge-detection query. Does the chosen set contain an entire edge? With atom locations as edges, the minimal regions returning yes are precisely those locations, since each atom has a private site. The paper allows queries on arbitrary sets. The omission question in the note uses only the regions obtained by removing one site from the whole. [Article text, p. 2215](https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf#page=1)
 
-[Article text](https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf)
+There is an older description in voting theory. Call a region winning if it contains an entire atom. A site is a *veto player* if it belongs to every winning region, equivalently to every minimal winning region. Omitting it makes the remaining region lose. This identifies exactly what the omission answers record. The inverse question adds the successful cuts and asks which atom locations the combined record forces. [Ishikawa and Nakamura (1979), §3, p. 228](https://orsj.org/wp-content/or-archives50/pdf/e_mag/Vol.22_03_225.pdf#page=4) · [Aziz (2008), Proposition 4.4](https://arxiv.org/pdf/0809.0519#page=5)
 
 <a name="bittner"></a>
 
@@ -114,7 +114,7 @@ Proposition 3.3 says that a regular proposition holds at a profile precisely whe
 
 [Minimal Covers of Finite Sets](https://web.math.utk.edu/~cwagner/papers/minimal.pdf)
 
-Section 2 observes that every member of a minimal cover contains a point belonging to it alone. These are the private sites in the inverse theorem. Hearne and Wagner enumerate minimal covers by their size and the number of sites covered exactly once.
+In §2, equation (1), Hearne and Wagner count minimal covers by assigning the points covered once to the members they distinguish, then assigning each remaining point to at least two members. The points covered once are the private sites in the note. The inverse question fixes different data, namely the cut blocks and the sites common to every member. [Counting argument, p. 248](https://web.math.utk.edu/~cwagner/papers/minimal.pdf#page=2)
 
 [Journal record](https://www.sciencedirect.com/science/article/pii/0012365X73901416)
 
@@ -276,6 +276,8 @@ Section 3.3.2 describes top mirroring, the assumption that appropriate subregion
 
 [Number of Connected Minimal Covers of n Vertices](https://oeis.org/A293510)
 
-The example for three labelled vertices lists all four connected minimal covers. These are exactly the four inventories in the note with a single three-site block. In the two covers containing the named pair {a,b}, a second edge shares a or b with it. In a related worked example, Järvinen and Radeleczki calculate the lower approximation of {a,b} in the fixed path a–b–c as {a}, which singles out b as the site in the pair related to c.
+Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the opening table. The note shows why two omission answers distinguish the four possibilities. On four sites it gives distinct covers that agree on every omission.
+
+In a related worked example, Järvinen and Radeleczki calculate the lower approximation of {a,b} in the fixed path a–b–c as {a}, which singles out b as the site in the pair related to c.
 
 [Järvinen and Radeleczki, Example 4 and Table 2](https://web.uni-miskolc.hu/~matradi/files/2019%20CoveringsTolerancesAlgebras.pdf#page=6)

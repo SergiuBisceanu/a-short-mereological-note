@@ -4,7 +4,7 @@ Site names are fixed. Each inventory includes the formal empty entry. All
 occupancy and cut answers below come directly from the unions of its atoms.
 """
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from math import prod
 
 from itertools import combinations, product
@@ -39,6 +39,37 @@ def records_on(sites):
 def omission_answers(sites, inventory):
     """Can any nonzero part fit entirely outside the omitted site?"""
     return {s: any(s not in part for part in inventory if part) for s in sites}
+
+
+def cut_blocks(record):
+    return [r for r in record if r and not any(s and s < r for s in record)]
+
+
+def check_omission_queries(sites, records):
+    """Count compatible inventories for every choice of queried sites and every observed answer."""
+    observations = 0
+    for record, inventories in records.items():
+        blocks = cut_blocks(record)
+        cuts_suffice = all(len(block) <= 2 for block in blocks)
+        no_sites = []
+        for inventory in inventories:
+            answers = omission_answers(sites, inventory)
+            no_sites.append(frozenset(s for s, yes in answers.items() if not yes))
+        for queried in subsets(sites):
+            # At fixed queried sites the observed no's determine the entire transcript.
+            compatible = Counter(queried & negatives for negatives in no_sites)
+            observations += len(compatible)
+            for negatives, count in compatible.items():
+                if len(blocks) > 1 or len(sites) <= 2:
+                    unique = cuts_suffice
+                elif len(sites) == 3:
+                    unique = len(queried) >= 2
+                elif negatives == queried:
+                    unique = len(sites - queried) <= 1
+                else:
+                    unique = len(sites - negatives) == 2
+                assert (count == 1) == unique, (record, queried, negatives, count)
+    return observations
 
 
 def check_disjoint_cuts(record, inventory, atoms):
@@ -94,7 +125,7 @@ def check_regions(sites, records):
         # The intersection and union look directly at every compatible inventory.
         forced = frozenset.intersection(*inventories)
         possible = frozenset.union(*inventories)
-        blocks = [r for r in record if r and not any(s and s < r for s in record)]
+        blocks = cut_blocks(record)
         assert forced == record
         assert (len(inventories) == 1) == all(len(block) <= 2 for block in blocks)
         observed_counts = defaultdict(set)
@@ -189,20 +220,26 @@ def check_two_questions(sites, records):
 def check_same_omissions(sites, records):
     """Two or three atoms can give identical cut records and all four omission bits."""
     one_block = records[frozenset((frozenset(), sites))]
+    answers = {'a': True, 'b': False, 'c': True, 'd': True}
+    compatible = [inventory for inventory in one_block
+                  if omission_answers(sites, inventory) == answers]
+    # A k-atom inventory has exactly 2**k extents, including the empty one.
+    assert Counter(map(len, compatible)) == {4: 3, 8: 1}
     for atom_names in [('ab', 'bcd'), ('ab', 'bc', 'bd')]:
         atoms = tuple(map(frozenset, atom_names))
         inventory = frozenset(frozenset().union(*family) for family in subsets(atoms))
         assert len(inventory) == 2 ** len(atoms)
-        assert inventory in one_block
-        assert omission_answers(sites, inventory) == {'a': True, 'b': False, 'c': True, 'd': True}
+        assert inventory in compatible
 
 
 if __name__ == '__main__':
     total_inventories = total_records = total_predictions = 0
+    total_omission_records = 0
     for n in range(1, 6):
         sites = frozenset('abcde'[:n])
         records = records_on(sites)
         check_regions(sites, records)
+        total_omission_records += check_omission_queries(sites, records)
         if n == 3:
             check_two_questions(sites, records)
         if n == 4:
@@ -217,6 +254,8 @@ if __name__ == '__main__':
     check_two_partial_blocks()
     print(f'Total: {total_inventories} inventories, {total_records} cut records, '
           f'{total_predictions} region classifications and atom-count spectra')
+    print(f'Unique identification checked for all {total_omission_records} observed combinations '
+          'of cut record, queried sites, and omission answers.')
     print('Anonymous omission tests recover the sites common to all atoms in every inventory. '
           'The four-site example has the same answers with two and with three atoms.')
     print(f'Full visibility by disjoint cuts, disjoint atom locations and preservation '

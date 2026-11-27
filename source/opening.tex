@@ -1,13 +1,13 @@
 % !TeX root = A_short_mereological_note.tex
-Pick two of the three sites $a,b,c$. Could a part of the whole occupy exactly that pair? A \emph{cut} divides the sites into two complementary regions and asks whether each nonempty side is the exact location of a part. We get one yes or no for the two sides together.
+Pick two of the three sites $a,b,c$. Could a part of the whole occupy exactly that pair? A \emph{cut} divides the sites into two complementary regions and asks whether each nonempty side has an exact occupant. We get one answer for the two sides together.
 
-In Figure~\ref{fig:wholes} a \emph{simple} whole occupies all three sites and has no proper parts. The compound has two \emph{atoms}, parts which are themselves simple. The atom $P$ occupies $a,b$ and $T$ occupies $b,c$. They share $b$ without sharing a part. Varzi uses an extended simple to ask how far an occupant must mirror the structure of its region \cite[\S3.3.2]{varzi}. Leonard describes this pattern of partial interpenetration for two simples \cite[\S3.1]{leonard}.
+In Figure~\ref{fig:wholes} the \emph{simple} fills all three sites and has no proper parts. The compound has two \emph{atoms}, themselves simple. $P$ occupies $a,b$ and $T$ occupies $b,c$. They share $b$ without sharing a part. Varzi asks how far an extended simple must mirror its region \cite[\S3.3.2]{varzi}. Leonard describes this partial interpenetration of two simples \cite[\S3.1]{leonard}.
 \plate{exact-locations}{Each row shows the full location of one atom. In the compound, both rows meet at $b$.}{fig:wholes}
-Try $\{a,b\}\mid\{c\}$. In the simple, neither side has an exact occupant. In the compound, $P$ fills the first side and nothing fills the second. All three nontrivial cuts fail in both accounts. What could they tell us about an occupant of $\{a,b\}$?
+Try $\{a,b\}\mid\{c\}$. Neither side has an occupant in the simple. In the compound $P$ fills the first and nothing fills the second. All three nontrivial cuts fail in both accounts.
 
-Represent the parts by the nonzero elements of a finite Boolean algebra, assigning the empty region to zero. The whole fills all three sites, fusion takes unions, and distinct parts have distinct locations. Each atom must have a site of its own, since removing an atom with no such site would leave the whole's location unchanged. Three sites can support at most three atoms. With three, every site would be private and every cut would succeed.
+Take the parts to be the nonzero elements of a finite Boolean algebra, with distinct exact locations and fusion given by union. The whole fills the space. Each atom needs a private site, since removing it would otherwise leave the whole's location unchanged. Three atoms would need all three sites privately and every cut would succeed.
 
-Now suppose a part fills $\{a,b\}$. The whole is then compound, so it has exactly two atoms and the part is one of them. The other atom must occupy $c$. If it missed the pair altogether, the cut at $\{a,b\}$ would succeed. If it occupied both $a$ and $b$, the first atom would have no site of its own.
+If a part fills $\{a,b\}$, the whole must therefore have exactly two atoms, one of them the occupant of the pair. The other must reach $c$. If it missed the pair, the cut would succeed. If it occupied the entire pair, the first atom would lose its private site.
 
 \smallskip\noindent\textbf{The cuts leave open whether anything fills the pair. If something does, it is indivisible and shares exactly one of its two sites with the other atom.}\par\smallskip
 Which site do they share? Wiseman lists the four connected minimal covers of three named sites \cite{wiseman}, precisely the inventories compatible with these failures. Two questions about one side at a time distinguish them.
@@ -24,4 +24,4 @@ Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Theorem~\ref{th:inverse} gives the possible occupants and their atom counts for any region. With a second copy of this example we will identify a part before we have allowed enough overlap to see it on a side.
+Theorem~\ref{th:inverse} asks what a cut record settles for any region. Corollary~\ref{cor:threshold} asks when answers about one side suffice to locate every part.
