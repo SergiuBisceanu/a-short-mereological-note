@@ -284,7 +284,7 @@ Section 3.3.2 describes top mirroring, the assumption that appropriate subregion
 
 [Number of Connected Minimal Covers of n Vertices](https://oeis.org/A293510)
 
-Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the opening table. Any two of the three one-site deletions distinguish these four covers. On three sites the surviving pair contains a part precisely when it is exactly occupied. On four sites the surviving region is a triple and these two tests can give different answers. Even all four exact answers can leave the shared site undetermined.
+Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the opening table. Any two of the three one-site deletions distinguish these four covers. On three sites the surviving pair contains a part precisely when it is exactly occupied. On four sites the surviving region is a triple and these two tests can give different answers. Even all four deletion answers can leave the shared site undetermined. The parity argument in the note shows why adding the pair answers recovers every four-site inventory, including its singletons.
 
 In a related worked example, Järvinen and Radeleczki calculate the lower approximation of {a,b} in the fixed path a–b–c as {a}, which singles out b as the site in the pair related to c.
 

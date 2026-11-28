@@ -153,6 +153,62 @@ def check_exact_pairs(sites, records):
     return observations
 
 
+def check_size_layers(sites, records):
+    """Compare injectivity at every choice of region sizes with padding by whole blocks."""
+    tested = 0
+    for record, inventories in records.items():
+        blocks = cut_blocks(record)
+        required = []
+        for block in blocks:
+            other_sizes = [len(other) for other in blocks if other != block]
+            offsets = {0}
+            for size in other_sizes:
+                offsets |= {offset + size for offset in offsets}
+            for local_size in range(2, len(block)):
+                required.append({local_size + offset for offset in offsets})
+        # Empty and full regions are known in every inventory.
+        for sizes in subsets(range(1, len(sites))):
+            answers = {frozenset(r for r in inventory if len(r) in sizes)
+                       for inventory in inventories}
+            separates = len(answers) == len(inventories)
+            assert separates == all(sizes & options for options in required), (record, sizes)
+            tested += 1
+    return tested
+
+
+def check_joint_answers(sites, records):
+    """Keep both exact size layers and count inventories giving each complete answer sheet."""
+    sizes = {2, len(sites) - 1}
+    histogram = Counter()
+    four_site_answers = Counter()
+    for record, inventories in records.items():
+        compatible = defaultdict(list)
+        for inventory in inventories:
+            answers = frozenset(r for r in inventory if len(r) in sizes)
+            compatible[answers].append(inventory)
+        counts = Counter(map(len, compatible.values()))
+        all_unique = all(len(block) <= 4 for block in cut_blocks(record))
+        assert (max(counts) == 1) == all_unique
+        histogram.update(counts)
+        if len(sites) == 4:
+            # Pool inventories from every cut record, keeping only exact answers.
+            four_site_answers.update({answers: len(fibre) for answers, fibre in compatible.items()})
+        if len(sites) == 5 and len(record) == 2:
+            assert counts == {1: 195, 6: 5, 16: 1}
+            for answers, fibre in compatible.items():
+                has_pair = any(len(r) == 2 for r in answers)
+                positive_deletions = sum(len(r) == 4 for r in answers)
+                assert (len(fibre) == 1) == (has_pair or positive_deletions >= 2)
+            # In the blank record the simple and fifteen two-atom inventories agree.
+            blank = compatible[frozenset()]
+            assert Counter(map(len, blank)) == {2: 1, 4: 15}
+            triples = frozenset((frozenset('abc'), frozenset('cde')))
+            assert triples | {frozenset(), sites} in blank
+    if len(sites) == 4:
+        assert len(four_site_answers) == 49 and set(four_site_answers.values()) == {1}
+    return histogram
+
+
 def check_disjoint_cuts(record, inventory, atoms):
     """Compare the cut record with atom disjointness and preservation of meets."""
     extent = {support: frozenset().union(*support) for support in subsets(atoms)}
@@ -169,6 +225,15 @@ def check_disjoint_cuts(record, inventory, atoms):
     )
     assert every_part_visible == disjoint_atom_locations == preserves_meets
     return disjoint_atom_locations
+
+
+def check_singleton_parity(sites, inventory):
+    """Recover singletons from all occupied nonsingletons, including the whole."""
+    nonsingletons = {region for region in inventory if len(region) >= 2}
+    for site in sites:
+        count = sum(site in region for region in nonsingletons)
+        occupied = sites - {site} in nonsingletons and count % 2 == 1
+        assert occupied == (frozenset((site,)) in inventory), (sites, inventory, site)
 
 
 def check_overlapping_covers(sites, inventory, atoms):
@@ -215,6 +280,8 @@ def check_regions(sites, records):
         minimum_overlap = {}
         for inventory in inventories:
             atoms = [p for p in inventory if p and not any(q and q < p for q in inventory)]
+            if len(sites) >= 3:
+                check_singleton_parity(sites, inventory)
             omitted = omission_answers(sites, inventory)
             assert {s for s, yes in omitted.items() if not yes} == frozenset.intersection(*atoms)
             if check_disjoint_cuts(record, inventory, atoms):
@@ -267,6 +334,8 @@ def check_two_partial_blocks():
     assert len(set(inventories)) == 16
     product_record = {record: inventories}
     check_regions(sites, product_record)
+    check_size_layers(sites, product_record)
+    assert check_joint_answers(sites, product_record) == {1: 16}
     exact_records = check_exact_deletions(sites, product_record)
     pair_records = check_exact_pairs(sites, product_record)
     print(f'Two three-site blocks: {exact_records} partial exact-deletion records '
@@ -323,10 +392,14 @@ if __name__ == '__main__':
     total_omission_records = 0
     total_exact_records = 0
     total_pair_records = 0
+    total_layer_tests = 0
     for n in range(1, 6):
         sites = frozenset('abcde'[:n])
         records = records_on(sites)
         check_regions(sites, records)
+        total_layer_tests += check_size_layers(sites, records)
+        joint = check_joint_answers(sites, records)
+        print(f'{n} sites: complete joint pair/deletion records by fibre size {dict(sorted(joint.items()))}')
         total_omission_records += check_omission_queries(sites, records)
         total_exact_records += check_exact_deletions(sites, records)
         total_pair_records += check_exact_pairs(sites, records)
@@ -350,6 +423,8 @@ if __name__ == '__main__':
           'observed combinations of cut record, queried sites, and exact answers.')
     print(f'Exact pair criterion checked for all {total_pair_records} '
           'observed combinations of cut record, queried pairs, and exact answers.')
+    print(f'Size-layer criterion checked for all {total_layer_tests} choices of cut record '
+          'and nontrivial queried sizes through five sites, plus the two-block product.')
     print('Anonymous omission tests recover the sites common to all atoms in every inventory. '
           'The four-site example has the same answers with two and with three atoms.')
     print(f'Full visibility by disjoint cuts, disjoint atom locations and preservation '
