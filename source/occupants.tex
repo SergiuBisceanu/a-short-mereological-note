@@ -1,8 +1,8 @@
 % !TeX root = A_short_mereological_note.tex
 \section{Where a cut fails}\label{sec:incidence}
-Adjoin the atoms themselves to $X$ as incomparable points, with $\alpha<x$ iff $x\in E(\alpha)$. Then $X$ is dense and open in this \emph{incidence space} $I$. Now $(\alpha,x)\in H_I$ iff $\uparrow x$ meets the clopen $E(\alpha)$, i.e. iff $x\in E(\alpha)$. Two atoms are apart iff their locations are disjoint. Since $P,T$ both reach $b$, every neighbourhood of $(P,T)$ contains $(b,b)$ (Figure~\ref{fig:diagonal}).
+Adjoining the atoms to $X$ as incomparable points, with $\alpha<x$ iff $x\in E(\alpha)$, gives an \emph{incidence space} $I$ in which $X$ is dense and open. Here $(\alpha,x)\in H_I$ iff $\uparrow x$ meets the clopen $E(\alpha)$, hence iff $x\in E(\alpha)$. Two atoms are apart iff their locations are disjoint. Thus $b$, common to $P,T$ in Figure~\ref{fig:diagonal}, puts $(b,b)$ in every neighbourhood of $(P,T)$.
 
-Over discrete sites each facet consists of a site and its atoms, each component of a cut block and its atoms. Thus $\Phi(\CoINV[I])$ gives the successful sides.
+Over discrete sites a facet consists of one site with its atoms, a component of one cut block with its atoms. Thus $\Phi(\CoINV[I])$ recovers the successful sides.
 
 \begin{theorem}[The obstruction to a cut]\label{th:incidence}
 Restriction to $X$ identifies $\D_I$ with $\D_X$. The unique stable lift of $U\in\B_X$ is
@@ -12,13 +12,13 @@ Restriction to $X$ identifies $\D_I$ with $\D_X$. The unique stable lift of $U\i
 The cut succeeds iff $\widehat U$ is decidable in $\Sh(I)$. The vertices in neither $\widehat U$ nor its negation are exactly the atoms crossing the cut.
 \end{theorem}
 \begin{proof}
-Both spaces have the same maximal profiles $M$, hence the same stable choices by Theorem~\ref{th:bridge}. Since $M$ is dense for double negation, both Booleanizations are equivalent to $\Set^M$. An atom $\alpha$ belongs to the lift iff every maximum of $E(\alpha)$ lies in $U$. Both regions are clopen, so this says $E(\alpha)\subseteq U$, Dempster's lower inverse image \cite[eqs.~(1.1)--(1.2)]{dempster}. The negation lifts $X\setminus U$. An atom lies outside both lifts iff it crosses.
+The two spaces share their maximal profiles $M$, hence their stable choices by Theorem~\ref{th:bridge}. Both Booleanizations are equivalent to $\Set^M$ since $M$ is dense for double negation. An atom $\alpha$ belongs to the lift iff every maximum of $E(\alpha)$ lies in $U$. As both regions are clopen, this is exactly Dempster's lower inverse image condition $E(\alpha)\subseteq U$ \cite[eqs.~(1.1)--(1.2)]{dempster}. Negation lifts $X\setminus U$, so the atoms missed on both sides are precisely those that cross.
 \end{proof}
 
 \plate{stable-lifts}{Solid vertices are sites, hollow ones atoms. Rings mark the truth set of $110$.}{fig:lifts}
 
-Take row $101$ in Figure~\ref{fig:lifts}. Both wholes have three facets in one component. In both, $101$ holds just at $a,c$ and its negation just at $b$. The ordinary complement gives different facets, $\{b,w\}$ for the simple and $\{b,P,T\}$ for the compound, once the atoms are given. Since no singleton is occupied, the middle entries for $110$ and $011$ answer our opening questions.
+Both wholes in Figure~\ref{fig:lifts} have three facets in one component. In each, $101$ holds just at $a,c$ and its negation just at $b$, yet the ordinary complement of its truth set gives different facets once the atoms are supplied, $\{b,w\}$ for the simple and $\{b,P,T\}$ for the compound. Since no singleton is occupied, the middle entries for $110$ and $011$ answer our opening questions.
 
-Does any atom fit outside $s$? This containment test \cite[\S1]{angluin} always succeeds if there is a second block. On one block of at most three sites it gives the same recovery criterion as exact deletion. For $n\ge4$, collect in $N$ the sites that answered no. Every atom contains $N$. If all answers are no and at most one site is unasked, the whole is simple, since a compound needs two private sites outside $N$. A yes with just $p,q$ outside $N$ forces the atoms $N\cup\{p\},N\cup\{q\}$.
+Testing whether any atom fits outside $s$ \cite[\S1]{angluin} always gives yes if there is a second block. On a single block of at most three sites, containment gives the same recovery criterion as exact deletion. For $n\ge4$, every atom contains the set $N$ of sites that answered no. A compound needs two private sites outside $N$, so all negative answers with at most one site unasked force a simple. A positive answer with just $p,q$ outside $N$ forces the atoms $N\cup\{p\},N\cup\{q\}$.
 
-These cases exhaust uniqueness. With only no answers, two unasked sites can be private to two atoms sharing the rest. The simple also fits. With a yes and at least three sites outside a nonempty $N$, adjoin $N$ to both sides of any bipartition of the rest. If $N$ is empty use one unasked site as the common site instead. If all sites answered yes, exchange a shared and a private site in any compatible inventory. Finally, containment tests on every region recover the atoms as the minimal positive regions.
+In every other case at least two inventories fit. With only negative answers, two unasked sites can be private to two atoms sharing the rest, and a simple also fits. With a yes and at least three sites outside a nonempty $N$, adjoin $N$ to both sides of any bipartition of the rest. If $N$ is empty, an unasked site can serve as the common site. If all sites answered yes, exchanging a shared site with a private one preserves every answer. When we can test every region for containment, the minimal positive regions give exactly the atoms.

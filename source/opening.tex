@@ -1,16 +1,16 @@
 % !TeX root = A_short_mereological_note.tex
-What can all the cuts of a whole tell us about one of its parts? Take three sites $a,b,c$. A \emph{cut} succeeds if each nonempty side is the exact location of a part. Suppose all three nontrivial cuts fail. Could a part still fill $\{a,b\}$?
+What can all the cuts of a whole tell us about one of its parts? A \emph{cut} divides the region of the whole in two and succeeds when each nonempty side is the exact location of a part. On three sites $a,b,c$, all three nontrivial cuts can fail even though some part fills $\{a,b\}$ exactly.
 
-In Figure~\ref{fig:wholes} the whole on the left is indivisible (a \emph{simple}). On the right it has two indivisible parts (its \emph{atoms}). The atom $P$ fills $\{a,b\}$ and $T$ fills $\{b,c\}$. They share $b$ without sharing a part. Varzi asks how far an extended simple must mirror its region \cite[\S3.3.2]{varzi}. Leonard describes this kind of overlap between simples \cite[\S3.1]{leonard}.
-\plate{exact-locations}{Each row shows one atom's full location. The compound's two atoms meet at $b$.}{fig:wholes}
-Try $\{a,b\}\mid\{c\}$. In the simple neither side has an occupant. In the compound $P$ fills the pair, but nothing fills $\{c\}$ alone. So the cut fails in both, as do the other two cuts.
+On the left in Figure~\ref{fig:wholes} an indivisible whole (a \emph{simple}) fills all three sites, as in Varzi's discussion of extended simples \cite[\S3.3.2]{varzi}. The whole on the right has two indivisible parts (its \emph{atoms}), $P$ at $\{a,b\}$ and $T$ at $\{b,c\}$. They share $b$ without sharing a part, the kind of interpenetration Leonard describes \cite[\S3.1]{leonard}.
+\plate{exact-locations}{Each row gives the full location of one atom. In the compound the two rows meet at $b$.}{fig:wholes}
+For the cut $\{a,b\}\mid\{c\}$, neither side has an occupant in the simple. In the compound $P$ fills the pair, and the cut fails solely because nothing fills $\{c\}$.
 
-Take the parts to be the nonzero elements of a finite Boolean algebra. Distinct parts have distinct locations, the whole fills the space, and fusion takes unions. Each atom needs a \emph{private site}, one it alone occupies. Otherwise we could omit it and still fill the space.
+The parts are the nonzero elements of a finite Boolean algebra, with distinct exact locations and fusion given by union. As the whole fills the space, omitting any atom must leave at least one site uncovered. That gives each atom a \emph{private site}, one it alone occupies.
 
-Suppose a part fills $\{a,b\}$. There must be at least two atoms. Three would use up all three sites as private sites, and every cut would succeed. So one atom fills the pair and the other reaches $c$. The second must meet the pair for the cut to fail, and leave the first a private site.
+If some part fills $\{a,b\}$, there must be at least two atoms. Three would need a private site apiece, in which case every cut would succeed. There are therefore exactly two atoms, one filling the pair and the other reaching $c$. For the cut to fail, this second atom must meet the pair while leaving the first atom a private site.
 
 \smallskip\noindent\textbf{The cuts leave open whether anything fills the pair. If something does, it is indivisible and shares exactly one of its two sites with the other atom.}\par\smallskip
-Which site do they share? The possibilities are Wiseman's four connected minimal covers of three named sites \cite{wiseman}. To tell them apart we need only ask about two of the pairs.
+Wiseman lists the four connected minimal covers of three named sites \cite{wiseman}. Two questions about exact location distinguish them, as the table shows.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}lcc@{}}
@@ -24,6 +24,6 @@ Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
 \bottomrule
 \end{tabular}
 \end{center}
-With two atoms on two sites, both sites are private. A third lets the atoms meet. Thus three is the first size at which a compound and a simple can agree on every cut.\footnote{The British philosopher Nick Land asked, ``Does `Three is the smallest unit of irreducible non-unity' sound right to people?'' See Land's \href{https://x.com/xenocosmography/status/1940619118174261484}{post on X, 3 July 2025} \cite{landPost}. In \href{https://tradition.st/wp-content/uploads/2025/02/Iamblichus-The-Theology-of-Arithmetic.pdf\#page=36}{Nicomachus' account} the triad is likened to an ``unyielding'' person (\href{https://assets.acuity.institute/library/assets/5b5a4ae080b47deb9c8e1efcc67adda1ae247a424a5029ecceadfdba1c5f8031.pdf\#page=37}{{\fontencoding{LGR}\fontfamily{cmr}\selectfont >ateir'hc}}) because three units cannot be divided into two equal groups \cite[p.~52 and n.~7]{psIamblichus}.}
+Since two atoms on two sites need a private site apiece, three is the first size at which they can meet and a compound can agree with a simple on every cut.\footnote{The British philosopher Nick Land asked, ``Does `Three is the smallest unit of irreducible non-unity' sound right to people?'' See Land's \href{https://x.com/xenocosmography/status/1940619118174261484}{post on X, 3 July 2025} \cite{landPost}. In \href{https://tradition.st/wp-content/uploads/2025/02/Iamblichus-The-Theology-of-Arithmetic.pdf\#page=36}{Nicomachus' account} the triad is likened to an ``unyielding'' person (\href{https://assets.acuity.institute/library/assets/5b5a4ae080b47deb9c8e1efcc67adda1ae247a424a5029ecceadfdba1c5f8031.pdf\#page=37}{{\fontencoding{LGR}\fontfamily{cmr}\selectfont >ateir'hc}}) because three units cannot be divided into two equal groups \cite[p.~52 and n.~7]{psIamblichus}.}
 
-Write $ab$ for $\{a,b\}$. On three sites deleting one site leaves a pair. On four it leaves a triple. With atoms $ab$ and $bcd$, for instance, $abd$ contains the first atom, yet no part fills $abd$.
+On three sites deleting one site leaves a pair, on four a triple. If the atoms fill $ab$ and $bcd$ (writing $ab$ for $\{a,b\}$), the triple $abd$ contains the first atom although no part fills it.

@@ -1,5 +1,5 @@
 # A short mereological note
 
-Suppose every nontrivial cut of a three-site whole fails. A part filling two sites must be an atom sharing exactly one site with the other atom. For finite Boolean parts with distinct locations and fusion by union, test each pair and each single-site deletion for an exact occupant. These answers recover every part on four sites. On five they suffice precisely when a pair is occupied or exactly two deletions leave occupants. In larger examples these tests and all the cuts locate arbitrarily many atoms while allowing an arbitrarily long interval of possible totals.
+In a finite Boolean mereology with distinct exact locations and fusion by union, cuts constrain even the parts they never exhibit. If every nontrivial cut of a three-site whole fails, any part filling two sites is an atom sharing exactly one of them with the other atom. Knowing which pairs and which complements of single sites are occupied determines every part on four sites. On five sites these answers suffice precisely when a pair is occupied or exactly two such complements are. On larger wholes arbitrarily many atoms can be located while the possible totals fill an arbitrarily long interval.
 
 [PDF](a-short-mereological-note.pdf) · [TeX](source/A_short_mereological_note.tex)

@@ -1,20 +1,18 @@
 % !TeX root = A_short_mereological_note.tex
 \section{What counts as a witness to difference}\label{sec:topology}
-I came to the diagonal by way of Evans. By the indiscernibility of identicals, a difference in properties implies inequality. To infer \emph{definite} inequality Evans needs a further modal premise \cite[p.~208]{evans}.
+I came to the diagonal by way of Evans. By the indiscernibility of identicals a difference of properties establishes inequality. Evans needs a further modal premise to conclude that the inequality is \emph{definite} \cite[p.~208]{evans}. Topologically we can ask when an observed difference persists nearby.
 
-What witnesses a difference of place? Take opens as positive tests. On Mormann's Leibnizian reading, $T_0$ distinguishes each unequal pair by a test only one passes. Hausdorff separation gives disjoint open neighbourhoods, written $x\mathrel{\#_X}y$ \cite[Prop.~5.7, Thm.~5.11]{mormann}.
-
-Suppose two continuous readings $f,g:S\to X$ disagree at $s$. Must they still disagree near $s$?
+On Mormann's Leibnizian reading \cite[Prop.~5.7, Thm.~5.11]{mormann}, opens serve as positive tests. For distinct $x,y$ in a $T_0$ space some test distinguishes them. In a Hausdorff space they have disjoint open neighbourhoods, written $x\mathrel{\#_X}y$. For continuous readings $f,g:S\to X$, persistence of disagreement means
 \[
                    f(s)\ne g(s)\ \Longrightarrow\ s\in\operatorname{int}_S\{t\in S:f(t)\ne g(t)\}. \tag{Stab}
 \]
-In modal notation, $f\ne g\Rightarrow\Box(f\ne g)$. They disagree on $(f,g)^{-1}(X^2\setminus\Delta_X)$. Taking the projections of $X^2$ gives the complement itself. Thus (Stab) holds for all $S,f,g$ iff $\Delta_X$ is closed, the classical Hausdorff criterion \cite{stacksHausdorff}.
+In modal notation this reads $f\ne g\Rightarrow\Box(f\ne g)$. Since the readings disagree on $(f,g)^{-1}(X^2\setminus\Delta_X)$, an open complement of the diagonal suffices. The projections of $X^2$ give the converse. Thus (Stab) for all $S,f,g$ is exactly the classical Hausdorff criterion \cite{stacksHausdorff}.
 
-For a cut the disjoint opens must cover $X$, so both are \emph{clopen}. Does a part fill each side? Both wholes in Figure~\ref{fig:wholes} share a discrete space and its diagonal. Only the compound has a part at $ab$. Casati and Varzi's \emph{Arbitrary Partition} requires an exact occupant for every pervaded subregion \cite[\S4.1, (P.10)]{calosi}.
+Two disjoint opens covering $X$ give \emph{clopen} sides, whose occupancy is a further question. The two wholes in Figure~\ref{fig:wholes} have the same space and diagonal, yet only the compound has a part at $ab$. Casati and Varzi's \emph{Arbitrary Partition} would require an exact occupant for every pervaded subregion \cite[\S4.1, (P.10)]{calosi}.
 
 \plate[.82]{diagonal-witness}{For $s\in J=(1/8,3/8)$, $(s,1-s)$ stays off the diagonal in $U\times V=J\times(1-J)$. In the incidence space (Section~\ref{sec:incidence}), even the least neighbourhood of $(P,T)$ (open circle) contains $(b,b)$.}{fig:diagonal}
 
-In $\Sh(X)$ each open is a subobject of $1$ \cite{maclane}. Paasch reads subobjects as generalized parts \cite[\S13]{paasch}. Write $\neg U=\operatorname{int}(X\setminus U)$. An open $U$ is \emph{decidable} if $U\cup\neg U=X$ and \emph{stable} if $\neg\neg U=U$.
+Paasch reads subobjects as generalized parts \cite[\S13]{paasch}. In $\Sh(X)$ the subobjects of $1$ are the opens \cite{maclane}, with $\neg U=\operatorname{int}(X\setminus U)$. An open $U$ is \emph{decidable} if $U\cup\neg U=X$ and \emph{stable} if $\neg\neg U=U$.
 
 \begin{samepage}The \emph{logical (space)invariant} is the Boolean inclusion, up to isomorphism,
 \[

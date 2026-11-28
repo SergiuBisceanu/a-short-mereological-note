@@ -1,26 +1,24 @@
 % !TeX root = A_short_mereological_note.tex
 \section{What one shared site buys}
-Let two proper nonempty regions cover $X$ with at most $k$ shared sites. If $p$ fills one, which $r$ can fill the other? With $p^*$ the material complement,
+We now admit covers of $X$ by two proper nonempty regions sharing at most $k$ sites. Every part that completes $p$ to a cover must contain its material complement $p^*$, since
 \[
        E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
                   p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
 \]
-So $T$ is $P$'s least partner. Every partner of $p$ shares the sites $E(p)\cap E(p^*)$. Their number gives Robertson and Seymour's connectivity function on the hypergraph of atom locations \cite[\S3, p.~159]{robertson}.
+Every partner of $P$ therefore contains $T$ and reaches $b$. The unavoidable overlap $|E(p)\cap E(p^*)|$ is Robertson and Seymour's connectivity function on the hypergraph of atom locations \cite[\S3, p.~159]{robertson}.
 
 \begin{proposition}[Separation at a given part]\label{prop:part}
-For a proper nonzero part $p$ at $U$, the cut succeeds iff every atom of $p$ is apart in $I$ from every atom of $p^*$. Fix the cuts and suppose $U$ is occupied. The least possible overlap with the occupant's complement is one site per block partly met by $U$.
+For a proper nonzero part $p$ at $U$, the cut succeeds iff every atom of $p$ is apart in $I$ from every atom of $p^*$. Among inventories with these cuts and an occupant at $U$, the least overlap between that occupant and its material complement is one site per block partly met by $U$.
 \end{proposition}
 \begin{proof}
-Count the sites occupied by atoms on both sides. Connectedness gives at least one per partial block, and Theorem~\ref{th:inverse} constructs an inventory with exactly one in each.
+A block that $U$ meets only partly is connected, so it contains a site occupied by atoms on both sides. Theorem~\ref{th:inverse} realizes the lower bound with one such site in each partial block.
 \end{proof}
 
-An atom at $abc$ can have its partner at $cd$ or $bcd$ with the same cuts. Pairwise apart atoms give $E(p\wedge r)=E(p)\cap E(r)$, the \emph{Overlap} principle \cite[\S3]{gilmore}. Each record admits exactly one such inventory, one atom per block. It forces this choice iff every block has at most two sites.
+The same cuts allow an atom at $abc$ to have its partner at $cd$ or $bcd$. If all atoms are pairwise apart, we obtain $E(p\wedge r)=E(p)\cap E(r)$, the \emph{Overlap} principle \cite[\S3]{gilmore}. Each cut record admits exactly one such inventory, with one atom per block, and forces it precisely when every block has at most two sites.
 
-\plate[.79]{two-copies}{Two three-site blocks. Dots mark the chosen side, rings its least partner. The fusion needs both middle sites to carry both marks.}{fig:copies}
+\plate[.79]{two-copies}{Dots mark each chosen side, rings its least partner. The first two rows locate $ab$ and $de$. A partner for their fusion at $abde$ must reach $c,f$ and hence share $b,e$.}{fig:copies}
 
-In Figure~\ref{fig:copies} the first test locates $ab,bc$, the second $de,ef$. The fusion of the two marked atoms fills $abde$. Any partner reaching $c,f$ must also reach $b,e$.
-
-Bittner and Smith observe that a sum of cells can lack a cell of its own \cite[\S3.5]{bittner}. Six tests, one per possible shared site, distinguish all sixteen inventories. None exhibits the fusion.
+Bittner and Smith observe that a sum of cells can lack a cell of its own \cite[\S3.5]{bittner}. In Figure~\ref{fig:copies}, six tests allowing one shared site apiece distinguish all sixteen inventories. We therefore know exactly where the marked atoms have their fusion, although exhibiting it on a single cover takes two shared sites.
 
 \begin{samepage}
 \begin{theorem}[How much overlap suffices]\label{th:overlap}
@@ -28,9 +26,9 @@ Put $d_C=\max(|C|-2,0)$ for each cut block $C$. Across inventories with these bl
 \end{theorem}
 \end{samepage}
 \begin{proof}
-Where $p$ and $p^*$ both have atoms, each keeps a private site. They share at most $d_C$ sites there, giving the sum bound. Inside $C$, any proper nonzero part can appear with its complement at cost at most $d_C$. The successful sides strictly inside $C$ thus give all its occupied proper regions. Adjoin the blocks and take unions.
+Where $p$ and $p^*$ both have atoms, each keeps a private site, leaving at most $d_C$ shared sites per block. Summing gives the exhibition bound. For identification, overlap $d_C$ already exhibits every occupied proper nonempty region inside $C$. These regions and the blocks generate all parts by union.
 
-For sharpness take a largest block $C$ with $|C|\ge3$. Give two atoms a private site apiece and let them share the rest. Below $d_C$ no successful side meets $C$ only partly, so one atom gives the same answers. Repeat this in every block of size at least three. The fusion of one atom from each costs the full sum. For smaller blocks disjoint cuts suffice.
+For sharpness consider a largest block $C$ of size at least three, with two atoms sharing all but their two private sites. Below $d_C$ no successful side cuts across $C$, so replacing the two atoms by one preserves every answer. Using this construction in each block of size at least three makes the fusion of one atom from each cost the full sum. If all blocks are smaller, disjoint cuts suffice.
 \end{proof}
 
-For a fixed inventory the exhibition bound is hypergraph Max Cut. Take atoms as vertices and one hyperedge per site \cite[\S1]{maxcut}. Crossing edges count the sites $p$ shares with $p^*$. Take $r\ge2$ disjoint copies of the three-site compound. One shared site per cover lets us locate every part, including the fusion of one atom from each copy. To see that fusion on a single cover we must share all $r$ meeting sites at once.
+For a fixed inventory, hypergraph Max Cut gives the exhibition bound \cite[\S1]{maxcut}. The vertices are atoms, and an edge for each site crosses the cut exactly when $p$ and $p^*$ share that site. In $r\ge2$ disjoint copies of our compound, one shared site per cover locates the fusion of one atom from each copy. To exhibit that same part, a single cover must share all $r$ meeting sites.

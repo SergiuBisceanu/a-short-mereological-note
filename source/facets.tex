@@ -1,12 +1,12 @@
 % !TeX root = A_short_mereological_note.tex
 \section{From compatible profiles to the logic of cuts}\label{sec:invariants}
-Identify places passing the same positive tests. On the resulting finite $T_0$ space $X$, put $x\le y$ if $y$ passes every test that $x$ passes. The opens are upsets. Their nonempty join-irreducibles are the least neighbourhoods $\uparrow x$, so reverse inclusion recovers the order from $\Sh(X)$.
+Identify places passing the same tests. In the finite $T_0$ space $X$ of profiles, $x\le y$ means that $y$ passes every positive test $x$ passes. The opens are upsets and their nonempty join-irreducibles are the $\uparrow x$, so reverse inclusion recovers the order from $\Sh(X)$.
 
-Two points have intersecting neighbourhoods $\uparrow x,\uparrow y$ iff they have a common extension. This gives the upper bound graph $H_X=\overline{\Delta_X}$ with its diagonal \cite{chen,mcmorris}. For a family of points we get the \emph{combinatorial (space)invariant}
+The least neighbourhoods of $x,y$ meet iff the two have a common extension, giving the upper bound graph $H_X=\overline{\Delta_X}$ with its diagonal \cite{chen,mcmorris}. Families with a common extension form the \emph{combinatorial (space)invariant}
 \[
  \CoINV[X]:=\{A\subseteq X : A\subseteq F_m\text{ for some maximal }m\},\qquad F_m=\{x:x\le m\}.
 \]
-The $F_m$ are its maximal faces, or \emph{facets}. Minian's common-upper-bound complex \cite{minian} is a Dowker complex \cite{dowker}, also called the inseparability complex \cite[Def.~9.1]{cameron}. Each row $H_X[x]$ is the union of the facets through $x$. Only $F_m$ contains $m$, so $H_X[m]=F_m$ and the minimal rows are precisely the facets \cite[proof of Thm.~7.3]{cameron}.
+This is Minian's common-upper-bound complex \cite{minian}, a Dowker complex \cite{dowker} also known as the inseparability complex \cite[Def.~9.1]{cameron}. Its \emph{facets} (maximal faces) are the $F_m$. A row $H_X[x]$ is the union of the facets through $x$. Only $F_m$ contains $m$, so $H_X[m]=F_m$ and the minimal rows are the facets \cite[proof of Thm.~7.3]{cameron}.
 
 \begin{theorem}[What $\LoINV$ remembers]\label{th:bridge}
 For a finite complex $K$, let $q_K:\fac(K)\to\pi_0 K$ send each facet to its component. With $\Pow$ denoting power set,
@@ -14,22 +14,22 @@ For a finite complex $K$, let $q_K:\fac(K)\to\pi_0 K$ send each facet to its com
  \boxed{\LoINV[X]\ \cong\ \Phi(\CoINV[X])},\qquad
  \Phi(K):=\bigl(\Pow(\pi_0 K)\xrightarrow{\,q_K^{-1}\,}\Pow(\fac(K))\bigr).
 \]
-Stable propositions pick out facets. A decidable one takes whole components. Thus the inclusion remembers exactly the multiset of facet counts per component. Suppose we also know the profiles $X$ and where each coatom $u$ (a maximal proper stable proposition) holds. From the truth sets $|u|_X$ we recover
+A stable proposition picks out any set of facets, whereas a decidable one selects whole components. The inclusion therefore remembers exactly the multiset of facet counts per component. Given also the profiles $X$ and the truth set $|u|_X$ of each coatom $u$ (a maximal proper stable proposition), we recover
 \[
  \boxed{\CoINV[X]=\bigcup_{u\in\operatorname{Coat}(\D_X)}\Pow\bigl(X\setminus |u|_X\bigr)} .
 \]
 \end{theorem}
 \begin{proof}
-Put $K=\CoINV[X]$. Write $\sigma(x)$ for the facets through $x$. For $J\subseteq\fac(K)$ and $A\subseteq X$,
+Let $\sigma(x)$ be the set of facets of $K=\CoINV[X]$ through $x$. For $J\subseteq\fac(K)$ and $A\subseteq X$,
 \[
  R(J)=\{x:\sigma(x)\subseteq J\},\qquad L(A)=\bigcup_{x\in A}\sigma(x),\qquad
  L(A)\subseteq J\ \Longleftrightarrow\ A\subseteq R(J).
 \]
 Each $R(J)$ is open, and $L(R(J))=J$ since the maximum of each facet belongs to it alone. For open $U$, $R(L(U))=\neg\neg U$ consists of the profiles whose maximal extensions all lie in $U$. This is the finite case of Esakia's representation \cite[Prop.~3.3, Thm.~3.4]{grilletti}.
 
-Clopens are unions of components \cite[Prop.~6.5]{cameron}, giving $q_K^{-1}$. Take one component and count the atoms below its image. This counts its facets and determines $q_K$, component by component, up to relabelling.
+Clopens are unions of components \cite[Prop.~6.5]{cameron}, which gives the inclusion $q_K^{-1}$. Counting atoms below the image of each component gives its number of facets and determines $q_K$ up to relabelling.
 
-For the converse, the coatom $u_m$ omitting $m$ holds at $x$ iff some neighbourhood of $x$ misses $m$. Thus $X\setminus|u_m|_X=\overline{\{m\}}=F_m$. Spendlove and Vandervorst identify these closures as the regular-closed atoms \cite[Prop.~2.26]{spendlove}. A vertex lies in a facet iff its coatom fails there. The extra truth sets give exactly this incidence, and taking subsets gives every face.
+The coatom $u_m$ omitting $m$ holds at $x$ iff some neighbourhood of $x$ misses $m$, so $X\setminus|u_m|_X=\overline{\{m\}}=F_m$. These closures are the regular-closed atoms of Spendlove and Vandervorst \cite[Prop.~2.26]{spendlove}. The extra truth sets therefore supply vertex--facet incidence, from which every face is recovered by taking subsets.
 \end{proof}
 
-Can we drop even one coatom column? Put incomparable $x,z$ below the same $k\ge2$ maxima. Remove $x<m$ for one maximum $m$. Both complexes stay connected through $z$. Only $F_m$ loses $x$, so only the column for $u_m$ changes. On the infinite set $[0,1]$, the usual and discrete topologies have the same closed diagonal and different clopens.
+Even one column can matter. If incomparable $x,z$ lie below the same $k\ge2$ maxima, removing $x<m$ for one $m$ keeps the complex connected through $z$. Only $F_m$ loses $x$, so only $u_m$ changes its truth set. On $[0,1]$ the usual and discrete topologies have the same closed diagonal and different clopens.
