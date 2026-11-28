@@ -1,8 +1,8 @@
 % !TeX root = A_short_mereological_note.tex
 \section{From compatible profiles to the logic of cuts}\label{sec:invariants}
-Identify places that pass the same positive tests. In the resulting finite $T_0$ space $X$, write $x\le y$ if every test passed by $x$ holds at $y$. Opens are upsets. The nonempty join-irreducible opens are the least neighbourhoods $\uparrow x$. Their reverse inclusion recovers the order from $\Sh(X)$.
+Identify places passing the same positive tests. On the resulting finite $T_0$ space $X$, put $x\le y$ if $y$ passes every test that $x$ passes. The opens are upsets. Their nonempty join-irreducibles are the least neighbourhoods $\uparrow x$, so reverse inclusion recovers the order from $\Sh(X)$.
 
-Two least neighbourhoods meet iff their points have a common extension. Thus $H_X=\overline{\Delta_X}$ is the upper bound graph with its diagonal \cite{chen,mcmorris}. Families with a common extension form the \emph{combinatorial (space)invariant}
+Two points have intersecting neighbourhoods $\uparrow x,\uparrow y$ iff they have a common extension. This gives the upper bound graph $H_X=\overline{\Delta_X}$ with its diagonal \cite{chen,mcmorris}. For a family of points we get the \emph{combinatorial (space)invariant}
 \[
  \CoINV[X]:=\{A\subseteq X : A\subseteq F_m\text{ for some maximal }m\},\qquad F_m=\{x:x\le m\}.
 \]
@@ -14,22 +14,22 @@ For a finite complex $K$, let $q_K:\fac(K)\to\pi_0 K$ send each facet to its com
  \boxed{\LoINV[X]\ \cong\ \Phi(\CoINV[X])},\qquad
  \Phi(K):=\bigl(\Pow(\pi_0 K)\xrightarrow{\,q_K^{-1}\,}\Pow(\fac(K))\bigr).
 \]
-Stable propositions choose facets, decidable ones whole components. The inclusion remembers exactly the multiset of facet counts per component. Given also the profiles $X$ and the truth set $|u|_X$ of each coatom $u$ (a maximal proper stable proposition), we recover
+Stable propositions pick out facets. A decidable one takes whole components. Thus the inclusion remembers exactly the multiset of facet counts per component. Suppose we also know the profiles $X$ and where each coatom $u$ (a maximal proper stable proposition) holds. From the truth sets $|u|_X$ we recover
 \[
  \boxed{\CoINV[X]=\bigcup_{u\in\operatorname{Coat}(\D_X)}\Pow\bigl(X\setminus |u|_X\bigr)} .
 \]
 \end{theorem}
 \begin{proof}
-Put $K=\CoINV[X]$ and let $\sigma(x)$ collect the facets through $x$. For $J\subseteq\fac(K)$ and $A\subseteq X$ we have the adjunction
+Put $K=\CoINV[X]$. Write $\sigma(x)$ for the facets through $x$. For $J\subseteq\fac(K)$ and $A\subseteq X$,
 \[
  R(J)=\{x:\sigma(x)\subseteq J\},\qquad L(A)=\bigcup_{x\in A}\sigma(x),\qquad
  L(A)\subseteq J\ \Longleftrightarrow\ A\subseteq R(J).
 \]
-Each $R(J)$ is open. The maximum of each facet witnesses $L(R(J))=J$. For open $U$, $R(L(U))=\neg\neg U$ consists of the profiles whose maximal extensions all lie in $U$. This is Esakia's representation in the finite case \cite[Prop.~3.3, Thm.~3.4]{grilletti}.
+Each $R(J)$ is open, and $L(R(J))=J$ since the maximum of each facet belongs to it alone. For open $U$, $R(L(U))=\neg\neg U$ consists of the profiles whose maximal extensions all lie in $U$. This is the finite case of Esakia's representation \cite[Prop.~3.3, Thm.~3.4]{grilletti}.
 
-Clopens are exactly the unions of components \cite[Prop.~6.5]{cameron}, giving $q_K^{-1}$. Each domain atom selects a component. The number of atoms below its image counts the facets there, determining $q_K$ up to relabelling.
+Clopens are unions of components \cite[Prop.~6.5]{cameron}, giving $q_K^{-1}$. Take one component and count the atoms below its image. This counts its facets and determines $q_K$, component by component, up to relabelling.
 
-The coatom $u_m$ omitting $m$ holds at $x$ iff some neighbourhood of $x$ misses $m$. Thus $X\setminus|u_m|_X=\overline{\{m\}}=F_m$. Spendlove and Vandervorst identify these closures as the regular-closed atoms \cite[Prop.~2.26]{spendlove}. Reversing every entry of the coatom truth table gives vertex--facet incidence. Every face is a subset of a facet.
+For the converse, the coatom $u_m$ omitting $m$ holds at $x$ iff some neighbourhood of $x$ misses $m$. Thus $X\setminus|u_m|_X=\overline{\{m\}}=F_m$. Spendlove and Vandervorst identify these closures as the regular-closed atoms \cite[Prop.~2.26]{spendlove}. A vertex lies in a facet iff its coatom fails there. The extra truth sets give exactly this incidence, and taking subsets gives every face.
 \end{proof}
 
-One missing column can matter. Put incomparable $x,z$ below every member of a set $M$ of at least two maxima. Delete $x<m$ for one $m\in M$. Both complexes stay connected through $z$. The facet at $m$ loses $x$, and only $u_m$ changes its truth set. Finiteness matters too. The usual and discrete topologies on $[0,1]$ have the same closed diagonal and different clopens.
+Can we drop even one coatom column? Put incomparable $x,z$ below the same $k\ge2$ maxima. Remove $x<m$ for one maximum $m$. Both complexes stay connected through $z$. Only $F_m$ loses $x$, so only the column for $u_m$ changes. On the infinite set $[0,1]$, the usual and discrete topologies have the same closed diagonal and different clopens.

@@ -1,20 +1,20 @@
 % !TeX root = A_short_mereological_note.tex
 \section{What counts as a witness to difference}\label{sec:topology}
-Reading Evans led me to ask what follows when a whole has a property here that it lacks there. Evans infers inequality by the indiscernibility of identicals. Definite inequality needs a further modal premise \cite[p.~208]{evans}.
+I came to the diagonal by way of Evans. By the indiscernibility of identicals, a difference in properties implies inequality. To infer \emph{definite} inequality Evans needs a further modal premise \cite[p.~208]{evans}.
 
-So far a region could be named by listing its sites. What witnesses a difference between two places? Take opens of $X$ as positive tests. Write $x\mathrel{\#_X}y$ when $x,y$ have disjoint open neighbourhoods. On Mormann's Leibnizian reading, $T_0$ requires one distinguishing test for each unequal pair, $T_2$ two disjoint witnesses \cite[Prop.~5.7, Thm.~5.11]{mormann}.
+What witnesses a difference of place? Take opens as positive tests. On Mormann's Leibnizian reading, $T_0$ distinguishes each unequal pair by a test only one passes. Hausdorff separation gives disjoint open neighbourhoods, written $x\mathrel{\#_X}y$ \cite[Prop.~5.7, Thm.~5.11]{mormann}.
 
-When does disagreement between continuous readings $f,g:S\to X$ persist near the current parameter $s$?
+Suppose two continuous readings $f,g:S\to X$ disagree at $s$. Must they still disagree near $s$?
 \[
                    f(s)\ne g(s)\ \Longrightarrow\ s\in\operatorname{int}_S\{t\in S:f(t)\ne g(t)\}. \tag{Stab}
 \]
-In modal notation, $f\ne g\Rightarrow\Box(f\ne g)$. The disagreement set is $(f,g)^{-1}(X^2\setminus\Delta_X)$. The two projections test the complement itself, so (Stab) holds for all $S,f,g$ iff $\Delta_X$ is closed, the classical Hausdorff criterion \cite{stacksHausdorff}.
+In modal notation, $f\ne g\Rightarrow\Box(f\ne g)$. They disagree on $(f,g)^{-1}(X^2\setminus\Delta_X)$. Taking the projections of $X^2$ gives the complement itself. Thus (Stab) holds for all $S,f,g$ iff $\Delta_X$ is closed, the classical Hausdorff criterion \cite{stacksHausdorff}.
 
-Disjoint opens covering $X$ give \emph{clopen} sides. The wholes in Figure~\ref{fig:wholes} have the same discrete space and diagonal, though only one has an occupant at $ab$. Requiring an exact occupant of every pervaded subregion is Casati and Varzi's \emph{Arbitrary Partition} \cite[\S4.1, (P.10)]{calosi}.
+For a cut the disjoint opens must cover $X$, so both are \emph{clopen}. Does a part fill each side? Both wholes in Figure~\ref{fig:wholes} share a discrete space and its diagonal. Only the compound has a part at $ab$. Casati and Varzi's \emph{Arbitrary Partition} requires an exact occupant for every pervaded subregion \cite[\S4.1, (P.10)]{calosi}.
 
 \plate[.82]{diagonal-witness}{For $s\in J=(1/8,3/8)$, $(s,1-s)$ stays off the diagonal in $U\times V=J\times(1-J)$. In the incidence space (Section~\ref{sec:incidence}), even the least neighbourhood of $(P,T)$ (open circle) contains $(b,b)$.}{fig:diagonal}
 
-Opens are subobjects of $1$ in $\Sh(X)$ \cite{maclane}. Paasch reads subobjects as generalized parts \cite[\S13]{paasch}. Write $\neg U=\operatorname{int}(X\setminus U)$. An open $U$ is \emph{decidable} if $U\cup\neg U=X$ and \emph{stable} if $\neg\neg U=U$.
+In $\Sh(X)$ each open is a subobject of $1$ \cite{maclane}. Paasch reads subobjects as generalized parts \cite[\S13]{paasch}. Write $\neg U=\operatorname{int}(X\setminus U)$. An open $U$ is \emph{decidable} if $U\cup\neg U=X$ and \emph{stable} if $\neg\neg U=U$.
 
 \begin{samepage}The \emph{logical (space)invariant} is the Boolean inclusion, up to isomorphism,
 \[
@@ -22,7 +22,7 @@ Opens are subobjects of $1$ in $\Sh(X)$ \cite{maclane}. Paasch reads subobjects 
  \B_X=\Clop(X),\quad \D_X=\RO(X)=\{U:U=\operatorname{int}\overline U\}.
 \]
 \end{samepage}
-The join in $\D_X$ is $\neg\neg(U\cup V)$. Taking global sections in the topos gives $\Gamma(1+1)\hookrightarrow\Gamma(\Omega_{\neg\neg})$, where $\Omega_{\neg\neg}$ classifies stable propositions. In the product locale, rectangles $u\times v$ with $u\wedge v=0$ generate the exterior of the diagonal. A closed localic diagonal can require more than Hausdorff separation of points \cite[\S4]{johnstonePointless}.
+The join in $\D_X$ is $\neg\neg(U\cup V)$. In global sections this inclusion reads $\Gamma(1+1)\hookrightarrow\Gamma(\Omega_{\neg\neg})$, where $\Omega_{\neg\neg}$ classifies stable propositions. In the product locale, rectangles $u\times v$ with $u\wedge v=0$ generate the diagonal's exterior. The space of points can be Hausdorff while the localic diagonal fails to be closed \cite[\S4]{johnstonePointless}.
 
 \smallskip\noindent\begin{minipage}{\linewidth}\small
 \renewcommand{\arraystretch}{1.17}
