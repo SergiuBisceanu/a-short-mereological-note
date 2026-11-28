@@ -1,5 +1,5 @@
 # A short mereological note
 
-When every nontrivial cut of a three-site whole fails, a part filling a pair must be an atom sharing exactly one site with the other atom. For finite Boolean parts with distinct locations and fusion by union, a parity count recovers singleton occupants from larger regions. On four sites, exact pair and deletion answers therefore locate every part without the cuts. On five, a simple and a compound can agree on every cut, pair and deletion. We characterize which region sizes suffice and the overlap needed to exhibit a part.
+When every nontrivial cut of a three-site whole fails, any part filling a pair must be an atom sharing exactly one site with the other atom. For finite Boolean parts with distinct locations and fusion by union, exact pair and deletion answers locate every part on four sites without the cuts. On five these answers suffice precisely when a pair is occupied or exactly two deletions leave occupants. As the whole grows, arbitrarily many atoms can be located while their total remains arbitrarily uncertain.
 
 [PDF](a-short-mereological-note.pdf) · [TeX](source/A_short_mereological_note.tex)

@@ -176,11 +176,54 @@ def check_size_layers(sites, records):
     return tested
 
 
+def check_five_sites_without_cuts(sites, fibres):
+    """Verify the cut-free criterion and every ambiguous family, with site names fixed."""
+    assert Counter(map(len, fibres.values())) == {1: 371, 4: 10, 7: 5, 16: 1}
+    for answers, inventories in fibres.items():
+        has_pair = any(len(region) == 2 for region in answers)
+        marked = frozenset(s for s in sites if sites - {s} in answers)
+        assert (len(inventories) == 1) == (has_pair or len(marked) == 2)
+        if len(inventories) == 1:
+            continue
+
+        # Predict the actual atom locations in each ambiguous inventory.
+        expected = set()
+        if not marked:
+            expected.add(frozenset((sites,)))
+            for shared in sites:
+                private = sites - {shared}
+                for group in combinations(private, 2):
+                    pair = frozenset(group)
+                    expected.add(frozenset((pair | {shared}, (private - pair) | {shared})))
+        elif len(marked) == 1:
+            outside = sites - marked
+            for shared in subsets(outside):
+                if len(shared) in (0, 2):
+                    expected.add(frozenset((outside, marked | shared)))
+        else:
+            assert len(marked) == 3
+            common = sites - marked
+            for singletons in subsets(marked):
+                if len(singletons) <= 1:
+                    expected.add(frozenset(frozenset((s,)) if s in singletons else common | {s}
+                                           for s in marked))
+        # Finite Boolean inventories are exactly the subfamily unions of their atoms.
+        predicted = {frozenset(frozenset().union(*subfamily) for subfamily in subsets(atoms))
+                     for atoms in expected}
+        assert set(inventories) == predicted, (answers, inventories)
+        restored = Counter(frozenset(r for r in inventory if sites - r in inventory)
+                           for inventory in inventories)
+        expected_cut_fibres = {0: [16], 1: [1, 6], 3: [1, 1, 1, 1]}
+        assert sorted(restored.values()) == expected_cut_fibres[len(marked)]
+    print('Without cuts: 371 of 387 five-site records determine the inventory. '
+          'All 16 ambiguous records match the predicted atom locations.')
+
+
 def check_joint_answers(sites, records):
     """Keep both exact size layers and count inventories giving each complete answer sheet."""
     sizes = {2, len(sites) - 1}
     histogram = Counter()
-    four_site_answers = Counter()
+    without_cuts = defaultdict(list)
     for record, inventories in records.items():
         compatible = defaultdict(list)
         for inventory in inventories:
@@ -190,9 +233,9 @@ def check_joint_answers(sites, records):
         all_unique = all(len(block) <= 4 for block in cut_blocks(record))
         assert (max(counts) == 1) == all_unique
         histogram.update(counts)
-        if len(sites) == 4:
-            # Pool inventories from every cut record, keeping only exact answers.
-            four_site_answers.update({answers: len(fibre) for answers, fibre in compatible.items()})
+        if len(sites) in (4, 5):
+            for answers, fibre in compatible.items():
+                without_cuts[answers].extend(fibre)
         if len(sites) == 5 and len(record) == 2:
             assert counts == {1: 195, 6: 5, 16: 1}
             for answers, fibre in compatible.items():
@@ -205,7 +248,9 @@ def check_joint_answers(sites, records):
             triples = frozenset((frozenset('abc'), frozenset('cde')))
             assert triples | {frozenset(), sites} in blank
     if len(sites) == 4:
-        assert len(four_site_answers) == 49 and set(four_site_answers.values()) == {1}
+        assert len(without_cuts) == 49 and all(len(fibre) == 1 for fibre in without_cuts.values())
+    if len(sites) == 5:
+        check_five_sites_without_cuts(sites, without_cuts)
     return histogram
 
 
@@ -323,6 +368,28 @@ def check_regions(sites, records):
         )
 
 
+def check_shared_site_spectra():
+    """Read all three answer sets from fusions as successive private pairs split off."""
+    for p, h in ((1, 3), (2, 3), (3, 4)):
+        leaves = frozenset(range(1, p + 1))
+        rest = list(range(p + 1, p + 2 * h + 1))
+        sites = leaves | {0} | frozenset(rest)
+        pair_atoms = {frozenset((0, leaf)) for leaf in leaves}
+        observed_counts = set()
+        for split in range(h):
+            groups = [rest[2*i:2*i+2] for i in range(split)] + [rest[2*split:]]
+            atoms = pair_atoms | {frozenset(group) | {0} for group in groups}
+            inventory = {frozenset().union(*family) for family in subsets(atoms)}
+            assert len(inventory) == 2 ** len(atoms)
+            assert {r for r in inventory if sites - r in inventory} == {frozenset(), sites}
+            assert {r for r in inventory if len(r) == 2} == pair_atoms
+            assert {s for s in sites if sites - {s} in inventory} == leaves
+            observed_counts.add(len(atoms))
+        assert observed_counts == set(range(p + 1, p + h + 1))
+    print('Shared-site constructions realize every predicted atom count for (p,h) = '
+          '(1,3), (2,3), (3,4) with identical cut, pair and deletion answers per case.')
+
+
 def check_two_partial_blocks():
     """Six sites first allow an occupant to take only part of two different blocks."""
     left, right = frozenset('abc'), frozenset('def')
@@ -415,6 +482,7 @@ if __name__ == '__main__':
         total_records += len(records)
         total_predictions += predictions
     check_two_partial_blocks()
+    check_shared_site_spectra()
     print(f'Total: {total_inventories} inventories, {total_records} cut records, '
           f'{total_predictions} region classifications and atom-count spectra')
     print(f'Unique identification checked for all {total_omission_records} observed combinations '

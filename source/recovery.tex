@@ -14,13 +14,13 @@ For a proper nonzero part $p$ at $U$, the cut succeeds iff each atom of $p$ is a
 The overlap consists of sites occupied by atoms on both sides. Each partial block contributes at least one by connectedness, and the construction in Theorem~\ref{th:inverse} uses just one.
 \end{proof}
 
-An atom filling $\{a,b,c\}$ can have its partner at $\{c,d\}$ or $\{b,c,d\}$ with the same cuts. Pairwise apart atoms satisfy $E(p\wedge r)=E(p)\cap E(r)$ for all parts (the \emph{Overlap} principle \cite[\S3]{gilmore}). Every cut record admits exactly one such inventory up to names, with one atom per block. The cuts force it iff every block has at most two sites.
+An atom at $abc$ can have its partner at $cd$ or $bcd$ with the same cuts. Pairwise apart atoms satisfy $E(p\wedge r)=E(p)\cap E(r)$, the \emph{Overlap} principle \cite[\S3]{gilmore}. Each cut record admits exactly one such inventory, with one atom per block, and forces it iff every block has at most two sites.
 
-Take two three-site blocks. A yes in the first row of Figure~\ref{fig:copies} identifies the atoms at $\{a,b\}$ and $\{b,c\}$ by the opening table. A second yes identifies the atoms sharing $e$. The fusion of the two marked atoms fills $\{a,b,d,e\}$. A partner reaching $c$ and $f$ must bring both $b$ and $e$.
+\plate[.79]{two-copies}{Two three-site blocks. Dots mark the chosen side, rings its least partner. The fusion needs both middle sites to carry both marks.}{fig:copies}
 
-\plate[.79]{two-copies}{Dots mark the chosen side, rings its least partner. The fusion needs both middle sites to carry both marks.}{fig:copies}
+The first yes in Figure~\ref{fig:copies} locates $ab,bc$, the second $de,ef$. The marked fusion fills $abde$. Any partner reaching $c,f$ must also reach $b,e$.
 
-Bittner and Smith observe that a sum of cells can lack a cell of its own \cite[\S3.5]{bittner}. Here six one-site-overlap tests, one for each possible shared site in each block, distinguish all sixteen inventories. Two yeses locate the pictured fusion. None of the six covers can exhibit it.
+Bittner and Smith observe that a sum of cells can lack a cell of its own \cite[\S3.5]{bittner}. Six tests, one for each possible shared site in each block, distinguish all sixteen inventories. None of these covers exhibits the fusion.
 
 \begin{samepage}
 \begin{theorem}[How much overlap suffices]\label{th:overlap}
@@ -28,9 +28,9 @@ Put $d_C=\max(|C|-2,0)$ for each cut block $C$. Among inventories with these blo
 \end{theorem}
 \end{samepage}
 \begin{proof}
-Where both $p$ and $p^*$ have atoms, each keeps a private site. They share at most $d_C$ sites per block, giving the sum bound. For identification, exhibit each proper nonzero part of $C$ with its material complement. This costs at most $d_C$. Thus the successful sides strictly inside $C$ give all its occupied proper regions. Adjoin the blocks themselves and take unions.
+Where $p$ and $p^*$ both have atoms, each keeps a private site. They share at most $d_C$ sites there, giving the sum bound. For identification, each proper nonzero part of block $C$ appears with its complement at cost at most $d_C$. The successful sides strictly inside $C$ thus give all its occupied proper regions. Adjoin the blocks and take unions.
 
 For sharpness give a largest block of size at least three two atoms with one private site each and all other sites shared. Below $d_C$ no successful side meets the block only partly, so replacing both atoms by one preserves the answers. Repeat the construction in every block of size at least three. The fusion of one atom from each such block costs the full sum. If every block is smaller, disjoint cuts suffice.
 \end{proof}
 
-For a fixed inventory the exhibition bound is hypergraph Max Cut on the atoms as vertices, with one hyperedge per site \cite[\S1]{maxcut}. The crossing edges count the sites $p$ shares with $p^*$. With $r\ge2$ three-site compounds one shared site per cover still identifies every part. The fusion of one atom from each copy needs $r$ shared sites to appear.
+For a fixed inventory the exhibition bound is hypergraph Max Cut on the atoms as vertices, with one hyperedge per site \cite[\S1]{maxcut}. The crossing edges count the sites $p$ shares with $p^*$. For $r\ge2$ three-site compounds, one shared site per cover still identifies every part. Take one atom from each copy. We know exactly where their fusion is, although no cover can show it until all $r$ meeting sites may be shared.
