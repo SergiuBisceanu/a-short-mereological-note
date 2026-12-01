@@ -34,6 +34,7 @@ check:
 	$(PYTHON) checks/check_cuts.py
 	$(PYTHON) checks/check_overlap_recovery.py
 	$(PYTHON) checks/check_refinement.py
+	$(PYTHON) checks/check_refinement_algebras.py
 	$(PYTHON) checks/check_pointed.py
 	$(PYTHON) checks/check_profiles.py
 	$(PYTHON) checks/check_signed.py --verify

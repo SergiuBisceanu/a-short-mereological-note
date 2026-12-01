@@ -2,7 +2,7 @@
 
 *A short mereological note* · 1 December 2026
 
-The entries follow the numbering in the companion’s full bibliography. Each identifies the passage used and its bearing on the argument.
+Entries 1–45 follow the companion’s bibliography. The remaining entries are additional sources for the note. Each identifies the passage used and its bearing on the argument.
 
 <a name="aigner"></a>
 
@@ -106,7 +106,7 @@ Dowker associates two simplicial complexes to a relation. On either side, a fini
 
 [Can There Be Vague Objects?](https://sites.ualberta.ca/~francisp/Phil428.526/EvansVagueObjects78.pdf)
 
-Evans’s one-page argument led Bîsceanu to the question about one bearer. In lines (2), (4) and (5), Evans attributes to one referent a property the other lacks and infers that they are distinct. His final paragraph appeals to further modal assumptions to reach definite inequality. Bîsceanu asks what happens when two readings of a single thing vary continuously. For their inequality to persist locally is for the readings to differ throughout some neighbourhood of the setting. That is the sense of the box in (Stab). Even a difference that persists leaves open whether distinct material parts occupy the two places.
+The note reads the metaphysics of identity in the argument as Leibnizian. A difference genuinely attributable to one object and absent from the other suffices to tell them apart. In lines (2), (4) and (5), Evans attributes to one referent a property the other lacks and infers that they are distinct. His final paragraph appeals to further modal assumptions to reach definite inequality. Bîsceanu asks what happens when two readings of a single thing vary continuously. For their inequality to persist locally is for the readings to differ throughout some neighbourhood of the setting. That is the sense of the box in (Stab). Even a difference that persists leaves open whether distinct material parts occupy the two places.
 
 [Journal record](https://doi.org/10.1093/analys/38.4.208)
 
@@ -364,36 +364,55 @@ Section 3.3.2 describes top mirroring, the assumption that appropriate subregion
 
 Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the companion’s opening example. Any two of the three one-site deletions distinguish these four covers. On three sites the surviving pair contains a part precisely when it is exactly occupied. On four sites the surviving region is a triple and these two tests can give different answers. Even all four deletion answers can leave the shared site undetermined. The note's parity argument recovers every four-site inventory from the pair and deletion answers together. The theorem on recovery on five sites classifies the five-site records with all cuts withheld. The accompanying enumeration checks its proof on all 462 labelled inventories.
 
+<a name="pietruszczak"></a>
+
+## 44. A. Pietruszczak
+
+Theorem 2.3 identifies Tarski’s mereological structures, with a fusion for every nonempty family, with the nonzero elements of nontrivial complete Boolean algebras. The companion retains the zero element and asks which algebras can realize prescribed locations and cuts. [Classical Mereology Is Not Elementarily Axiomatizable, pp. 490–491](https://doi.org/10.12775/LLP.2015.017)
+
+<a name="kozen"></a>
+
+## 45. D. Kozen
+
+Kozen gives a decision procedure and complexity bounds for the first-order theory of Boolean algebras. The companion reduces a question about every refinement of a finite record to validity in that theory. [Complexity of Boolean Algebras](https://research.ibm.com/publications/complexity-of-boolean-algebras)
+
 <a name="dunham"></a>
 
-## 44. W. Dunham
+## 46. W. Dunham
 
 Dunham characterizes Levine’s T½ spaces by the condition used in the appendix. Each singleton is either open or closed. In the two-point Sierpiński space, one point is open and the other is closed. Neither singleton is clopen, so the two cannot be assigned different locally supported labels. [T½-Spaces, *Kyungpook Mathematical Journal* 17 (1977), 161–169, zbMATH Open record](https://zbmath.org/3594257)
 
 <a name="kemoto"></a>
 
-## 45. N. Kemoto
+## 47. N. Kemoto
 
 Kemoto’s account of the higher separation axioms is a reference for the numbered conditions in the appendix. The material question there fixes a region and asks how many atoms its exact occupant and its complement can have. Its answer counts the clopen pieces available on each side. [Higher Separation Axioms, pp. 158–161](https://doi.org/10.1016/B978-044450355-8/50043-X)
 
 <a name="levine"></a>
 
-## 46. N. Levine
+## 48. N. Levine
 
 Levine calls a set generalized closed when every open set that contains it also contains its closure. He introduces T½ for spaces in which every generalized closed set is closed. Dunham gives the equivalent test on singletons. [Generalized Closed Sets in Topology, *Rendiconti del Circolo Matematico di Palermo* 19 (1970), 89–96](https://link.springer.com/article/10.1007/BF02843888)
 
 <a name="mahoozi"></a>
 
-## 47. N. Mahoozi
+## 49. N. Mahoozi
 
 In §8.2, Proposition 8.5, the closure of a pole contains every point for which it is one of the nearest poles. The interior of that closure contains precisely the points for which it is the sole nearest pole. A case shared with a rival pole lies on the boundary. Proposition 8.12 identifies the regular-open algebra of the polar topology with the powerset of the poles. Mahoozi uses this structure to understand borderline classification. The material question in the note asks whether a region picked out by such tests has an exact occupant. [Philosophy of Vagueness: A Topological Perspective, pp. 177–182](https://hdl.handle.net/2445/192360)
 
 <a name="stacksComponents"></a>
 
-## 48. The Stacks Project Authors
+## 50. The Stacks Project Authors
 
 For any positive finite number *k*, a space with at least *k* connected components admits a partition into *k* nonempty clopens. One can split a disconnected piece until there are enough pieces. Remark 5.7.4 also shows why the connected component of a specified point can be smaller than the intersection of its clopen neighbourhoods. The appendix uses the finite partition fact on the two sides of a prescribed region to count private pieces for the atoms and a shared piece for their overlap. [Topology, §5.7, “Connected components”](https://stacks.math.columbia.edu/tag/004R) · [Proof of Lemma 5.7.7](https://stacks.math.columbia.edu/tag/07VB)
 
 In a related worked example, Järvinen and Radeleczki calculate the lower approximation of {a,b} in the fixed path a–b–c as {a}, which singles out b as the site in the pair related to c.
 
 [Järvinen and Radeleczki, Example 4 and Table 2](https://web.uni-miskolc.hu/~matradi/files/2019%20CoveringsTolerancesAlgebras.pdf#page=6)
+
+
+<a name="lewisEvans"></a>
+
+## 51. D. Lewis
+
+On pp. 129–130 Lewis asks when the indeterminacy of an identity sentence can be attributed to an object. If a name has indeterminate reference, a change in its interpretation can explain the change of truth value. Lewis also prints Evans’s reply endorsing his reading. [Vague Identity: Evans Misunderstood](https://doi.org/10.1093/analys/48.3.128)

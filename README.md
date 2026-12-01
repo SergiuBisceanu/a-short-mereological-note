@@ -8,4 +8,4 @@ Consider three sites. All three cuts fail. This is compatible with a single indi
 
 [Read the paper](a-short-mereological-note.pdf) · [TeX source](source/A_short_mereological_note.tex) · [Mathematical companion](finite-reconstruction.pdf) · [Checks](checks)
 
-The note follows the question from Evans and the stability of inequality to exact location, the two invariants, and the general theorem on an occupied region. The appendix compares thirteen topological conditions and extends the atom counts to clopen locations. The companion treats partial records and what can be recovered when the sites admit finer distinctions.
+The note follows the question from a Leibnizian reading of Evans on identity and the stability of inequality to exact location, the two invariants, and the general theorem on an occupied region. The appendix compares thirteen topological conditions and extends the atom counts to clopen locations. The companion classifies the possible algebras of fine parts for a given finite inventory. From a partial record it also decides which first-order claims about the named parts survive every compatible refinement.
