@@ -2,7 +2,7 @@
 \section{What a denial can force}
 Go back to the reports at $abc$ and $abd$. Ask whether anything fills $ab$. A no settles a question about parthood. A common atom would have to fit in $ab$, and an atom cannot fill a singleton in this connected block. The two parts therefore share two places and have no common part. What can a refusal like this ever make us add to the inventory?
 
-Start with the four atoms $ac,ad,ae,ab$. Let $ac$ take in the whole of $ab$, and let $ad$ do the same. Take $abc,abd,ae$ as the three atoms of a second inventory. Both original reports still hold. Anything the new atoms can fill was already filled by a fusion of the old ones, so every earlier negative answer is safe. Yet a part at $ab$ has disappeared. This change, carried out one atom at a time, proves the following theorem.
+Start with four atoms at $ac,ad,ae,ab$. Form two fusions in that inventory. In both, take the atom at $ab$. Add the atom at $ac$ to get $abc$, or the atom at $ad$ to get $abd$. Take their locations, together with $ae$, as the atom rows of a second inventory. Both original reports still hold. Anything the new atoms can fill was already filled by a fusion of the old ones, so every earlier negative answer is safe. Yet a part at $ab$ has disappeared. This change, carried out one atom at a time, proves the following theorem.
 
 \principalresult
 \begin{theorem}[What a denial can force]\label{th:denials}
@@ -16,7 +16,7 @@ Every newly available fusion was already a fusion in the old inventory. Thus eve
 
 Order compatible inventories by inclusion of their families of occupied regions. The proof puts a minimum-rank inventory below every inventory. Conversely all inventories of rank $j$ have $2^j$ occupied regions, so none can properly contain another of the same rank. The minimal inventories in this order are therefore precisely the ones of least rank. This comparison concerns the regions we can observe. Material complements are taken within each inventory.
 
-There is an abstract inventory common to the descriptions of least rank. Name the occupant of each cut block as well as each positively reported part. A Boolean expression in these names specifies a part by fusion, material intersection and material complement. To test whether two such expressions must denote different parts, only a finite truth table is needed.
+There is an abstract inventory common to the descriptions of least rank. Name the occupant of each cut block as well as each positively reported part. A Boolean expression in these names specifies a part by fusion, material meet and material complement. The meet is the greatest part common to its arguments. To test whether two such expressions must denote different parts, only a finite truth table is needed.
 
 \begin{corollary}[Differences forced by a signed record]\label{cor:boolean-denials}
 For each block $C$ mark the pairs $(C,T)$ with $T\in\GTypes$. On a singleton mark its sole signature. Let $K$ be the set of marked pairs. Given a consistent signed record, two Boolean expressions $u,v$ in the named parts denote different parts in every compatible inventory iff some $(C,T)\in K$ gives them different truth values. In that row, report $i$ is true iff $i\in T$, and the name of block $D$ is true iff $D=C$.

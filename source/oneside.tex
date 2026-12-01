@@ -13,13 +13,13 @@ Every compatible inventory can be constructed from an inventory on $U\setminus S
 \end{theorem}
 \end{samepage}
 \begin{proof}
-The locations of $p$ and $p^*$ cover $X$. Their intersection $S$ must be nonempty since the cut along $U$ fails. At a shared site $x$ there are dots $\alpha\atsite x$ and $\beta\atsite x$ from opposite sides. Such a column cannot be private to any atom. The $i$ atoms of $p$ therefore have distinct private sites in $U\setminus S$, and the $j$ atoms of $p^*$ have theirs outside $U$. This gives both bounds.
+The locations of $p$ and $p^*$ cover $X$. Their intersection $S$ must be nonempty since the cut along $U$ fails. At a shared site $x$ there are dots $\alpha\atsite x$ and $\beta\atsite x$ from opposite sides. Such a column cannot be private to any atom. Each of the $i$ atoms of $p$ needs its own private site in $U\setminus S$ and each of the $j$ atoms of $p^*$ needs one outside $U$. Thus $S$ cannot exhaust $U$, and both upper bounds follow.
 
 On deleting $S$, every atom retains its private site. Its surviving row can still be distinguished from every union of other rows. We have the two inventories in the statement, and putting the deleted entries back recovers the original one. Conversely, specifying the entries as above preserves the private sites and makes the overlap exactly $S$. Having one block then guarantees failure of every nontrivial cut.
 
 To attain a particular pair $i,j$, partition $U\setminus S$ into $i$ nonempty groups and $X\setminus U$ into $j$. Make each group the private sites of an atom and give every atom all of $S$. The groups distinguish the atoms, and $S$ joins them into a single block.
 \end{proof}
-\plate[.76]{occupied-side}{Here $U=abcd$ and $S=cd$. With the shaded columns covered, each row can still be identified by a single dot. Restoring those columns recovers the meetings at $c$ and $d$.}{fig:occupied-side}
+\plate[.76]{occupied-side}{Here $U=abcd$ and $S=cd$. Hide columns $c,d$. The four private dots at $a,b,e,f$ still distinguish the four atoms. Restoring those columns recovers the meetings at $c$ and $d$.}{fig:occupied-side}
 
 With $U=ab$, a remainder reaching $b$ fills exactly $X\setminus\{a\}$. Its atom count can be anything from one to $n-2$. Only on three sites is the remainder itself forced to be simple.
 

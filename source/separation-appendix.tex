@@ -10,15 +10,15 @@ Mormann treats the discernibility of points \cite{mormann}, Mahoozi the distinct
 \toprule
 \textbf{Condition} & \textbf{Available witnesses} & \textbf{Consequence for a cut}\\
 \midrule
-$T_0$ (Kolmogorov) & An open distinguishes each pair of distinct points. & One point passes a test the other fails.\\
+$T_0$ (Kolmogorov) & For any two distinct points, an open contains just one of them. & One point passes a test the other fails.\\
 $T_{1/2}$ & Every singleton is open or closed. & For a singleton cut at least one side is open.\\
 $T_1$ (Fréchet) & Every singleton is closed. & Exclusion is locally witnessed. In finite spaces every cut is clopen.\\
 $T_2$ (Hausdorff) & Distinct points have disjoint open neighbourhoods. & Inequality persists by \textup{(Stab)}. Other places may lie in neither neighbourhood.\\
-$T_{5/2}$ (Urysohn) & Those neighbourhoods can have disjoint closures. & The two closures give a cut if together they cover the space.\\
+$T_{5/2}$ (Urysohn) & Distinct points have neighbourhoods with disjoint closures. & The two closures give a cut if together they cover the space.\\
 $T_3$ (regular) & Disjoint opens separate a point from a closed set missing it. & The point has a neighbourhood whose closure misses the set.\\
-$T_{7/2}$ (Tychonoff) & A continuous test in $[0,1]$ is $0$ at the point and $1$ on that set. & The test can also take intermediate values.\\
+$T_{7/2}$ (Tychonoff) & A continuous $[0,1]$-valued test can be $0$ at a point and $1$ on a closed set missing it. & Intermediate values can occur elsewhere.\\
 $T_4$ (normal) & Disjoint opens separate disjoint closed sets. & The two opens need not cover the space.\\
-$T_5$ (completely normal) & Every subspace is normal. & Two endpoints admit a cut in their subspace. It need not extend along the interval.\\
+$T_5$ (completely normal) & Every subspace is normal. & The endpoints of an interval admit a cut in their two-point subspace. The cut cannot extend across the interval.\\
 $T_6$ (perfectly normal) & Normal, with every closed set a countable intersection of opens. & The closed interval itself satisfies $T_6$. It has no proper nonempty clopen side.\\
 \midrule
 Totally separated & A clopen separates each pair of distinct points. & Any given pair can be put on opposite sides of a clopen cut.\\
@@ -29,7 +29,7 @@ Discrete & Every subset is open. & Every cut of the sites is supported. In the s
 \smallskip
 Numbered axioms from $T_3$ include $T_1$ \cite{steen,kemoto}. For $T_{1/2}$ see \cite{levine,dunham}.
 
-Take three disjoint closed intervals. A part fills the first two exactly, and every nontrivial cut fails. The remainder must enter one of the first two intervals. Each interval counts as one site here because a clopen location that enters it takes it whole. The remainder cannot take both, since then it alone would fill the whole. That leaves one interval private to the part inside. If it had two pieces, each would need somewhere private on that interval, and neither could occupy a fraction of it. The part is simple, though each interval contains infinitely many points.
+Let the space consist of three disjoint closed intervals and let all exact locations be clopen. A part fills the first two intervals and every nontrivial cut fails. The remainder must enter one of the first two intervals. Each interval counts as one site here because a clopen location that enters it takes it whole. If the remainder entered both, it would fill the whole by itself. That leaves one interval private to the part inside. If the part split into two nonzero pieces, each would need a private site on that interval. A clopen location can only take the entire interval. The part is simple, though each interval contains infinitely many points.
 
 \begin{theorem}[One occupied side on a topological space]\label{th:clopenspectrum}
 Let $U,V$ be complementary nonempty clopens of any space $W$. Consider Boolean inventories with clopen exact locations in which every nontrivial cut fails. There is such an inventory in which a part $p$ fills $U$ and $p,p^*$ split respectively into $i,j$ disjoint nonzero pieces exactly when
@@ -37,7 +37,7 @@ Let $U,V$ be complementary nonempty clopens of any space $W$. Consider Boolean i
              |\pi_0(U)|\ge i+1,\qquad |\pi_0(V)|\ge j
                       \qquad(i,j\ge1\text{ finite}).
 \]
-Here $|\pi_0|$ counts connected components. A prescribed overlap $S=E(p)\cap E(p^*)$ must be a nonempty proper clopen of $U$. The first bound then becomes $|\pi_0(U\setminus S)|\ge i$. The $i+j$ pieces can all be atoms.
+Here $\pi_0(U)$ is the set of connected components of $U$. A prescribed overlap $S=E(p)\cap E(p^*)$ must be a nonempty proper clopen of $U$. The first bound then becomes $|\pi_0(U\setminus S)|\ge i$. The $i+j$ pieces can all be atoms.
 \end{theorem}
 \begin{proof}
 Under the location laws of passage~\ref{sec:material}, the $i+j$ pieces generate a finite subalgebra even when the inventory is infinite. Each has a nonempty private clopen, its location minus all the others, since omitting it changes the fusion. The $i$ private regions of $p$ lie in $U\setminus S$, the other $j$ in $V$. If $S$ were empty, the cut would succeed.

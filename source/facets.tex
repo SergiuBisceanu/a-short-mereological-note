@@ -1,20 +1,22 @@
 % !TeX root = A_short_mereological_note.tex
 \section{From compatible profiles to the logic of cuts}\label{sec:invariants}
-In a finite profile space write $x\le y$ when $y$ passes every test passed by $x$. The least neighbourhood of $x$ is $\uparrow x=\{y:x\le y\}$. The least rectangle about $(x,y)$ meets the diagonal exactly when some $z$ belongs to both $\uparrow x$ and $\uparrow y$. Thus the relation $H_X=\overline{\Delta_X}$ consists of the pairs with a common extension \cite{mcmorris,chen}. The two single-property profiles have such an extension in the profile with both properties. Once absence is admitted as a test, their singleton neighbourhoods give a rectangle clear of the diagonal.
+Write $x\preceq y$ when profile $y$ passes every positive test passed by $x$. We say that $y$ \emph{extends} $x$. In a finite profile space $X$, all the extensions of $x$ form its smallest open neighbourhood, $N_X(x)=\{y:x\preceq y\}$. For each profile outside $N_X(x)$, choose a test that $x$ passes and that profile fails. Their conjunction picks out $N_X(x)$, and every open containing $x$ contains all its extensions.
 
-In a finite space any common extension can be extended in turn to a maximal profile. Those witnessed by a given maximum $m$ form $F_m=\{x:x\le m\}$. The \emph{combinatorial (space)invariant} is the complex
+The smallest open rectangle about $(x,y)$ is $N_X(x)\times N_X(y)$. It meets the diagonal exactly when a profile $z$ extends both $x$ and $y$, for then it contains $(z,z)$. Thus $H_X=\overline{\Delta_X}$ records the pairs with a common extension \cite{mcmorris,chen}. In the example, the profile with both properties extends each of the two single-property profiles. Once absence can be tested, each profile has only itself as an extension.
+
+A \emph{maximal} profile has no extension except itself. In a finite space each profile has a maximal extension. Write $F_m=\{x:x\preceq m\}$ for the profiles extended by $m$. The \emph{combinatorial (space)invariant} is the complex
 \[
         \CoINV[X]=\{A\subseteq X:A\subseteq F_m\text{ for some maximal }m\}.
 \]
-Its maximal faces, the \emph{facets}, are the $F_m$. This is the common-upper-bound complex \cite{dowker,minian}, also called the inseparability complex \cite[Def.~9.1]{cameron}. A row of $H_X$ is the union of the facets through its profile, and the row at $m$ is $F_m$ alone. The inclusion-minimal rows therefore recover the facets \cite[proof of Thm.~7.3]{cameron}.
+Its maximal faces, the \emph{facets}, are the $F_m$. This is the common-upper-bound complex \cite{dowker,minian}, also called the inseparability complex \cite[Def.~9.1]{cameron}. The row of $H_X$ at $x$ lists all profiles sharing a facet with $x$. At a maximal profile $m$ that row is exactly $F_m$. Thus the smallest rows under inclusion recover the facets \cite[proof of Thm.~7.3]{cameron}.
 
 \begin{samepage}
 \begin{theorem}[From compatible profiles to supported divisions]\label{th:bridge}
-Let $K=\CoINV[X]$ and let $q:\fac(K)\to\pi_0K$ assign each facet to its component. Up to isomorphism,
+Let $K=\CoINV[X]$. Write $\fac(K)$ for its facets, $\pi_0 K$ for its connected components and $\Pow$ for power set. For a facet $F$, let $q(F)$ be its component. Then
 \[
  \LoINV[X]\ \cong\ \Phi(K):=\left(\Pow(\pi_0 K)\ \xrightarrow{\,q^{-1}\,}\ \Pow(\fac(K))\right).
 \]
-The inclusion determines exactly the multiset of facet counts per component. Given also the profiles $X$ and the truth set $|u|_X$ of each maximal proper stable proposition $u$ (a \emph{coatom}), one recovers the complex on $X$,
+Here $q^{-1}$ takes a set of components to all their facets. A stable proposition can select any facets. A decidable one selects entire components at a time. This inclusion determines exactly the number of facets in each component, up to reordering. Given also the profiles $X$ and the truth set $|u|_X$ of each maximal proper stable proposition $u$ (a \emph{coatom}), one recovers the complex on $X$,
 \[
           \CoINV[X]=\bigcup_{u\in\operatorname{Coat}(\D_X)}
                                    \Pow\bigl(X\setminus |u|_X\bigr).
@@ -24,8 +26,8 @@ The inclusion determines exactly the multiset of facet counts per component. Giv
 \begin{proof}
 For an open $U$, denial is warranted at $x$ precisely when none of its maximal extensions lies in $U$. Double negation holds at $x$ precisely when all of them do. Thus a stable proposition is determined by the maxima it accepts. Every selection of maxima occurs, since the selected maxima alone form an open whose double negation has those same values there \cite[Prop.~3.3, Thm.~3.4]{grilletti}. Mahoozi obtains a corresponding representation by sets of poles in her spaces of vague concepts \cite[Prop.~8.12]{mahoozi}.
 
-A clopen takes the same value at comparable profiles. It is constant on each facet, hence on each component of $K$. Conversely a component contains all profiles comparable with any of its members, and is therefore both open and closed \cite[Prop.~6.5]{cameron}. A decidable proposition selects components and with them all their facets. This gives $q^{-1}$. The number of atoms below the image of each component counts its facets. These numbers specify the inclusion up to relabelling.
+A clopen takes the same value at comparable profiles. It is constant on each facet, hence on each component of $K$. Conversely a component contains all profiles comparable with any of its members, and is therefore both open and closed \cite[Prop.~6.5]{cameron}. The smallest nonempty choice on the decidable side is one component. On the stable side the smallest choices it contains are its individual facets. Counting them in each component specifies the inclusion up to relabelling.
 
-A coatom accepts every maximum save one, say $m$. At $x$ it holds if every maximal extension of $x$ is accepted. Even a single extension to $m$ therefore keeps $x$ out of its truth set, however many other extensions $x$ has. The points left out are precisely those below $m$. This ordinary complement is the facet $F_m=\overline{\{m\}}$ \cite[Prop.~2.26]{spendlove}. Its subsets are all the faces witnessed by $m$.
+A coatom accepts every maximum save one, say $m$. At $x$ it holds if every maximal extension of $x$ is accepted. Thus $x$ is left out exactly when $x\preceq m$. The ordinary set complement of the truth set is the facet $F_m=\overline{\{m\}}$ \cite[Prop.~2.26]{spendlove}. Its subsets are all the faces witnessed by $m$.
 \end{proof}
 The three discrete sites have singleton facets $\{a\},\{b\},\{c\}$ in separate components. For each of the eight propositions, the very same sites appear in its truth set in both wholes.

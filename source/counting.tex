@@ -1,6 +1,6 @@
 % !TeX root = Finite_reconstruction.tex
 \section{The count for an arbitrary record}\label{sec:count}
-A record may determine the number of atoms in a part and still leave a great many ways of placing them. Start with one occupied pair in a connected whole. One end of the pair is shared. Erasing it leaves the other atom traces on the remaining $n-2$ sites. Each block of those traces must send at least one atom back to the shared end.
+A record may determine the number of atoms in a part and still leave a great many ways of placing them. Start with one occupied pair in a connected whole. One end of the pair is shared. Set aside the atom filling the pair. Erasing its shared endpoint leaves the traces of all the other atoms on the remaining $n-2$ sites. Each block of those traces must send at least one atom back to the shared end.
 
 How many other atoms reach the shared end of the pair? If there are $q=n-2$ other atoms, their traces use all $n-2$ remaining sites privately. Each trace stands alone, so every one must reach the shared end. For $1\le q<n-2$ exactly $1,2,\ldots,q$ of them can reach it. Indeed the remaining sites admit a connected trace inventory with $q$ atoms. For $q=1$ take the whole trace as an atom. For $q\ge2$ keep one site to join all $q$ and divide the rest among them. Any nonempty selection can now extend to the shared end.
 
@@ -9,7 +9,7 @@ There is a second sense in which three comes first. A connected whole with $r\ge
 For a fixed occupied pair $ab$, the numbers of compatible connected inventories show how fast the part one did not mark can vary. The two orientations of $ab$ are counted separately.
 \begin{center}\small
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
-Sites &\multicolumn{5}{c}{Atoms in the material complement of $ab$}&All\\
+Sites &\multicolumn{5}{c}{Atoms in the material remainder}&All\\
 \cmidrule(lr){2-6}
  &1&2&3&4&5&\\\midrule
 3&2&&&&&2\\
@@ -19,7 +19,7 @@ Sites &\multicolumn{5}{c}{Atoms in the material complement of $ab$}&All\\
 7&2&480&3,010&630&2&4,124\\\bottomrule
 \end{tabular}
 \end{center}
-On seven sites these $4{,}124$ inventories all agree that $ab$ is an atom. The last column counts different ways the whole can be put together. It measures the uncertainty left about the inventory after the nature of the marked part is settled.
+On seven sites all $4{,}124$ inventories have an atom filling $ab$. The last column counts different ways the whole can be put together. It measures the uncertainty left about the inventory after the nature of the marked part is settled.
 
 For one occupied $d$-set in a connected whole the construction of Proposition~\ref{th:oneside} gives a count in every size. Use $x$ for sites inside $U$ and $y$ for sites outside. Use $u,v$ for the atom counts on the two material sides, and $h$ for shared sites. In formal power series put
 \[
@@ -74,9 +74,9 @@ With positive reports alone we could read feasibility from a graph of site signa
 With named sites and explicitly listed observations, deciding whether a mixed record is consistent is $\mathrm{NP}$-complete. Counting its compatible inventories is $\#\mathrm{P}$-complete under parsimonious reductions. This holds on a single known block with disjoint positive pairs and with every forbidden region missing at most three sites. All the surviving inventories in the reduction have the same number of atoms.
 \end{theorem}
 \begin{proof}
-For $m\ge2$ write $P_i=\{a_i,b_i\}$ for the positive pairs. Their signatures are the $m$ singleton indices, each repeated twice, and the empty signature at $z$. Theorem~\ref{th:profiles} gives exactly one atom of each type. The atom belonging to report $i$ must be $P_i$ itself. The remaining atom $A$ covers $z$ and must meet each $P_i$ to connect it. It must leave the other end private to $P_i$. Thus the choice of one end in each pair gives a bijection with the $2^m$ truth assignments of $m$ variables.
+For $m\ge2$ write $P_i=\{a_i,b_i\}$ for the positive pairs. Their signatures are the $m$ singleton indices, each repeated twice, and the empty signature at $z$. Theorem~\ref{th:profiles} gives exactly one atom of each type. The sole atom in the part reported at $P_i$ must fill that pair exactly. The remaining atom $A$ covers $z$ and must meet each $P_i$ to connect it. It must leave the other end private to $P_i$. Thus the choice of one end in each pair gives a bijection with the $2^m$ truth assignments of $m$ variables.
 
 For a clause of at most three literals on distinct variables, form a region containing $z$, both ends of each absent variable, and just the falsifying end of each variable in the clause. Its occupant would have to contain $A$, since it covers $z$. It can include the full pairs of absent variables and none of the clause pairs. Hence the region is occupied exactly when the assignment falsifies the clause. Forbid this region for each clause. Discard tautological clauses and repeated literals first. The resulting inventories count satisfying assignments one for one, establishing hardness by counting 3-CNF satisfactions \cite[Thms.~6--7]{trevisan}.
 
-A certificate lists the atom locations in strictly increasing bit-mask order on the named sites, with at most one atom per site by the private-site bound. Check coverage, private sites and connected components directly. A region is occupied exactly when the union of the listed atoms wholly contained in it is that region. All checks take polynomial time in the input and certificate sizes, and the canonical order gives one certificate per inventory.
+A certificate lists the atom locations in strictly increasing bit-mask order on the named sites, with at most $|X|$ atoms since each needs its own private site. Check coverage, private sites and connected components directly. A region is occupied exactly when the union of the listed atoms wholly contained in it is that region. All checks take polynomial time in the input and certificate sizes, and the canonical order gives one certificate per inventory.
 \end{proof}

@@ -1,6 +1,6 @@
 % !TeX root = A_short_mereological_note.tex
 \section{From Evans to stable inequality}\label{sec:stability}
-Under Evans's supposition that it is indeterminate whether $a=b$, $b$ has the property of being indeterminately identical with $a$. Since $a$ lacks that property, Leibniz's law yields $a\ne b$. Evans then asks what further modal assumptions would make their inequality definite \cite[p.~208]{evans}.
+Let $d,e$ name Evans's two putative objects. Suppose it is indeterminate whether $d=e$. Then $e$ has the property of being indeterminately identical with $d$. Since $d$ is definitely identical with itself, it lacks that property. Leibniz's law yields $d\ne e$. Evans then asks what further modal assumptions would make their inequality definite \cite[p.~208]{evans}.
 
 Keep the two places fixed. At each setting $s$ of a dial, take a reading at each place. The readings $f(s)$ and $g(s)$ may both change as the dial turns. If they differ now, there should be a range of settings about $s$ throughout which they still differ. Writing $S$ for the settings, $O$ for the values and taking $f,g:S\to O$ continuous, this is
 \[
@@ -8,15 +8,15 @@ Keep the two places fixed. At each setting $s$ of a dial, take a reading at each
  s\in\operatorname{int}_S\{t\in S:f(t)\ne g(t)\}.
  \tag{Stab}\label{eq:stab}
 \]
-Here interior expresses the latitude allowed in the setting. In modal notation the condition reads $f\ne g\Rightarrow\Box(f\ne g)$.
+In modal notation this reads $f\ne g\Rightarrow\Box(f\ne g)$. The square means that the disagreement persists throughout some neighbourhood of the present setting.
 
 \begin{proposition}[Stability of inequality]\label{prop:hausdorff}
 A value space $O$ satisfies \textup{(Stab)} for all $S,f,g$ exactly when $O$ is Hausdorff.
 \end{proposition}
 \begin{proof}
-A pair of readings gives a point $(f(s),g(s))$ in $O^2$. The pairs of equal values form the diagonal $\Delta_O$. If that diagonal is closed, the settings where the readings disagree form an open set, the inverse image of $O^2\setminus\Delta_O$. Conversely take the two coordinates on $O^2$ as the readings. By \textup{(Stab)} every unequal pair $(x,y)$ lies in an open rectangle $U\times V$ missing the diagonal. If some $z$ belonged to both $U$ and $V$, the rectangle would contain $(z,z)$. Thus $U$ and $V$ are disjoint neighbourhoods of $x$ and $y$. Such rectangles cover the complement of the diagonal precisely when $O$ is Hausdorff \cite{stacksHausdorff}.
+A pair of readings gives a point $(f(s),g(s))$ in $O^2$. The pairs $(z,z)$ of equal values form the diagonal $\Delta_O$. If that diagonal is closed, the settings where the readings disagree form an open set, the inverse image of $O^2\setminus\Delta_O$. Conversely take the two coordinates on $O^2$ as the readings. By \textup{(Stab)} every unequal pair $(x,y)$ lies in an open rectangle $U\times V$ missing the diagonal. If some $z$ belonged to both $U$ and $V$, the rectangle would contain $(z,z)$. Thus $U$ and $V$ are disjoint neighbourhoods of $x$ and $y$. Such rectangles cover the complement of the diagonal precisely when $O$ is Hausdorff \cite{stacksHausdorff}.
 \end{proof}
 In Figure~\ref{fig:diagonal} one reading rises as $s$ and the other falls as $1-s$. At $s=\tfrac12$ they agree. Any open interval about that setting, however narrow, also allows unequal readings. To demand persistence for equality too, for every pair of readings, would make the diagonal open. An open rectangle about $(x,x)$ wholly in the diagonal can have only $x$ in either factor. The value space would have to be discrete.
-\plate[.84]{diagonal-witness}{For $s$ in the shaded interval $J$, the ordered pair stays in $J\times(1-J)$, clear of the diagonal. The right-hand rectangle is the least one about $(P,T)$ in the incidence space of passage~\ref{sec:incidence}. It contains $(b,b)$.}{fig:diagonal}
+\plate[.84]{diagonal-witness}{For $s$ in the shaded interval $J$, the ordered pair stays in the rectangle with sides $U=J$ and $V=1-J$, clear of the diagonal. The right-hand rectangle is the least one about $(P,T)$ in the incidence space of passage~\ref{sec:incidence}. It contains $(b,b)$.}{fig:diagonal}
 
 Mormann reads opens as admissible properties. At $T_0$ some positive test distinguishes any two distinct points. Hausdorff separation supplies two tests, one passed at each point, which no point can pass together \cite[Prop.~5.7, Thm.~5.11]{mormann}. The sites in the two drawings of Figure~\ref{fig:wholes} are discrete. We could distinguish them as finely as this account permits and still have to ask which drawing we were looking at.

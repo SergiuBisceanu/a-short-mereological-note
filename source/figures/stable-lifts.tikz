@@ -44,9 +44,9 @@
 \node[smalllabel] at (16,45) {At $abc$};
 \foreach \truthx/\atomx/\facetx/\ruleleft/\ruleright in {
     63/121/179/39/203,248/306/364/224/389}{
-  \node[smalllabel] at (\truthx,45) {Truth set $U$};
-  \node[smalllabel] at (\atomx,45) {Atom in $U$?};
-  \node[smalllabel] at (\facetx,45) {Facet $I\setminus U$};
+  \node[smalllabel] at (\truthx,45) {Truth set $\widehat U$};
+  \node[smalllabel] at (\atomx,45) {Any atom inside?};
+  \node[smalllabel] at (\facetx,45) {Facet $I\setminus\widehat U$};
   \draw[line width=.35pt,black!68] (\ruleleft,38.2)--(\ruleright,38.2);
 }
 
