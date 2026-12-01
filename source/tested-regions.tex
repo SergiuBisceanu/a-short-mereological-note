@@ -23,3 +23,11 @@ Grouped by cut record & $16$ & $6+1$ & $1$ & $1+1+1+1$\\\bottomrule
 For the sixteen in the first column every atom needs two private sites, since every deletion fails. Two disjoint atoms would fill a pair and a triple, yet every pair failed. A compound therefore has two atoms with one shared site and two private sites apiece. Choose their meeting place in five ways and pair the remaining four sites in three ways. The simple makes sixteen, all with the same cuts. See \href{finite-reconstruction.pdf}{passage~5 of the companion} for the other cases.
 
 Suppose the only occupied pairs are $xa_1,\ldots,xa_r$, only the deletions of the $a_i$ succeed, and every nontrivial cut fails. Let $2h$ other sites remain, with $r,h\ge1$. Each pair has an atom, private at $a_i$ and shared at $x$ (Theorem~\ref{th:oneside}). At least one further atom reaches the remaining sites. Each needs two private sites there, since a lone private site would give another positive deletion. Partition the $2h$ sites into any $j$ groups of size at least two and give $x$ to each group. The same answers locate the $r$ named atoms and permit every total from $r+1$ to $r+h$.
+
+\smallskip
+No atom crosses a known cut. A question can. Name a region on each side and ask whether a part fills their union. A yes settles both local questions. A no leaves open which side failed.
+
+\begin{conjecture}[Adaptive reconstruction across cut blocks]\label{conj:note-direct}
+For known block sizes $n_1,\ldots,n_r$, the minimum worst-case number of exact-location questions needed to identify the inventory is $\sum_i d(n_i)$, with each question chosen in light of earlier answers. Here $d(1)=d(2)=0$ and $d(n)=2^{n-1}-2$ for $n\ge3$.
+\end{conjecture}
+Four four-site blocks take twenty-four questions. If the conjecture holds, learning the blocks separately always gives the best worst-case budget. If it fails, some division admits a joint inquiry that beats that budget for every compatible inventory. The atoms respect the cut either way. What is at stake is how much we can learn about the parts by asking about the whole. See the \href{finite-reconstruction.pdf}{companion}.

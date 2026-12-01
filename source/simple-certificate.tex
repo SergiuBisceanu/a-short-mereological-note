@@ -1,0 +1,12 @@
+% !TeX root = Finite_reconstruction.tex
+\smallskip\noindent\emph{The cost of finding a simple whole.}
+Suppose every proper nonempty region in a known block answers no. How many of those negatives suffice to establish that the block is a single atom? Write $c_n$ for the least number on $n$ sites. We have $c_1=c_2=0$ and
+\[
+  c_{2h}=\sum_{j=1}^{h-1}\binom{2h}{j},\qquad
+  c_{2h+1}=\sum_{j=1}^{h}\binom{2h+1}{j}-\binom{2h}{h-1}\quad(h\ge1).
+\]
+Write $X$ for the block. Name each tested region by the sites it omits. Eligible omissions are the subsets of sizes $1$ through $n-2$. Two of them, $A,B$, can be the omissions of two atoms in a connected block exactly when they are disjoint and $A\cup B\ne X$. The atoms then cover the block and overlap, and each has a private site. Every compound supplies such a pair of occupied regions. Take one atom and the fusion of the others. Both miss a private site of the opposite part, and disjoint locations would split the block. The untested omissions must therefore contain no such pair, and this condition suffices.
+
+For every untested $j$-set $A$, the complement of each $(j+1)$-set containing $A$ must be tested. Each such superset contains only $j+1$ sets of size $j$, while $A$ has $n-j$ such supersets. For $1\le j<(n-1)/2$, at least as many sets must therefore be tested in layer $n-j-1$ as are left untested in layer $j$. Together these two layers cost at least $\binom nj$ tests. For even $n$ this accounts for all layers, and testing just the smaller layer of each pair attains the bound. For $n=2h+1$ the unpaired $h$-sets left untested must intersect one another. At most $\binom{2h}{h-1}$ can do so by the Erd\H os--Ko--Rado theorem \cite{ekr}. Leave untested all $h$-sets through one site and every larger eligible set. Any two disjoint survivors then cover $X$, proving sharpness.
+
+On the all-simple path, a question with proper traces in two or more blocks still answers no if any one block is replaced by a compound. Each block thus requires its $c_n$ local tests on the all-simple path. Any mixed questions come on top of their sum. For four four-site blocks the local bill is sixteen. A tree of depth twenty-three would have room for at most seven mixed questions on this path.

@@ -45,4 +45,8 @@ check:
 	$(PYTHON) checks/check_adaptive_strategy.py
 	$(PYTHON) checks/check_adaptive_product.py
 	$(PYTHON) checks/check_adaptive_triple.py
+	$(PYTHON) checks/check_transcript_costs.py
+	$(PYTHON) checks/check_negative_deletion_pair.py
+	$(PYTHON) checks/check_four_auxiliary.py
+	$(PYTHON) checks/check_adaptive_four.py
 	$(PYTHON) checks/adaptive_upper_bounds.py

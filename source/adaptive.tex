@@ -79,7 +79,12 @@ The proof is in passage~\ref{sec:three-block-proof}. Three four-site blocks ther
 \]
 For $k\ge3$ leave three of these blocks unrestricted. Fix a deletion atom in each of the other $k-3$ blocks. Each such family adds $d_{n_j}-1$ to the cost, and the three unrestricted blocks cost their full sum. Every three-site block adds two, and smaller blocks cost nothing. For $k<3$ use the corresponding one- or two-block theorem.
 
+\begin{jointresult}[Four four-site blocks]\label{th:four-blocks}
+For four known blocks of four sites each, $D(4,4,4,4)=24$.
+\end{jointresult}
+The finite proof is in passage~\ref{sec:four-block-proof}. When at least four of the $k$ large blocks have four sites each, we may leave these four unrestricted in the preceding bound, giving $D\ge S-(k-4)$.
+
 \begin{conjecture}[Adaptive reconstruction across cut blocks]\label{conj:direct}
 For every finite list of block sizes, $D(n_1,\ldots,n_r)=\sum_j d_{n_j}$.
 \end{conjecture}
-The first case left by these theorems is four four-site blocks. Learning them separately takes twenty-four questions. The lower bound forces twenty-three. For questions chosen in advance the costs add for every list of blocks by Theorem~\ref{th:fixed}.
+Four blocks of sizes $4,4,4,5$ leave thirty-one or thirty-two questions. Five four-site blocks leave twenty-nine or thirty. For questions chosen in advance the costs add for every list of blocks by Theorem~\ref{th:fixed}.

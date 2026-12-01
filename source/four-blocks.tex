@@ -1,0 +1,37 @@
+% !TeX root = Finite_reconstruction.tex
+\section{Four four-site blocks}\label{sec:four-block-proof}
+Four four-site blocks can hold $23^4=279{,}841$ different inventories. A count of binary answers alone forces only nineteen questions. The further five come from the shape of the questions we can ask.
+
+\begin{proof}[Finite proof of Theorem~\ref{th:four-blocks}]
+On four sites the local answer table has $23$ rows. One row is the simple. Six have an atom at each of two different deletions. Twelve have one atom at a deletion and one at a pair containing its omitted site. The remaining four have three atoms, each filling a pair through one common site. In each row mark every union of atom locations as occupied. The nonconstant columns are the six pairs and four deletions. Adjoin the whole region as a constant positive column. Taking a conjunction of four columns gives every informative global question.
+
+Here is the finite test for a lower bound. For a nonempty set $V$ of candidate rows let $b(V,0)$ be true. For $h>0$, $b(V,h)$ is true exactly when $|V|>1$ and, for every question $Q$ splitting $V$, at least one of
+\[
+        b(V\cap Q,h-1),\qquad b(V\setminus Q,h-1)
+\]
+is true. Here $Q$ denotes its set of positive rows. This follows by cutting a decision tree at its root. The following table gives the required lower bound on one answer to each opening. Permuting sites within blocks and permuting blocks preserves the game.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Opening question & Number & Further questions forced\\\midrule
+One block, or a pair trace in some block & $14{,}032$ & $23$\\
+Deletions in two blocks & $96$ & $23$ on no\\
+Deletions in three blocks & $256$ & $23$ on no\\
+Deletions in all four blocks & $256$ & $23$ on no\\\bottomrule
+\end{tabular}
+\end{center}
+The first line follows from a six-letter deletion star making the opening constant in one block, as in Theorem~\ref{th:joint-pair}. This leaves five questions in that block and eighteen in the other three. In each remaining line a single representative suffices. The negative answer excludes precisely the product of the selected positive deletion columns.
+
+For reproducibility, the other three lines are obtained by the recurrence above on the displayed answer table. Store a state as its four local lists together with the products ruled out by negatives. A positive intersects each list with its column. A negative appends the product of those columns to the exclusions. After each of the three representative negative openings the check verifies $b(V,23)$, testing up to three further questions before applying lower bounds on smaller lists. A bound on a subset is a bound on the whole state. Conversely, an earlier negative can be charged one question if the state before that test has depth at least $h+1$ and its positive branch can be learned in fewer than $h$ questions. Its negative branch then has depth at least $h$.
+
+The smaller games used in the replay include the following. Their bounds are checked separately by the same recurrence. Write $C$ for the full four-site table. In $K_2$ a binary label is adjoined to $C$, and one label forbids a positive at one named deletion. In $T$ any subset of three labels may be tested. Granting all such tests can only make the observer's task easier.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Remaining possibilities & Rows & Depth\\\midrule
+Two blocks after one joint deletion answers no & $23^2-9^2=448$ & $12$\\
+$K_2$ and $C$ & $37\cdot23=851$ & $13$\\
+$T$ and two copies of $C$ & $3\cdot23^2=1{,}587$ & $14$\\\bottomrule
+\end{tabular}
+\end{center}
+The first line is also the four-site instance of Theorem~\ref{th:joint-negative}. One negative removes $81$ inventories and leaves all twelve questions still to be paid. On larger lists the replay uses the grid bounds and the collapse of interchangeable letters from passage~\ref{sec:three-block-proof}. One further useful lower bound is the number of negative answers that a local adversary can force. Compute it by the same recurrence for depth, charging one for no and zero for yes. This gives a lower bound alongside any independent experiment. A local no can settle the joint question at the cost of one unit of this bound. When the negative branch would cost more than one unit, the positive branch preserves the bound and passes the question to the other experiment. The repository checks include the local answer table construction, the auxiliary games and the three opening computations. Since six questions per block suffice, the lower bound is attained.
+\end{proof}
