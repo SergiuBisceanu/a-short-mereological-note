@@ -27,7 +27,10 @@
   \coordinate (c) at (54,0);   \coordinate (p) at (-17,0);
   \coordinate (t) at (17,0);
   \path[fill=black!18] (p)--(b)--(t)--cycle;
-  \draw[edge] (a)--(p)--(b)--(t)--(c) (p)--(t);
+  % Solid lines are atom--site incidences. P and T are incomparable;
+  % the shaded face shows their common extension at b.
+  \draw[draw=black!56,line width=.5pt,dash pattern=on 1.4pt off 1.4pt] (p)--(t);
+  \draw[edge] (a)--(p)--(b)--(t)--(c);
   \foreach \v in {a,b,p}{\node[ring] at (\v) {};}
   \foreach \v in {a,b,c}{\node[maximum] at (\v) {};}
   \node[profile] at (p) {}; \node[profile] at (t) {};
@@ -38,11 +41,11 @@
   \node[tag,below=3pt] at (t) {$T$};
 \end{scope}
 
-\node[smalllabel] at (16,45) {Coatom};
+\node[smalllabel] at (16,45) {At $abc$};
 \foreach \truthx/\atomx/\facetx/\ruleleft/\ruleright in {
     63/121/179/39/203,248/306/364/224/389}{
   \node[smalllabel] at (\truthx,45) {Truth set $U$};
-  \node[smalllabel] at (\atomx,45) {Any atom?};
+  \node[smalllabel] at (\atomx,45) {Atom in $U$?};
   \node[smalllabel] at (\facetx,45) {Facet $I\setminus U$};
   \draw[line width=.35pt,black!68] (\ruleleft,38.2)--(\ruleright,38.2);
 }

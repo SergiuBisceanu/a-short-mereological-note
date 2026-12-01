@@ -1,0 +1,21 @@
+% !TeX root = site-refinement.tex
+% Columns are fine sites and rows are atom locations. The bracket
+% identifies the two fine columns jointly queried by the old name a.
+\path[use as bounding box] (0,0) rectangle (376,104);
+\tikzset{guide/.style={draw=black!36,line width=.45pt,dash pattern=on 1pt off 2pt},
+         group line/.style={draw=black!72,line width=.55pt}}
+\node[heading] at (92,97) {Three named places};
+\node[heading] at (277,97) {Distinguishing two places at \textit{a}};
+\foreach \x/\site in {54/a,93/b,132/c,220/{a\textsubscript{1}},249/{a\textsubscript{2}},287/b,326/c}{
+  \node[tag] at (\x,64) {\textit{\site}};
+  \draw[guide] (\x,54)--(\x,5);
+}
+\draw[group line] (215,73)--(215,77)--(254,77)--(254,73);
+\node[smalllabel] at (234.5,83) {\textit{a}};
+\node[tag,anchor=east] at (39,36) {\textit{P}};
+\node[tag,anchor=east] at (39,11) {\textit{T}};
+\node[tag,anchor=east] at (205,46) {\textit{P}\textsubscript{1}};
+\node[tag,anchor=east] at (205,29) {\textit{P}\textsubscript{2}};
+\node[tag,anchor=east] at (205,11) {\textit{T}};
+\foreach \x/\y in {54/36,93/36,93/11,132/11,220/46,287/46,249/29,287/29,287/11,326/11}
+  \node[maximum] at (\x,\y) {};

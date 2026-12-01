@@ -1,0 +1,22 @@
+% !TeX root = A_short_mereological_note.tex
+\section{From Evans to stable inequality}\label{sec:stability}
+Why should a difference at two places have anything to do with a diagonal? Recall the step in Evans. Assuming it is indeterminate whether $a=b$, he ascribes to $b$ the property of being indeterminately identical with $a$ and denies that property of $a$ itself. Leibniz's law yields inequality. Evans considers what further modal assumptions would make that inequality definite \cite[p.~208]{evans}.
+
+Put two readings on one dial. At the present setting they differ. Can we move the dial a little and still be sure of that much? Let $S$ be the space of settings, $O$ the space of values, and $f,g:S\to O$ continuous readings. An open neighbourhood of a setting gives the range over which a claim has a local witness. My premise was
+\[
+ f(s)\ne g(s)\quad\Longrightarrow\quad
+ s\in\operatorname{int}_S\{t\in S:f(t)\ne g(t)\}.
+ \tag{Stab}\label{eq:stab}
+\]
+In modal notation this is $f\ne g\Rightarrow\Box(f\ne g)$, with $\Box$ interpreted as interior.
+
+\begin{proposition}[Stability of inequality]\label{prop:hausdorff}
+A value space $O$ satisfies \textup{(Stab)} for all $S,f,g$ exactly when $O$ is Hausdorff.
+\end{proposition}
+\begin{proof}
+Plot the readings as one point $(f(s),g(s))$. Equality draws the diagonal $\Delta_O=\{(x,x):x\in O\}$. If the diagonal is closed, disagreement is the inverse image of its open complement, hence open. Conversely, use the two coordinate readings on $S=O^2$. Now \textup{(Stab)} says that every unequal pair $(x,y)$ lies in an open rectangle $U\times V$ missing the diagonal. This says precisely that $x\in U$, $y\in V$ and $U\cap V=\varnothing$. Such rectangles cover the complement exactly when $O$ is Hausdorff \cite{stacksHausdorff}.
+\end{proof}
+Turn the dial in Figure~\ref{fig:diagonal}. The readings $s$ and $1-s$ agree at $\tfrac12$. We know exactly where they agree. No range about that setting keeps them in agreement. Asking equality itself to persist for \emph{all} readings would make the diagonal open. A rectangle about $(x,x)$ lying wholly in the diagonal isolates $x$. Exactly the discrete value spaces meet this demand.
+\plate[.84]{diagonal-witness}{For the shaded settings $s\in J$, the point $(s,1-s)$ stays inside the middle rectangle $J\times(1-J)$. The entire rectangle misses the diagonal. On the right, two atoms sharing $b$ give a rectangle that cannot miss $(b,b)$. Passage~\ref{sec:incidence} constructs their neighbourhoods.}{fig:diagonal}
+
+Mormann starts with the identity of indiscernibles and reads open sets as positive tests. Some test distinguishes each pair of distinct points exactly at $T_0$. An incompatible pair of positive tests, one at each point, gives Hausdorff separation \cite[Prop.~5.7, Thm.~5.11]{mormann}. Here is the limit both routes reach. In Figure~\ref{fig:wholes} the sites have the same topology in both drawings. All their readings can be the same from one drawing to the next. Yet only one drawing has anything at exactly $ab$.

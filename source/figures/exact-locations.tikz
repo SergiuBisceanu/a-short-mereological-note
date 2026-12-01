@@ -6,6 +6,10 @@
 \foreach \offset/\title in {98/The simple,298/The compound}{
   \begin{scope}[shift={(\offset,0)}]
     \node[heading] at (0,86) {\title};
+    % The same proposed cut in both inventories. A line of an atom
+    % crosses this boundary precisely when it meets both sides.
+    \draw[draw=black!52,fill=black!4,line width=.54pt,rounded corners=12pt]
+      (-55,8) rectangle (11,75);
     \foreach \column/\site in {-44/a,0/b,44/c}{
       \node[tag] at (\column,66) {$\site$};
       \draw[register] (\column,56)--(\column,10);
@@ -13,13 +17,13 @@
   \end{scope}
 }
 \begin{scope}[shift={(98,0)}]
-  \node[tag,anchor=east] at (-57,32) {$w$};
+  \node[tag,anchor=east] at (-61,32) {$w$};
   \draw[edge] (-44,32)--(44,32);
   \foreach \column in {-44,0,44}{\node[maximum] at (\column,32) {};}
 \end{scope}
 \begin{scope}[shift={(298,0)}]
-  \node[tag,anchor=east] at (-57,45) {$P$};
-  \node[tag,anchor=east] at (-57,19) {$T$};
+  \node[tag,anchor=east] at (-61,45) {$P$};
+  \node[tag,anchor=east] at (-61,19) {$T$};
   \draw[edge] (-44,45)--(0,45);
   \draw[edge] (0,19)--(44,19);
   \foreach \where in {(-44,45),(0,45),(0,19),(44,19)}{\node[maximum] at \where {};}

@@ -1,0 +1,10 @@
+% Shared proof of the five-site classification.
+\begin{proof}
+Call $s$ marked if its deletion leaves an occupant. First suppose a pair is occupied. If both endpoints are marked, the pair must be two singleton atoms. If neither is marked, both are private to the pair atom. In either case the pair splits off. Its removal leaves three sites whose pair answers determine their singletons by parity.
+
+If just $a$ is marked in the occupied pair $ax$, the pair itself is an atom and $x$ is shared. Erase $a,x$. The remaining atoms keep all their private sites on the surviving triple. Its marks still give its deletions, which are precisely its pairs. Parity recovers the restricted atoms. Did a surviving atom also reach $x$? For a singleton trace $t$ ask whether $tx$ is occupied. For a two-site trace ask whether that pair is occupied. Its private site forces the atom into any occupant of the pair, so the pair is occupied exactly when its atom stayed off $x$. A three-site trace belongs to the only remaining atom, which must reach $x$.
+
+Now suppose there is no occupied pair. If every deletion answers no, each atom needs two private sites. A compound can have only two atoms, and if disjoint they would give a pair or a positive deletion. Choose their shared site in five ways and pair the other four in three. The fifteen compounds and the simple give sixteen.
+
+With just $a$ marked, a single other atom fills the remaining four sites. Two other atoms would use all four privately and force a pair. The atom through $a$ is either a singleton or takes two of the four as well. Only the singleton splits off. With at least two marks, one marked atom needs two shared sites, since two singletons would give an occupied pair. There is no room for an unmarked atom's two private sites. With exactly two marks their two atoms share the other three sites. With three marks $a,b,c$, each atom takes either its mark alone or that mark with $de$. At most one can be a singleton, and the cuts detect which one splits off. Four marks leave too few sites to share. These cases give the table.
+\end{proof}

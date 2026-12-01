@@ -1,0 +1,50 @@
+% !TeX program = pdflatex
+\documentclass[10pt,reqno]{amsart}
+\usepackage[LGR,T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage[a4paper,hmargin=19.5mm,vmargin=14mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\newcommand{\captionof}[1]{\def\@captype{#1}\caption}
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A short mereological note},
+  pdfauthor={Sergiu Alexandru B\^{\i}sceanu},
+  pdfsubject={Exact location, cuts, and the reconstruction of parts in finite mereology}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\MTypes}{\mathcal M}
+\newcommand{\GTypes}{\mathcal G}
+\newcommand{\cuts}{\mathcal C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\types}{\mathcal T}
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\D}{\mathrm D}
+\newcommand{\CoINV}{\operatorname{CoINV}}
+\newcommand{\LoINV}{\operatorname{LoINV}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\RO}{\operatorname{RO}}
+\newcommand{\fac}{\mathcal F}
+\newcommand{\extent}{E}
+\newcommand{\plate}[4][.83]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}
+    \centering\includegraphics[width=#1\linewidth]{figures/#2.pdf}%
+    \captionof{figure}{#3}\label{#4}%
+  \end{minipage}\par\smallskip}
+\linespread{.99}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.5pt}{10.9pt}\selectfont}

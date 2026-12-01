@@ -1,0 +1,21 @@
+% !TeX root = A_short_mereological_note.tex
+\section{What can be recovered on four and five sites}\label{sec:tested}
+On three sites, deleting one place leaves a pair. With four sites these become two different questions. An atom may \emph{fit inside} the region left by a deletion without anything filling that region exactly. With atoms at $ab,bcd$, for instance, $ab$ fits inside $abd$, though nothing fills $abd$. In what follows a yes always means that some part fills the entire region named.
+
+Try every pair and every deletion on four sites. The only proper regions still untested are singletons. To settle one, count the known occupied regions through $s$, including the whole, and call the count $d_s$. A yes at the deletion means that $s$ is the only private site of its atom. Indeed, any atom missing from a fusion at $X\setminus\{s\}$ must have all its private sites at $s$, so exactly one atom is missing. Conversely dropping an atom with just this private site fills the deletion \cite[Thm.~1(i)]{hockemeyer}. Exactly half the fusions contain that atom, and precisely those fusions contain $s$. Their number is even since there are at least two atoms. The only one our count could have missed is $\{s\}$. Thus the singleton is occupied exactly when the deletion answers yes and $d_s$ is odd.
+
+On five sites the untested triples make room for a different answer. Compare the simple at $abcde$ with atoms at $abc,cde$. Every cut, pair and deletion gives the same answer in both. The part at $abc$ disappears from the record. The following criterion tells us exactly when that can happen.
+
+\begin{theorem}[Four and five sites]\label{th:small-recovery}
+Without the cut record, the occupied pairs and deletions determine every part on four sites. On five they do so exactly when a pair is occupied or exactly two deletions are occupied. With no occupied pair, fixing the \emph{names} of the positive deletions gives the following counts. The last row shows how further knowledge of the cuts separates the possibilities.
+\begin{center}\normalfont\fontsize{9.5pt}{10.8pt}\selectfont
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Positive deletions & $0$ & $1$ & $2$ & $3$\\\midrule
+Compatible inventories & $16$ & $7$ & $1$ & $4$\\
+Grouped by cut record & $16$ & $6+1$ & $1$ & $1+1+1+1$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\input{five-site-proof}
+
+The gap in what we know can grow even while more atoms are located. Fix $r$ atoms at $xa_1,\ldots,xa_r$ and give the whole $2h$ other sites, with $r,h\ge1$. Suppose every nontrivial cut fails, exactly those $r$ pairs are occupied, and only the deletions of the $a_i$ answer yes. The pairs are forced atoms by Theorem~\ref{th:oneside}, with the $a_i$ private to them. Each further atom needs two private sites among the $2h$, since none of those deletions gives a yes. Conversely, split the $2h$ sites into any $j$ groups of size at least two, and add $x$ to each. Thus the same answers locate $r$ atoms while permitting \emph{every} total from $r+1$ to $r+h$.

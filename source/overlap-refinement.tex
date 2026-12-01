@@ -1,0 +1,21 @@
+% !TeX root = Finite_reconstruction.tex
+\section{What survives a change of scale}\label{sec:overlaprefinement}
+The two atoms at $ab$ and $bc$ have no common part. The refinement in Theorem~\ref{th:refinement} preserves their material complementarity. How much of that conclusion follows from agreement on the observations? Write $\phi(p)$ for the fine occupant at $\pi^{-1}E(p)$. Uniqueness of the occupant makes $\phi$ preserve fusions and reflect parthood. Figure~\ref{fig:commonpart} shows what can happen to a meet. The fine atom $H_b$ is part of both named things. It occupies two of the three places now distinguished at $b$. Nothing fills the entire region named by the old letter.
+
+\plate[.83]{common-part}{Read across a row for the location of a fine atom (dots) and the old named occupants it belongs to (rings). Read down the last two columns to find their common part.}{fig:commonpart}
+
+\begin{theorem}[What can be common]\label{th:terms}
+Let $k\ge1$ parts $p_1,\ldots,p_k$ have exact locations $U_1,\ldots,U_k$ in a finite inventory. Across all refinements agreeing on every saturated occupancy and on the entire cut record, their fine occupants must have a nonzero common part exactly when some nonempty occupied old region lies in every $U_i$. They can have one exactly when the $U_i$ share a site.
+
+More generally, form any expression from the named parts by fusion, meet and complement. Its fine value is nonzero in \emph{every} agreeing refinement exactly when its material value is nonzero in the old inventory. Its fine value is nonzero in \emph{some} agreeing refinement exactly when the same expression, read as union, intersection and set complement of the $U_i$ in $X$, is nonempty. One refinement attains all the lower answers at once, and one attains all the upper answers at once.
+\end{theorem}
+\begin{proof}
+\begingroup\interlinepenalty=10000
+Let $\alpha$ be an old atom. Since $\phi$ reflects order, $\phi(\alpha)\not\le\phi(\alpha^*)$. The nonzero part $\phi(\alpha)\wedge\phi(\alpha^*)^*$ belongs to each named occupant that formerly contained $\alpha$. Every other old named part was below $\alpha^*$, so its fine occupant is disjoint from this witness. Thus every assignment of yeses and noes witnessed by an old atom still has a witness. Keeping just the saturated old parts attains this lower bound.\par\endgroup
+
+For the other direction, divide the fine whole according to membership in each named occupant. The resulting pieces are disjoint, and the expression is the fusion of the pieces whose assignments make it true. If its value is nonzero, one such piece $d$ is nonzero. It lies below all the included occupants and is disjoint from the fusion of the excluded ones. Some site of $d$ must lie outside that fusion, since location reflects parthood. Its projection belongs to all the included regions and none of the excluded ones. This supplies a spatial witness, even if the fine inventory has no atoms.
+
+To attain the upper bound put three fine sites $x_0,x_1,x_2$ over each $x$. Give each old atom location $A$ a fine atom covering $x_0,x_2$ for all $x\in A$. For each $x$ add a fine atom $H_x$ at $\{x_1,x_2\}$. An old private site in layer $0$ and the new private site $x_1$ secure these atoms respectively. Layer $0$ reads off exactly the old occupied regions. To fill a saturated old $U$, fuse its old atom rows and add all $H_x$ with $x\in U$. Each fibre is joined through $x_2$, and the old rows connect exactly the old blocks, so precisely the old cuts succeed. Now $H_x$ belongs to the occupant of a saturated $U$ exactly when $x\in U$. Every spatial assignment has acquired a material witness.
+\end{proof}
+
+For a meet of named parts, its old material value is nonzero exactly when a nonempty occupied region lies inside every $U_i$, since inclusion reflects parthood. Its set-theoretic value is their intersection. In the example at $ab,bc$ that intersection consists of $b$. Knowing that something extends into $b$ cannot decide whether those two things have a common part there. An old exact occupant anywhere inside their intersection would decide it in every agreeing refinement.

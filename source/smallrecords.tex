@@ -1,0 +1,44 @@
+% !TeX root = Finite_reconstruction.tex
+\section{Pairs and deletions}\label{sec:small}
+Suppose the observer can ask about every pair and about every region left by deleting one site. Even without knowing the cuts, these answers settle all the remaining questions on four sites. Only the singletons are missing, and parity settles them. For $|X|\ge3$, let $d_s$ count the occupied regions of size at least two through $s$, including $X$. Then
+\[
+ \{s\}\text{ is occupied}\quad\Longleftrightarrow\quad
+ X\setminus\{s\}\text{ is occupied and }d_s\text{ is odd}.
+\]
+Deleting $s$ leaves an occupant iff $s$ is one atom's only private site, since omitting an atom loses its private sites. Such sites form the \emph{inner fringe} of $X$, which Hockemeyer computes from a known basis \cite[Thm.~1(i)]{hockemeyer}. A positive deletion requires $m\ge2$ atoms, so the number of fusions containing the atom through $s$ is $2^{m-1}$, an even number. Only $\{s\}$ could be missing from $d_s$, and a singleton atom passes the deletion test.
+
+With atoms $ab,bcd$, deleting $a$ leaves $bcd$, and $d_a=2$ counts $ab$ and $abcd$. Replacing $ab$ by $a$ preserves the deletion answer but gives $d_a=1$. Pairs and deletions thus recover all parts on four sites, even without the cuts. On five sites they miss the triples. The simple $abcde$ and the compound $abc,cde$ agree on every cut, pair and deletion, although only the compound has a part at $abc$.
+
+\begin{theorem}[Recovery on five sites]\label{th:five}
+On five named sites, with the cuts withheld, the complete pair and deletion answers identify every part iff some pair is occupied or exactly two deletions leave an occupant. For a fixed set of positive deletions and no occupied pair, the last row groups the compatible inventories by their cuts.
+\begin{center}\normalfont\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Positive deletions & $0$ & $1$ & $2$ & $3$\\
+\midrule
+Compatible inventories & $16$ & $7$ & $1$ & $4$\\
+Grouped by cuts & $16$ & $6+1$ & $1$ & $1+1+1+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\input{five-site-proof}
+
+Knowing there is one block reduces seven possibilities to six and four to one. Only the wholly negative five-site record leaves the atom count open, but on larger wholes the range can grow arbitrarily wide. Take $p$ atoms at $xa_1,\ldots,xa_p$ and $2h$ further sites in $B$, with $p,h\ge1$. Partition $B$ into $j$ groups of at least two and add $x$ to each. Every nontrivial cut fails, and only the pairs $xa_i$ and the deletions of $a_i$ answer yes. These answers force the $p$ displayed atoms. At least one further atom meets $B$, and each needs two private sites there. Since every $1\le j\le h$ occurs, \emph{the same answers locate $p$ atoms and allow exactly $p+1,\ldots,p+h$ atoms in the whole.}
+
+\smallskip\noindent\textbf{Partial deletion answers.} Knowing the cuts, we read deletions block by block (zero occupies the empty region). Recovery takes no answers on a block of at most two sites and any two on three. On four sites it requires three yeses, or all four answers with zero or two yeses. On $n\ge5$ sites it requires $n-1$ yeses. These conditions together suffice.
+\begin{proof}
+Proposition~\ref{th:inverse} settles sizes one and two, and the four inventories in passage~\ref{sec:companion-opening} settle size three. For $|C|=n\ge4$ let $G$ be the set of marks and $B=C\setminus G$. Connectedness forces $B\ne\varnothing$, and every proper $G$ occurs. Use the simple for $G=\varnothing$ and the atoms $B\cup\{g\}$, $g\in G$, for $|G|\ge2$. The singleton case follows below. Hence an incomplete record allows two completions unless $n-1$ sites are marked.
+
+If $B$ is a singleton its site belongs to every marked atom. If $|G|=|B|=2$, a third atom would use both sites of $B$ privately and split off, so the two marked atoms must share both. With $G=\varnothing$, two private sites per atom and a shared site first fit on five sites. For nonempty $G$ and $|B|\ge3$, the atom $B$ together with the pairs $gr$, $g\in G$, works for any $r\in B$. For $|B|=2$, $|G|\ge3$, one site of $B$ can be dropped from one atom $B\cup\{g\}$ while remaining shared, so all answers persist.
+\end{proof}
+
+On one four-site block, two positive pairs $ab,ac$ force $ad$, since $b,c$ must stay private. A lone positive $ab$ can have partner $acd$ or $bcd$. If only $bcd$ is an occupied triple, the other atom is $ar$ for one $r\in bcd$.
+
+\noindent\emph{Exact pair criterion.} Within a block of at least four sites, draw the known occupied pairs as edges. By Proposition~\ref{th:inverse} each edge is an atom with a private endpoint, so each component with edges is a star. Let $k$ count the stars and $w$ the sites on no edge. \emph{The inventory is determined iff each star has at least two edges and either $w\le1$, or $w=2$, $k=1$ and a queried no joins the centre to one of the two spare sites.} A pair crossing blocks is occupied iff both sites are singleton blocks.
+
+A star of two or more edges fixes its centre. Every further atom needs a private spare site and can meet a star only at its centre. With no spare sites the edges exhaust the atoms and form one star. One spare site must join every centre in a single atom. Two spare sites attach to one star by a triple or two pairs, distinguished by testing either pair.
+
+Conversely, for $w>0$ let $S$ consist of one chosen centre per star and the spare sites. If $|S|\ge3$, taking $S$ as an atom realizes precisely the observed yes pairs for either orientation of a single edge. If $|S|\ge4$ with spare sites $u,v$, the atoms $S\setminus\{u\},S\setminus\{v\}$ can replace $S$ without adding a pair. Here $|S|\le2$ leaves one star and one spare site.
+
+If we give up distinct locations, two atoms can replace $P$ at $ab$. Their fusion then gives a divisible part at $ab$ with the same cuts as before. Even one site could hold two coincident atoms.

@@ -1,7 +1,9 @@
 # A short mereological note
 
-In a finite Boolean mereology with distinct exact locations and fusion by union, cuts constrain even the parts they never exhibit. If every nontrivial cut of a three-site whole fails, any part filling two sites is an atom sharing exactly one of them with the other atom. Knowing which pairs and which complements of single sites are occupied determines every part on four sites. On five sites these answers suffice precisely when a pair is occupied or exactly two such complements are. On larger wholes arbitrarily many atoms can be located while the possible totals fill an arbitrarily long interval.
+What can all the cuts of a whole tell us about one of its parts? The note starts from Evans's use of Leibniz's law. Adding a local stability condition for inequality leads to Hausdorff separation. The three-site drawing then tests how far a distinction between places can take us toward a distinction between the things that fill them.
 
-[PDF](a-short-mereological-note.pdf) · [TeX](source/A_short_mereological_note.tex)
+If every nontrivial cut fails, anything filling exactly two sites must be an atom. The one-side theorem gives the full range of atom counts on any number of sites. The combinatorial and logical invariants explain how the same cuts can arise from different occupants. The note also gives the four- and five-site reconstruction results and the sharp overlap needed to exhibit parts. A one-page appendix compares thirteen topological conditions and extends the atom-count bounds to clopen locations in any space.
 
-The three margin bends mark the conclusion on three sites, the inverse cut theorem and the overlap theorem.
+[Read the paper](a-short-mereological-note.pdf) · [TeX source](source/A_short_mereological_note.tex) · [Mathematical companion](finite-reconstruction.pdf) · [Checks](checks)
+
+The companion gives the criteria for partial records, the cost of recovering an inventory, and the conclusions that survive refinement of the sites.

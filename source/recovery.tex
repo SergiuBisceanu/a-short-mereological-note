@@ -1,18 +1,29 @@
-% !TeX root = A_short_mereological_note.tex
+% !TeX root = Finite_reconstruction.tex
+\section{Containment outside a site}
+An exact deletion asks whether a part fills $X\setminus\{s\}$. A containment question asks whether \emph{some nonzero part} lies wholly there \cite[\S1]{angluin}. An atom suffices as a witness. In the compound with atoms $ab,bc$, deleting $b$ leaves no atom. Deleting $a$ leaves the atom at $bc$. With more sites, an atom can fit outside a site even though no part fills the entire deletion.
+
+On two or more cut blocks, each containment question has a witness in another block. On a single block of up to three sites, the containment answers give the same criterion for unique recovery as the exact deletions in passage~\ref{sec:small}. Now suppose the block has $n\ge4$ sites. Let $N$ consist of the sites that answered no. Every atom contains all of $N$. With only negative answers and at most one site unasked, the simple is forced, since a compound needs at least two private sites outside $N$. If there is a positive answer and just two sites $p,q$ outside $N$, the atoms must be $N\cup\{p\}$ and $N\cup\{q\}$.
+
+Every other realizable record admits at least two inventories. With only negative answers and at least two unasked sites, use those two as private sites of atoms sharing all the rest, or use one atom. Given a yes and three or more sites outside a nonempty $N$, adjoin $N$ to both sides of any bipartition of its complement. If $N$ is empty and a site is unasked, use that site as the common site of two atoms and partition the rest between them. An all-yes record on four sites is impossible. Two atoms must share a site, and three atoms must all pass through the sole site left after their private sites are counted. For any realizable all-yes record a shared site and a private one can exchange names, changing the inventory while preserving every answer. If we may ask about containment in \emph{every} region, the minimal positive regions are exactly the atoms.
+
 \section{What one shared site buys}
-We now admit covers of $X$ by two proper nonempty regions sharing at most $k$ sites. Every part that completes $p$ to a cover must contain its material complement $p^*$, since
+How many sites must the two sides share before a part and its remainder can both be shown? In the three-site compound with atoms $ab,bc$, the paper outside $ab$ is $c$, while the material complement of the atom at $ab$ fills $bc$. To display the atom and its complement in one drawing we must mark $b$ twice. This gives a way to measure the cost of exhibiting a part. We now ask about covers of $X$ by two proper nonempty regions sharing at most $k$ sites. Such a cover succeeds when both regions are exact locations of parts. Every part that completes $p$ to a cover must contain its material complement $p^*$, since
 \[
        E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
                   p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
 \]
-Every partner of $P$ therefore contains $T$ and reaches $b$. The unavoidable overlap $|E(p)\cap E(p^*)|$ is Robertson and Seymour's connectivity function on the hypergraph of atom locations \cite[\S3, p.~159]{robertson}.
+The unavoidable overlap $|E(p)\cap E(p^*)|$ is Robertson and Seymour's connectivity function on the hypergraph of atom locations \cite[\S3, p.~159]{robertson}.
+
+In the note's incidence space $I$ the least open neighbourhood of an atom consists of that atom and its sites. Two distinct atoms are \emph{apart} when they have disjoint neighbourhoods. Here that says precisely that their locations have no site in common.
 
 \begin{proposition}[Separation at a given part]\label{prop:part}
 For a proper nonzero part $p$ at $U$, the cut succeeds iff every atom of $p$ is apart in $I$ from every atom of $p^*$. Among inventories with these cuts and an occupant at $U$, the least overlap between that occupant and its material complement is one site per block partly met by $U$.
 \end{proposition}
 \begin{proof}
-A block that $U$ meets only partly is connected, so it contains a site occupied by atoms on both sides. Theorem~\ref{th:inverse} realizes the lower bound with one such site in each partial block.
+The cut at $U=E(p)$ succeeds iff $E(p^*)$ misses $U$, since any occupant covering the remainder must contain $p^*$. Intersecting atom locations on opposite material sides are exactly the failures of apartness. A block that $U$ meets only partly is connected, so it contains a site occupied by atoms on both sides. Proposition~\ref{th:inverse} realizes the lower bound with one such site in each partial block.
 \end{proof}
+
+Proposition~\ref{th:oneside} also gives all the possibilities above this least cost. In each partly met block prescribe any nonempty proper subset of $U\cap C$ as the set of shared sites and choose the two atom counts within the stated bounds. The choices in distinct blocks can be made independently.
 
 The same cuts allow an atom at $abc$ to have its partner at $cd$ or $bcd$. If all atoms are pairwise apart, we obtain $E(p\wedge r)=E(p)\cap E(r)$, the \emph{Overlap} principle \cite[\S3]{gilmore}. Each cut record admits exactly one such inventory, with one atom per block, and forces it precisely when every block has at most two sites.
 

@@ -1,0 +1,71 @@
+% !TeX root = Finite_reconstruction.tex
+\section{Proof of the adaptive upper bound}\label{sec:budget}
+\noindent\emph{Proof of the upper bound in Theorem~\ref{th:adaptive}.}
+Imagine knowing that $a$ belongs to just one atom but still having no idea how far that atom runs. Any further search for another atom's private sites can leave $a$ alone. Once we have found a second private group we can leave that group alone as well. This is the saving the proof counts.
+
+We count distinct questions and keep the answers for reuse. An \emph{omission} $P$ asks whether $X\setminus P$ is occupied. Among the omissions disjoint from any collection of known private groups, the minimal nonempty positives are exactly the remaining private groups. Indeed, any nonempty positive omission loses the private group of every omitted atom. Conversely omitting one atom loses just its private group.
+
+Write $m$ for the number of groups and $h$ for their total size. A compound leaves at least one shared site, so $h\le n-1$. Once all the groups are found, two groups specify the two atoms by complementation. When $m\ge3$, the location of atom $i$ consists of its group and a subset of the $n-h$ shared sites. Of these $2^{n-h}$ candidates exactly one is occupied. Leave the last candidate unasked and infer its answer. If the private group is a singleton, its singleton location is already impossible. Thus this last stage costs at most
+\[
+ L(m,h,s)=
+ \begin{cases}
+ 0 & m=2,\\
+ m(2^{n-h}-1)-s & m\ge3,
+ \end{cases}
+\]
+where $s$ counts singleton groups. In an upper bound we may replace $h$ by any lower bound for it.
+
+On three sites, the answers at any two pairs distinguish all four connected inventories. For $n\ge4$ ask all $n$ singleton omissions. Three cases suffice. Use $B(N,k)=\sum_{j=0}^k\binom Nj$, and write $b=\lfloor(n-1)/2\rfloor$.
+
+\smallskip\noindent\emph{At least two singleton groups.}
+Read all nonempty omissions avoiding these $s$ groups. This finds every remaining group. Of the original queries, $n-s$ are included here. The cost, including the last stage, is at most
+\[
+       s+2^{n-s}-1+L(m,s+2(m-s),s).                         \tag{A}
+\]
+Here $s\le m$ and $s+2(m-s)\le n-1$.
+
+\smallskip\noindent\emph{One singleton group $\{a\}$.}
+Among omissions avoiding $a$, test whole layers of increasing size, starting at two, up to $\lfloor(n-2)/2\rfloor$. If the first positive layer has size $k$, take a positive $k$-set as a second private group. Read all omissions avoiding both known groups. The ones of size at most $k$ have already been asked. The bound is
+\[
+ B(n-1,k)+2^{n-1-k}-B(n-1-k,k)
+                 +L(m,1+(m-1)k,1).                          \tag{B}
+\]
+Indeed the initial scan adds the one singleton omission $\{a\}$ to the nonempty omissions of size at most $k$ avoiding $a$. If there is no positive in the indicated layers, two further groups would exceed the $n-2$ sites available to them. There is exactly one further group. Among proper nonsingleton regions through $a$ precisely one is occupied. Finish this list, inferring its last candidate if necessary. Only the original omission of $a$ is outside the list. There are $2^{n-1}-2$ names on it, so the total cost is at most $2^{n-1}-2$.
+
+\smallskip\noindent\emph{No singleton groups.}
+Test omissions in increasing layers up to $b$. With no positives the whole is simple, since two or more private groups leave a shared site and the smallest then has size at most $b$. When $n$ is odd, leave one $b$-set unasked in the final layer. If this layer is reached and the whole is compound, its two groups must both have size $b$. Its two positives can be recovered even with one question missing, and zero observed positives still proves simplicity.
+
+If the first positive layer has size $k$ and $3k\le n-1$, complete the group search by reading all omissions avoiding one positive $k$-set. Including the last stage this costs at most
+\[
+       B(n,k)-1+2^{n-k}-B(n-k,k)+L(m,mk,0).                 \tag{C}
+\]
+If $3k>n-1$, there are exactly two groups. Unless already found together, the second is a proper subset of the $n-k$ remaining sites of size greater than $k$. Again infer its last candidate. Apart from the odd final layer already settled, the bound is
+\[
+       B(n,k)-1+\max\{0,\,2^{n-k}-B(n-k,k)-2\}.             \tag{D}
+\]
+
+For completeness we check these budgets against $2^{n-1}-2$. With $m=2$, (A) is $2^{n-2}+1$. With $m\ge3$, (A) is bounded by $2^{n-s}+m2^{n-s-2(m-s)}-m-1$. If $s\ge3$ the first two terms total at most $(s+1)2^{n-s}\le2^{n-1}$, and for $s=2$ they total at most $(7/16)2^n$. In (B) the first term is at most $2^{n-2}$ by binomial symmetry. The second costs at most $2^{n-3}$ and the location cost at most $3\cdot2^{n-5}$, since $k\ge2$ and $m2^{-2(m-1)}$ decreases for $m\ge3$. The sum is at most $(15/32)2^n$.
+
+For (C), when $n\ge8$,
+\[
+    2^{-n} B\bigl(n,\lfloor(n-1)/3\rfloor\bigr)\le 11/64 .
+\]
+To check it, write $p_j=2^{-n}\binom nj$ and $k=\lfloor(n-1)/3\rfloor$. Under $n\mapsto n+3$ the cutoff becomes $k+1$. Eight times the change in the normalized tail is $p_{k+1}-4p_k-p_{k-1}\le0$, since $p_{k+1}/p_k=(n-k)/(k+1)\le3$. The starting values at $8,9,10$ are $37/256,46/512,176/1024$. In (C) the cost of the new omissions is at most $2^{n-2}$ and the location cost is at most $3\cdot2^{n-6}$. The total is again at most $(15/32)2^n$.
+
+For (D), outside the exceptional odd final layer the first scan costs at most $2^{n-1}-1-\tfrac{1}{2}\binom n{\lfloor n/2\rfloor}$. For $n\ge10$,
+\[
+          \tfrac{1}{2}\binom n{\lfloor n/2\rfloor}
+                                \ \ge\ 2^{\,n-\lceil n/3\rceil}.
+\]
+It holds directly at $10,11,12$. By the factorial formula the central coefficient grows by at least a factor of four in three steps, while the right side quadruples. Since $3k>n-1$, the displayed saving covers the remaining search. When needed that search takes at most $2^{n-k}-1$ queries. On the all-negative branch, the odd final layer saves one question and the even middle layer is entirely unasked.
+
+Here is the remaining finite arithmetic, obtained by substituting the integer group counts allowed by $h\le n-1$ in (A)--(D), including each early termination. Each entry is an upper bound for the corresponding branch.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$n$ &4&5&6&7&8&9\\\midrule
+$s=0$ &4&14&24&62&96&254\\
+$s=1$ &6&14&30&62&126&254\\
+$s\ge2$ &5&12&28&60&124&252\\\bottomrule
+\end{tabular}
+\end{center}
+These bounds and the lower bound prove the theorem for every $n$. \hfill$\square$

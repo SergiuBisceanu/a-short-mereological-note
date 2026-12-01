@@ -9,11 +9,9 @@
           headheight=14pt,headsep=10pt,footskip=23pt}
 \RequirePackage{tikz}
 \RequirePackage{etoolbox}
-\definecolor{foliored}{RGB}{164,49,48}
-\definecolor{folioteal}{RGB}{0,101,113}
 \makeatletter
 \@ifpackageloaded{hyperref}{%
-  \hypersetup{colorlinks=true,linkcolor=foliored,citecolor=foliored,urlcolor=folioteal}%
+  \hypersetup{hidelinks}%
 }{}
 % Keep section destinations, names and counters. On paper the first line of
 % a numbered passage carries a small locator in the far margin. The nearer

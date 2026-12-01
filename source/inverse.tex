@@ -1,74 +1,10 @@
 % !TeX root = A_short_mereological_note.tex
-\section{What the cuts tell us about a region}\label{sec:inverse}
-Let $X$ be a finite nonempty set of named sites (the components of a finite space when regions are clopen). An \emph{inventory} assigns distinct locations $E(p)$ to the Boolean parts, with $E(0)=\varnothing$, $E(1)=X$ and fusion by union. The atom locations form a minimal cover \cite[\S2]{hearne}, and conversely private sites distinguish their unions. Inclusion recovers parthood since $E(p)\subseteq E(r)$ gives $E(p\vee r)=E(r)$, hence $p\le r$.
+\section{Running the cut record backwards}\label{sec:inverse}
+Suppose all we keep are the yeses and noes for disjoint cuts of the discrete sites. These recover the blocks, since a block is a smallest nonempty successful side. One block is Varzi's self-connection condition when contact means intersection of locations \cite[eq.~(48)]{varzi1996}. A failed cut tells us that something crossed, while leaving its name open. Compare \emph{all} inventories giving the recorded answers. What can one still say about the thing at a named region?
 
-Joining sites occupied by a common atom gives components, or \emph{blocks}. A cut succeeds iff no atom crosses it, so the successful sides are precisely the unions of blocks \cite[Prop.~3.5]{jarvinen}. Their minimal nonempty members recover the blocks. A single block gives Varzi's self-connection condition for contact by intersection \cite[eq.~(48)]{varzi1996}. With $k$ named sides, possibly empty, $s$ blocks admit $k^s$ assignments. Our inverse problem fixes these blocks and asks what every compatible choice of atoms implies for a given region.
-
-\principalresult
-\begin{theorem}[The inverse cut problem]\label{th:inverse}
-Among inventories with the same cut record, a nonempty region $U$ is always occupied exactly when it is a union of blocks. It can be occupied exactly when every block meeting $U$ in a single site lies wholly in $U$.
-
-When $U$ can be occupied, let $m$ count its sites, $h$ the blocks it meets, and $t$ the blocks in which it takes at least two sites. The possible atom counts of its occupant are precisely $h,h+1,\ldots,m-t$.
+\begin{theorem}[What the cuts determine]\label{th:inverse}
+A nonempty region $U$ is occupied in every inventory with the given cuts exactly when it is a union of blocks. It is occupied in some such inventory exactly when it takes at least two sites from every block it meets only partly. If so, its occupant can contain any number of atoms from $h$ to $|U|-t$, inclusive, where $h$ counts the blocks it meets and $t$ those in which it takes at least two sites.
 \end{theorem}
 \begin{proof}
-With one atom per block, only unions of blocks are occupied. Suppose a fusion fills $U$ and call its atoms marked. In a partly occupied block a marked atom meets an unmarked one, so $U$ contains the former's private site as well as their shared site. If $U$ takes $d\ge2$ sites of a block, at most $d-1$ atoms can be marked there, since several atoms need a shared site besides their private sites.
-
-For $1\le k\le d-1$, divide all but one of the $d$ sites into $k$ nonempty groups and adjoin the reserved site to each. Any sites beyond $U$ in this block join the reserved site in one more atom. Unused and singleton blocks get one atom each. Choosing $k$ independently in each block gives every total in the interval.
+Every union of blocks is occupied. Taking exactly one atom per block realizes only those unions. In a partly filled block some selected atom meets an unselected one, so the selected sites include a private site and a shared one. Could $d\ge2$ selected sites house $d$ selected atoms? Each site would then be private to a different atom. None of those atoms could meet a neighbour, though they belong to the same block. To realize any $k$ from $1$ to $d-1$, reserve one selected site, partition the others into $k$ groups, and adjoin the reserved site to every group. If sites remain outside $U$ in this block, let them form one more atom with the reserved site. Give an untouched block one atom. A whole singleton block contributes one selected atom. Adding the independent choices gives every integer in the stated interval.
 \end{proof}
-
-On four sites the pairs and deletions leave only the singletons untested, and parity settles those. For $|X|\ge3$, let $d_s$ count the occupied regions of size at least two through $s$, including $X$. Then
-\[
- \{s\}\text{ is occupied}\quad\Longleftrightarrow\quad
- X\setminus\{s\}\text{ is occupied and }d_s\text{ is odd}.
-\]
-Deleting $s$ leaves an occupant iff $s$ is one atom's only private site, since omitting an atom loses its private sites. Such sites form the \emph{inner fringe} of $X$, which Hockemeyer computes from a known basis \cite[Thm.~1(i)]{hockemeyer}. A positive deletion requires $m\ge2$ atoms, so the number of fusions containing the atom through $s$ is $2^{m-1}$, an even number. Only $\{s\}$ could be missing from $d_s$, and a singleton atom passes the deletion test.
-
-With atoms $ab,bcd$, deleting $a$ leaves $bcd$, and $d_a=2$ counts $ab$ and $abcd$. Replacing $ab$ by $a$ preserves the deletion answer but gives $d_a=1$. Pairs and deletions thus recover all parts on four sites, even without the cuts. On five sites they miss the triples. The simple $abcde$ and the compound $abc,cde$ agree on every cut, pair and deletion, although only the compound has a part at $abc$.
-
-\begin{theorem}[Recovery on five sites]\label{th:five}
-On five named sites, with the cuts withheld, the complete pair and deletion answers identify every part iff some pair is occupied or exactly two deletions leave an occupant. For a fixed set of positive deletions and no occupied pair, the last row groups the compatible inventories by their cuts.
-\begin{center}\normalfont\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Positive deletions & $0$ & $1$ & $2$ & $3$\\
-\midrule
-Compatible inventories & $16$ & $7$ & $1$ & $4$\\
-Grouped by cuts & $16$ & $6+1$ & $1$ & $1+1+1+1$\\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{theorem}
-\begin{proof}
-Call a site marked if its deletion leaves an occupant. An occupied pair is either an atom or the fusion of two singletons. If both endpoints are marked they must be singletons, since a mark is its atom's only private site. If neither is marked, both are private to the pair atom. Either way the pair splits off, leaving three sites whose pair answers give all parts by parity.
-
-If only $a$ is marked in an occupied pair $ax$, then $ax$ is an atom and $x$ is shared. Restricting the other atoms to the remaining triple preserves their private sites. The marks give that triple's deletion answers, hence its pair answers, and parity recovers the restricted atoms. A singleton trace $t$ extends to $x$ iff $tx$ is occupied, since $x$ is shared. A two-site trace extends iff its pair is unoccupied, since its private site forces its atom. A three-site trace is the sole remaining atom and must reach $x$.
-
-With no occupied pair there is at most one singleton atom. An unmarked compound needs two private sites per atom, so has just two atoms. If disjoint, one would fill a pair. Choosing their shared site and pairing the other four gives $5\cdot3$ compounds besides the simple. If only $a$ is marked, one other atom fills $bcde$ (two would use all four sites privately). It needs two private sites, so the atom through $a$ fills either $a$ alone or $a$ with two of the four. Only the singleton splits off.
-
-With at least two marks, one marked atom needs two shared sites, leaving no room for an unmarked atom's two private sites. With exactly two marks the atoms therefore share the other three sites. With three marks $a,b,c$, at most one of $ade,bde,cde$ can shrink to its singleton. All four possibilities occur, and the cuts tell us which singleton splits off, if any. Four or more marks leave too few sites to share.
-\end{proof}
-
-Knowing there is one block reduces seven possibilities to six and four to one. Only the wholly negative five-site record leaves the atom count open, but on larger wholes the range can grow arbitrarily wide. Take $p$ atoms at $xa_1,\ldots,xa_p$ and $2h$ further sites in $B$, with $p,h\ge1$. Partition $B$ into $j$ groups of at least two and add $x$ to each. Every nontrivial cut fails, and only the pairs $xa_i$ and the deletions of $a_i$ answer yes. These answers force the $p$ displayed atoms. At least one further atom meets $B$, and each needs two private sites there. Since every $1\le j\le h$ occurs, \emph{the same answers locate $p$ atoms and allow exactly $p+1,\ldots,p+h$ atoms in the whole.}
-
-\smallskip\noindent\textbf{Reconstruction by region size.} Suppose we know the blocks and test every region whose size lies in $L$. Recovery is guaranteed iff every size $2\le k<|C|$ in each block $C$ reaches $L$ by adjoining other blocks. This preserves the local answer, and parity supplies the singletons for $|C|\ge3$. The cuts determine smaller blocks.
-
-For an unreachable $k$, choose $a\in C$ and two atoms at $C\setminus\{a\}$ and a $k$-set through $a$. They meet and have private sites. Give each other block one atom. Only the $k$-set and its unions with other blocks vary, all untested.
-
-Pairs and deletions reach local sizes $2$ and $|C|-1$, so recovery is guaranteed iff every block has at most four sites. Without cuts, for $|X|\ge3$ all sizes $2,\ldots,|X|-1$ suffice by parity. The one-block construction makes each size necessary for a uniform guarantee.
-
-\smallskip\noindent\textbf{Partial deletion answers.} Knowing the cuts, we read deletions block by block (zero occupies the empty region). Recovery takes no answers on a block of at most two sites and any two on three. On four sites it requires three yeses, or all four answers with zero or two yeses. On $n\ge5$ sites it requires $n-1$ yeses. These conditions together suffice.
-\begin{proof}
-Theorem~\ref{th:inverse} settles sizes one and two, and the opening table settles size three. For $|C|=n\ge4$ let $G$ be the set of marks and $B=C\setminus G$. Connectedness forces $B\ne\varnothing$, and every proper $G$ occurs. Use the simple for $G=\varnothing$ and the atoms $B\cup\{g\}$, $g\in G$, for $|G|\ge2$. The singleton case follows below. Hence an incomplete record allows two completions unless $n-1$ sites are marked.
-
-If $B$ is a singleton its site belongs to every marked atom. If $|G|=|B|=2$, a third atom would use both sites of $B$ privately and split off, so the two marked atoms must share both. With $G=\varnothing$, two private sites per atom and a shared site first fit on five sites. For nonempty $G$ and $|B|\ge3$, the atom $B$ together with the pairs $gr$, $g\in G$, works for any $r\in B$. For $|B|=2$, $|G|\ge3$, one site of $B$ can be dropped from one atom $B\cup\{g\}$ while remaining shared, so all answers persist.
-\end{proof}
-
-On one four-site block, two positive pairs $ab,ac$ force $ad$, since $b,c$ must stay private. A lone positive $ab$ can have partner $acd$ or $bcd$. If only $bcd$ is an occupied triple, the other atom is $ar$ for one $r\in bcd$.
-
-\noindent\emph{Exact pair criterion.} Within a block of at least four sites, draw the known occupied pairs as edges. By Theorem~\ref{th:inverse} each edge is an atom with a private endpoint, so each component with edges is a star. Let $k$ count the stars and $w$ the sites on no edge. \emph{The inventory is determined iff each star has at least two edges and either $w\le1$, or $w=2$, $k=1$ and a queried no joins the centre to one of the two spare sites.} A pair crossing blocks is occupied iff both sites are singleton blocks.
-
-A star of two or more edges fixes its centre. Every further atom needs a private spare site and can meet a star only at its centre. With no spare sites the edges exhaust the atoms and form one star. One spare site must join every centre in a single atom. Two spare sites attach to one star by a triple or two pairs, distinguished by testing either pair.
-
-Conversely, for $w>0$ let $S$ consist of one chosen centre per star and the spare sites. If $|S|\ge3$, taking $S$ as an atom realizes precisely the observed yes pairs for either orientation of a single edge. If $|S|\ge4$ with spare sites $u,v$, the atoms $S\setminus\{u\},S\setminus\{v\}$ can replace $S$ without adding a pair. Here $|S|\le2$ leaves one star and one spare site.
-
-If we give up distinct locations, two atoms can replace $P$ at $ab$. Their fusion then gives a divisible part at $ab$ with the same cuts as before. Even one site could hold two coincident atoms.

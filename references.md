@@ -1,12 +1,18 @@
 # Notes on the references
 
-*A short mereological note* · 28 November 2026
+*A short mereological note* · 1 December 2026
 
-The entries follow the bibliography’s numbering. Each identifies the passage used and its bearing on the argument.
+The entries follow the numbering in the companion’s full bibliography. Each identifies the passage used and its bearing on the argument.
+
+<a name="aigner"></a>
+
+## 1. M. Aigner and E. Triesch
+
+Their edge-search problem asks whether a named vertex is an endpoint of an unknown edge. In the two-atom case the vertices are candidate atom locations and an admissible pair of locations forms an edge. A simple gives the additional possibility that no edge is present. [Searching for an Edge in a Graph](https://doi.org/10.1002/jgt.3190120106)
 
 <a name="angluin"></a>
 
-## 1. D. Angluin and J. Chen
+## 2. D. Angluin and J. Chen
 
 [Learning a Hidden Hypergraph](https://www.jmlr.org/papers/v7/angluin06a.html)
 
@@ -14,27 +20,33 @@ Section 1 defines an edge-detection query. Does the chosen set contain an entire
 
 There is an older description in voting theory. Call a region winning if it contains an entire atom. A site is a *veto player* if it belongs to every winning region, equivalently to every minimal winning region. Omitting it makes the remaining region lose. This describes the containment answers on a block. The inverse question adds the successful cuts and asks which atom locations the combined record forces. [Ishikawa and Nakamura (1979), §3, p. 228](https://orsj.org/wp-content/or-archives50/pdf/e_mag/Vol.22_03_225.pdf#page=4) · [Aziz (2008), Proposition 4.4](https://arxiv.org/pdf/0809.0519#page=5)
 
+<a name="aristotle"></a>
+
+## 3. Aristotle
+
+In I.2 Aristotle considers an argument for indivisible magnitudes. Suppose that a body can be divided wherever one chooses. What would remain if it had been divided everywhere? At 317a he identifies the change in the supposition. The possibility of choosing any one place to divide does not establish that all the divisions can be made together. The finite note also asks when answers about several regions can hold together in a single inventory. [On Generation and Corruption, I.2, 316a–317a, trans. H. H. Joachim](https://classics.mit.edu/Aristotle/gener_corr.1.i.html)
+
 <a name="bittner"></a>
 
-## 2. T. Bittner and B. Smith
+## 4. T. Bittner and B. Smith
 
 [A Theory of Granular Partitions](https://www.acsu.buffalo.edu/~bittner3/tgp.pdf)
 
-Section 3.5 observes that two cells of a partition can have a mereological sum for which the partition has no cell. Theorem 6 considers every cover within a given overlap allowance and asks when their answers determine the exact location of such a sum.
+Section 3.5 observes that two cells of a partition can have a mereological sum for which the partition has no cell. The overlap theorem in the note considers every cover within a given overlap allowance and asks when their answers determine the exact location of such a sum.
 
 [Chapter text, §3.5](https://www.acsu.buffalo.edu/~bittner3/tgp.pdf#page=7)
 
 <a name="calosi"></a>
 
-## 3. C. Calosi
+## 5. C. Calosi
 
 [To Make It Whole: Parts, Fusions, and Locations](https://doi.org/10.1017/S1755020325101020)
 
-Section 4.1 credits Arbitrary Partition to Casati and Varzi. Formula (P.10) requires a part of an object to occupy exactly every subregion the object pervades. Applied to the whole, this would make every eligible cut in the note succeed.
+In §4.1, p. 32, Calosi attributes the principle formulated as (P.10), Arbitrary Partition, to Casati and Varzi. For each region an object pervades there must be a part of that object located exactly there. Applied separately to the two sides of any nontrivial cut of the whole in the note, the principle supplies an occupant on each side and makes the cut succeed. [Casati and Varzi, §7.2](#casativarzi)
 
 <a name="cameron"></a>
 
-## 4. P. J. Cameron and Vinod Kumar P. B.
+## 6. P. J. Cameron and Vinod Kumar P. B.
 
 [Graphs on Topological Spaces](https://arxiv.org/abs/2610.14783v1)
 
@@ -42,9 +54,21 @@ Definition 9.1 identifies the inseparability complex with the nerve of all least
 
 [Theorem 7.3](https://arxiv.org/html/2610.14783v1#S7) · [Definition 9.1](https://arxiv.org/html/2610.14783v1#S9)
 
+<a name="casativarzi"></a>
+
+## 7. R. Casati and A. C. Varzi
+
+In §7.2, p. 122, the authors observe that their first four axioms of location still leave room for a spatial part with no corresponding part of the thing located there. They add axiom (L.5) to require that correspondence. Applying it to both sides of a spatial partition supplies both occupants. The two questions on the sheet can then receive their answers in advance. [Parts and Places, ch. 7](https://doi.org/10.7551/mitpress/5253.003.0008)
+
+<a name="caulfield"></a>
+
+## 8. B. Caulfield and S. A. Seshia
+
+The paper studies membership queries for Cartesian products of concept classes. For an inventory with known blocks, a global region is occupied precisely when each of its block traces is occupied. Adjoining whole blocks supplies known-positive coordinates for a local test. The conjecture asks for the exact worst-case cost of jointly probing these particular factors. [Modularity in Query-Based Concept Learning](https://proceedings.mlr.press/v288/caulfield25a.html)
+
 <a name="chen"></a>
 
-## 5. K. Chen, J. DeLeo and O. Henderschedt
+## 9. K. Chen, J. DeLeo and O. Henderschedt
 
 [Graphs Generated from Minimal Sets of Finite Point-Set Topologies](https://arxiv.org/abs/2503.22490v1)
 
@@ -54,7 +78,7 @@ Theorem 5.1 characterizes graphs realized by intersections of minimal open neigh
 
 <a name="dempster"></a>
 
-## 6. A. P. Dempster
+## 10. A. P. Dempster
 
 [Upper and Lower Probabilities Induced by a Multivalued Mapping](https://doi.org/10.1214/aoms/1177698950)
 
@@ -62,9 +86,15 @@ Equations (1.1) and (1.2) define the upper and lower inverse images of a set und
 
 [Article text](https://www.stat.purdue.edu/~chuanhai/projects/DS/docs/67Annals.pdf)
 
+<a name="desantis"></a>
+
+## 11. D. DeSantis, E. Skau, D. P. Truong and B. Alexandrov
+
+Appendix A.2 of the published paper (§6.2 in the preprint) identifies the nonzero minimal generators of a Boolean cone. These give the nonempty compulsory signatures in the simultaneous exact-location theorem. An observed empty signature also requires a covering atom here. [Published article](https://doi.org/10.1145/3522594) · [Preprint, Theorem 6](https://arxiv.org/pdf/2012.10496#page=20)
+
 <a name="dowker"></a>
 
-## 7. C. H. Dowker
+## 12. C. H. Dowker
 
 [Homology Groups of Relations](https://doi.org/10.2307/1969768)
 
@@ -72,27 +102,27 @@ Dowker associates two simplicial complexes to a relation. On either side, a fini
 
 <a name="evans"></a>
 
-## 8. G. Evans
+## 13. G. Evans
 
 [Can There Be Vague Objects?](https://sites.ualberta.ca/~francisp/Phil428.526/EvansVagueObjects78.pdf)
 
-Page 208 is the entire article. In lines (2), (4) and (5), a difference in properties yields nonidentity by Leibniz’s Law. Evans makes the final move to definite inequality under additional modal assumptions. The note interprets its own box in (Stab) as persistence through a neighbourhood. The step from distinguishable places to material parts needs a separate premise.
+Evans’s one-page argument led Bîsceanu to the question about one bearer. In lines (2), (4) and (5), Evans attributes to one referent a property the other lacks and infers that they are distinct. His final paragraph appeals to further modal assumptions to reach definite inequality. Bîsceanu asks what happens when two readings of a single thing vary continuously. For their inequality to persist locally is for the readings to differ throughout some neighbourhood of the setting. That is the sense of the box in (Stab). Even a difference that persists leaves open whether distinct material parts occupy the two places.
 
 [Journal record](https://doi.org/10.1093/analys/38.4.208)
 
 <a name="maxcut"></a>
 
-## 9. A. C. Giannopoulou, S. Kolay and S. Saurabh
+## 14. A. C. Giannopoulou, S. Kolay and S. Saurabh
 
 [New Lower Bound on Max Cut of Hypergraphs with an Application to *r*-Set Splitting](https://doi.org/10.1007/978-3-642-29344-3_35)
 
-Section 1 defines the cut size by counting hyperedges that meet both sides. For a fixed inventory, use the atoms as vertices and one hyperedge per site, counting sites with identical incidence separately. The maximum cut is then the overlap allowance needed to exhibit every proper part. Theorem 6 takes the worst case over inventories with the same disjoint cuts.
+Section 1 defines the cut size by counting hyperedges that meet both sides. For a fixed inventory, use the atoms as vertices and one hyperedge per site, counting sites with identical incidence separately. The maximum cut is then the overlap allowance needed to exhibit every proper part. The overlap theorem in the note takes the worst case over inventories with the same disjoint cuts.
 
 [Article text, §1](https://cse.iitkgp.ac.in/~skolay/papers/setsplit.pdf#page=2)
 
 <a name="gilmore"></a>
 
-## 10. C. Gilmore and M. Leonard
+## 15. C. Gilmore and M. Leonard
 
 [Composition and the Logic of Location: An Argument for Regionalism](https://academic.oup.com/mind/article-abstract/129/513/159/5237033)
 
@@ -102,7 +132,7 @@ Section 3 of the authors’ manuscript gives a countermodel in which materially 
 
 <a name="grilletti"></a>
 
-## 11. G. Grilletti and D. E. Quadrellaro
+## 16. G. Grilletti and D. E. Quadrellaro
 
 [Esakia Duals of Regular Heyting Algebras](https://doi.org/10.1007/s00012-023-00833-5)
 
@@ -110,7 +140,7 @@ Proposition 3.3 says that a regular proposition holds at a profile precisely whe
 
 <a name="hearne"></a>
 
-## 12. T. Hearne and C. Wagner
+## 17. T. Hearne and C. Wagner
 
 [Minimal Covers of Finite Sets](https://web.math.utk.edu/~cwagner/papers/minimal.pdf)
 
@@ -120,15 +150,21 @@ In §2, equation (1), Hearne and Wagner count minimal covers by assigning the po
 
 <a name="hockemeyer"></a>
 
-## 13. C. Hockemeyer
+## 18. C. Hockemeyer
 
 [Using the Basis of a Knowledge Space for Determining the Fringe of a Knowledge State](https://doi.org/10.1006/jmps.1997.1170)
 
 Theorem 1(i), p. 276, computes the *inner fringe* of a state from its basis. Applied to a whole block, deleting a site leaves an occupied region precisely when the basis members that avoid that site cover the rest of the block. Here the basis consists of the atom locations. The note asks the inverse question. Given the cut blocks and some of these deletion answers, when are the atom locations forced?
 
+<a name="horgan"></a>
+
+## 19. T. Horgan and M. Potrč
+
+Horgan and Potrč propose that the cosmos is the only concrete particular. It varies from place to place and through time while lacking proper parts. Their account also allows ordinary claims about bodies to be true by indirect correspondence. The note takes up the question raised by the first proposal. If one bearer can vary across its extent, which facts could oblige us to count a second thing? [Blobjectivism and Indirect Correspondence, pp. 249–254](https://drive.google.com/file/d/122qQ2T0PYmIs5oL1wLHKZFNlGajO6s33/view)
+
 <a name="jarvinen"></a>
 
-## 14. J. Järvinen and S. Radeleczki
+## 20. J. Järvinen and S. Radeleczki
 
 [Pseudo-Kleene Algebras Determined by Rough Sets](https://doi.org/10.1016/j.ijar.2023.108991)
 
@@ -138,7 +174,7 @@ Proposition 3.5 says that a region is exact for a reflexive relation precisely w
 
 <a name="johnstonePointless"></a>
 
-## 15. P. T. Johnstone
+## 21. P. T. Johnstone
 
 [The Point of Pointless Topology](https://doi.org/10.1090/S0273-0979-1983-15080-2)
 
@@ -146,9 +182,21 @@ Section 4, p. 47, explains why a closed localic diagonal gives a stronger axiom 
 
 [Article PDF](https://pages.jh.edu/rrynasi1/FoundationsOFMath/Literature/Frames%2BLocales/Johnstone1983ThePointOfPointlessTopology.pdf)
 
+<a name="kant1756"></a>
+
+## 22. I. Kant (1756)
+
+In propositions V–VII Kant considers a simple substance that fills a divisible space. In his diagram the diameter of the circle measures how far the monad keeps other monads apart. A line through the circle can divide the space over which this force acts while leaving just one source of the force. Kant’s diagram offers a historical parallel to the question that grew out of the author’s reading of Evans. The note asks what exact locations allow us to infer about the parts on either side. [Physical Monadology, proposition V](https://korpora.org/kant/aa01/480.html) · [Proposition VII and diagram](https://korpora.org/kant/aa01/481.html)
+
+<a name="kant1786"></a>
+
+## 23. I. Kant (1786)
+
+In Dynamics, proposition 4, Kant now argues that matter admits division without end into parts that are themselves matter. His proof appeals to repulsive force and to the mobility of the parts. In the second remark, p. 505, he identifies the premise that geometry alone would leave out. A reason is needed for saying that a material substance occupies each part of the space. The finite theorem asks what can be inferred when exact locations are specified at a given resolution. [Metaphysical Foundations of Natural Science, proposition 4](https://korpora.org/kant/aa04/503.html) · [Second remark](https://korpora.org/kant/aa04/505.html)
+
 <a name="landPost"></a>
 
-## 16. N. Land (@xenocosmography)
+## 24. N. Land (@xenocosmography)
 
 [Post on irreducible non-unity, 3 July 2025](https://x.com/xenocosmography/status/1940619118174261484)
 
@@ -156,9 +204,15 @@ Land asks, “Does ‘Three is the smallest unit of irreducible non-unity’ sou
 
 <a name="landTripod"></a>[Reign of the Tripod (2011)](https://oldnicksite.wordpress.com/2011/09/23/reign-of-the-tripod/) · <a name="landTriangles"></a>[Rough Triangles (2013)](https://legrandcontinent.eu/fr/wp-content/uploads/sites/2/2025/06/XENOSYSTEMS_FRAGMENTS-1.pdf#page=25)
 
+<a name="leibniz"></a>
+
+## 25. G. W. Leibniz
+
+Section 13 explains how a single substance can have many affections and relations while remaining simple. Section 3 denies extension to the monad. The note begins where the spatial case adds a difficulty. What has to be true of one extended thing before a difference between two of its places amounts to a difference between two of its parts? [The Monadology, §§1–3, 13, trans. R. Latta](https://en.wikisource.org/wiki/Monadology/Latta_translation)
+
 <a name="leonard"></a>
 
-## 17. M. Leonard
+## 26. M. Leonard
 
 [What Is Mereological Harmony?](https://doi.org/10.1007/s11229-015-0822-1)
 
@@ -168,7 +222,7 @@ Section 3.1 considers two extended simples whose locations partly coincide, with
 
 <a name="maclane"></a>
 
-## 18. S. Mac Lane and I. Moerdijk
+## 27. S. Mac Lane and I. Moerdijk
 
 [Sheaves in Geometry and Logic: A First Introduction to Topos Theory](https://doi.org/10.1007/978-1-4612-0927-0)
 
@@ -176,9 +230,21 @@ Chapter II develops sheaves on a topological space. Chapter IV, Proposition 7.6 
 
 [Book text](https://poisson.phc.dm.unipi.it/~ciuffreda/Libri/Sheaves_in_geometry_and_logic_a_first_introduction_to_topos_theory.pdf)
 
+<a name="markosian"></a>
+
+## 28. N. Markosian
+
+Section 3 asks what makes one physical object a part of another. On Markosian’s Subregion Theory of Parthood, one is a part of the other just when its occupied region is included in the other’s. The finite note derives this ordering among the objects in each inventory. A further question remains even with that ordering in hand. Which of the regions on the sheet have occupants at all? [A Spatial Approach to Mereology](https://doi.org/10.1093/acprof:oso/9780199593828.003.0005) · [Author’s text, §3](https://philpapers.org/archive/marasa-5.pdf#page=5)
+
+<a name="mcdaniel"></a>
+
+## 29. K. McDaniel
+
+McDaniel asks whether matter can have parts without end in a space made of points. In §IV he argues for that possibility and discusses regular open sets as a model of the parts of a gunky object. The refinement theorem begins with a prescribed finite record and constructs an atomless realization on a finer set of sites, keeping every exact-location answer on the old regions. [Gunky Objects in a Simple World, §§I and IV](https://www.krismcdaniel.com/wp-content/uploads/2019/01/GOSW.pdf)
+
 <a name="mcmorris"></a>
 
-## 19. F. R. McMorris and T. Zaslavsky
+## 30. F. R. McMorris and T. Zaslavsky
 
 [Bound Graphs of a Partially Ordered Set](https://people.math.binghamton.edu/zaslav/Tpapers/bdg.pdf)
 
@@ -188,7 +254,7 @@ The definition of the upper bound graph assigns an edge to two distinct elements
 
 <a name="minian"></a>
 
-## 20. E. G. Minian
+## 31. E. G. Minian
 
 [The Geometry of Relations](https://doi.org/10.1007/s11083-010-9146-4)
 
@@ -198,17 +264,17 @@ In the section on posets, finite spaces and nerves, Minian applies Dowker’s co
 
 <a name="mormann"></a>
 
-## 21. T. Mormann
+## 32. T. Mormann
 
 [Topological Aspects of Epistemology and Metaphysics](https://link.springer.com/chapter/10.1007/978-3-030-51821-9_7)
 
-Section 5, Proposition 5.7 and Theorem 5.11 of the published chapter, identifies the respective topological formulations of the identity of indiscernibles with T₀ and Hausdorff separation. The separately circulated manuscript uses different numbering. The note distinguishes this converse Leibnizian question from the use of indiscernibility of identicals in Evans.
+Mormann begins with two distinct points and asks what properties can distinguish them. With open sets as the admissible properties, a single distinguishing test gives the T₀ condition in Proposition 5.7. Requiring incompatible positive tests, one at each point, gives Hausdorff separation in Theorem 5.11. Bîsceanu reached the same separation condition independently by asking when the disagreement of two continuous readings must persist near every setting where they differ. The two routes meet at the classical closed-diagonal criterion. The proposition numbers above refer to the published chapter.
 
 [Related author manuscript](https://philarchive.org/archive/THOTAL-6)
 
 <a name="paasch"></a>
 
-## 22. JT Paasch
+## 33. JT Paasch
 
 [Topos Theory and Mereology](https://doi.org/10.3390/philosophies11040134)
 
@@ -216,7 +282,7 @@ Section 13, pp. 42–46, describes subobjects as generalized parts and orders th
 
 <a name="psIamblichus"></a>
 
-## 23. Pseudo-Iamblichus
+## 34. Pseudo-Iamblichus
 
 [*The Theology of Arithmetic*, trans. Robin Waterfield (Phanes Press, 1988), p. 52](https://tradition.st/wp-content/uploads/2025/02/Iamblichus-The-Theology-of-Arithmetic.pdf#page=36)
 
@@ -226,27 +292,27 @@ In the excerpt headed “From Nicomachus’ Theology”, the triad is likened to
 
 <a name="robertson"></a>
 
-## 24. N. Robertson and P. D. Seymour
+## 35. N. Robertson and P. D. Seymour
 
 [Graph Minors. X. Obstructions to Tree-Decomposition](https://doi.org/10.1016/0095-8956(91)90061-N)
 
-Section 3, p. 159, defines the connectivity of an edge subset in a fixed hypergraph by counting the vertices incident with edges on both sides. For a material part these are the sites it shares with its material complement. Proposition 5 fixes the cut record and a region admitting an occupant, and finds the least value across compatible inventories that realize the specified region as an exact location.
+Section 3, p. 159, defines the connectivity of an edge subset in a fixed hypergraph by counting the vertices incident with edges on both sides. For a material part these are the sites it shares with its material complement. The proposition on separation at a given part fixes the cut record and a region admitting an occupant, and finds the least value across compatible inventories that realize the specified region as an exact location.
 
 [Article text, p. 159](https://web.math.princeton.edu/~pds/papers/GM10/paper.pdf#page=7)
 
 <a name="spendlove"></a>
 
-## 25. K. Spendlove and R. Vandervorst
+## 36. K. Spendlove and R. Vandervorst
 
 [The Algebra of Semi-flows: A Tale of Two Topologies](https://arxiv.org/abs/2207.06971v2)
 
-Proposition 2.26 identifies the atoms of the regular-closed algebra with the closures of the maximal points. In a finite profile space each such closure is a facet. Ordinary set complement exchanges these regular-closed atoms with the coatoms of the regular-open algebra, giving the reverse formula of Theorem 3.
+Proposition 2.26 identifies the atoms of the regular-closed algebra with the closures of the maximal points. In a finite profile space each such closure is a facet. Ordinary set complement exchanges these regular-closed atoms with the coatoms of the regular-open algebra, giving the reverse formula in the theorem on the logical invariant.
 
 [Proposition 3.7 in the 2022 version](https://arxiv.org/pdf/2207.06971v1#page=16) · [Proposition 2.26 in the 2025 revision](https://arxiv.org/pdf/2207.06971v2#page=30)
 
 <a name="stacksHausdorff"></a>
 
-## 26. The Stacks Project Authors
+## 37. The Stacks Project Authors
 
 [The Stacks Project · Tag 08ZE](https://stacks.math.columbia.edu/tag/08ZE)
 
@@ -254,17 +320,29 @@ Topology, Lemma 5.3.1, Tag 08ZE. A space is Hausdorff if and only if its diagona
 
 <a name="steen"></a>
 
-## 27. L. A. Steen and J. A. Seebach, Jr.
+## 38. L. A. Steen and J. A. Seebach, Jr.
 
 [Counterexamples in Topology](https://doi.org/10.1007/978-1-4612-6290-9)
 
-The section “Separation Axioms” in the second edition gives the definitions behind the table. The numbered conventions for the stronger axioms are those stated in the note.
+The section “Separation Axioms” gives the tests used in the appendix. At T₂½ the authors require neighbourhoods with disjoint closures and call the property *completely Hausdorff*. The appendix uses *Urysohn* for this same disjoint-closure condition. Even these two closed neighbourhoods can leave points outside both.
 
 [Book text](https://web.math.ucsb.edu/~bigelow/books/counterexamples.pdf)
 
+<a name="trevisan"></a>
+
+## 39. L. Trevisan
+
+Theorems 6 and 7 give counting completeness for circuits and for 3-CNF satisfactions with a reduction preserving the number of solutions. The mixed-record construction here gives a separate bijection from satisfying assignments to inventories of a fixed rank. [Notes for Lecture 6](https://theory.stanford.edu/~trevisan/cs254-14/lecture06.pdf#page=2)
+
+<a name="vanInwagen"></a>
+
+## 40. P. van Inwagen
+
+Van Inwagen opens with the northern half of the Eiffel Tower. A line can pick out that half of the tower’s space. Does a material object already occupy just that region while the tower stands intact? The doctrine he argues against says that there is such an occupant at every *occupiable* subregion of a body’s location at the given time. The note treats the presence of that occupant as a question one may ask. [The Doctrine of Arbitrary Undetached Parts, p. 123](https://doi.org/10.1111/j.1468-0114.1981.tb00051.x)
+
 <a name="varzi1996"></a>
 
-## 28. A. C. Varzi
+## 41. A. C. Varzi
 
 [Parts, Wholes, and Part-Whole Relations: The Prospects of Mereotopology](https://www.columbia.edu/~av72/papers/Dke_1996.pdf)
 
@@ -272,7 +350,7 @@ Equation (48) defines a whole as self-connected when any two nonzero summands wh
 
 <a name="varzi"></a>
 
-## 29. A. C. Varzi
+## 42. A. C. Varzi
 
 [Spatial Reasoning and Ontology: Parts, Wholes, and Locations](https://www.columbia.edu/~av72/papers/Space_2007.pdf)
 
@@ -280,11 +358,41 @@ Section 3.3.2 describes top mirroring, the assumption that appropriate subregion
 
 <a name="wiseman"></a>
 
-## 30. G. Wiseman
+## 43. G. Wiseman
 
 [Number of Connected Minimal Covers of n Vertices](https://oeis.org/A293510)
 
-Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the opening table. Any two of the three one-site deletions distinguish these four covers. On three sites the surviving pair contains a part precisely when it is exactly occupied. On four sites the surviving region is a triple and these two tests can give different answers. Even all four deletion answers can leave the shared site undetermined. The note's parity argument recovers every four-site inventory from the pair and deletion answers together. Theorem 2 classifies the five-site records with all cuts withheld. The accompanying enumeration checks its proof on all 462 labelled inventories.
+Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the companion’s opening example. Any two of the three one-site deletions distinguish these four covers. On three sites the surviving pair contains a part precisely when it is exactly occupied. On four sites the surviving region is a triple and these two tests can give different answers. Even all four deletion answers can leave the shared site undetermined. The note's parity argument recovers every four-site inventory from the pair and deletion answers together. The theorem on recovery on five sites classifies the five-site records with all cuts withheld. The accompanying enumeration checks its proof on all 462 labelled inventories.
+
+<a name="dunham"></a>
+
+## 44. W. Dunham
+
+Dunham characterizes Levine’s T½ spaces by the condition used in the appendix. Each singleton is either open or closed. In the two-point Sierpiński space, one point is open and the other is closed. Neither singleton is clopen, so the two cannot be assigned different locally supported labels. [T½-Spaces, *Kyungpook Mathematical Journal* 17 (1977), 161–169, zbMATH Open record](https://zbmath.org/3594257)
+
+<a name="kemoto"></a>
+
+## 45. N. Kemoto
+
+Kemoto’s account of the higher separation axioms is a reference for the numbered conditions in the appendix. The material question there fixes a region and asks how many atoms its exact occupant and its complement can have. Its answer counts the clopen pieces available on each side. [Higher Separation Axioms, pp. 158–161](https://doi.org/10.1016/B978-044450355-8/50043-X)
+
+<a name="levine"></a>
+
+## 46. N. Levine
+
+Levine calls a set generalized closed when every open set that contains it also contains its closure. He introduces T½ for spaces in which every generalized closed set is closed. Dunham gives the equivalent test on singletons. [Generalized Closed Sets in Topology, *Rendiconti del Circolo Matematico di Palermo* 19 (1970), 89–96](https://link.springer.com/article/10.1007/BF02843888)
+
+<a name="mahoozi"></a>
+
+## 47. N. Mahoozi
+
+In §8.2, Proposition 8.5, the closure of a pole contains every point for which it is one of the nearest poles. The interior of that closure contains precisely the points for which it is the sole nearest pole. A case shared with a rival pole lies on the boundary. Proposition 8.12 identifies the regular-open algebra of the polar topology with the powerset of the poles. Mahoozi uses this structure to understand borderline classification. The material question in the note asks whether a region picked out by such tests has an exact occupant. [Philosophy of Vagueness: A Topological Perspective, pp. 177–182](https://hdl.handle.net/2445/192360)
+
+<a name="stacksComponents"></a>
+
+## 48. The Stacks Project Authors
+
+For any positive finite number *k*, a space with at least *k* connected components admits a partition into *k* nonempty clopens. One can split a disconnected piece until there are enough pieces. Remark 5.7.4 also shows why the connected component of a specified point can be smaller than the intersection of its clopen neighbourhoods. The appendix uses the finite partition fact on the two sides of a prescribed region to count private pieces for the atoms and a shared piece for their overlap. [Topology, §5.7, “Connected components”](https://stacks.math.columbia.edu/tag/004R) · [Proof of Lemma 5.7.7](https://stacks.math.columbia.edu/tag/07VB)
 
 In a related worked example, Järvinen and Radeleczki calculate the lower approximation of {a,b} in the fixed path a–b–c as {a}, which singles out b as the site in the pair related to c.
 

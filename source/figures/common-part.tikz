@@ -1,0 +1,27 @@
+% !TeX root = common-part.tex
+% The left register gives extents of fine atoms. The right register
+% gives membership of each atom in the two saturated occupants.
+\path[use as bounding box] (0,0) rectangle (384,122);
+\tikzset{register/.style={draw=black!32,line width=.42pt,dash pattern=on 1pt off 2pt},
+         divider/.style={draw=black!52,line width=.45pt}}
+\node[heading] at (128,115) {Sites of the atom};
+\node[heading] at (312,115) {Parts containing it};
+\foreach \x/\name in {63/a,129/b,195/c}{
+    \node[tag] at (\x,96) {\textit{\name}};
+    \draw[divider] (\x-21,89)--(\x+21,89);
+    \foreach \d/\j in {-15/0,0/1,15/2}{
+      \node[smalllabel] at (\x+\d,80) {\j};
+      \draw[register] (\x+\d,72)--(\x+\d,6);
+    }
+}
+\draw[divider] (247,98)--(247,2);
+\node[tag] at (284,83) {at \textit{ab}};
+\node[tag] at (342,83) {at \textit{bc}};
+\foreach \x in {284,342}{\draw[register] (\x,72)--(\x,6);}
+\foreach \y/\name in {66/{\textit{R}\textsubscript{\textit{ab}}},52/{\textit{R}\textsubscript{\textit{bc}}},38/{\textit{H}\textsubscript{\textit{a}}},24/{\textit{H}\textsubscript{\textit{b}}},10/{\textit{H}\textsubscript{\textit{c}}}}{
+  \node[tag,anchor=east] at (30,\y) {\name};
+}
+\foreach \x/\y in {48/66,78/66,114/66,144/66,114/52,144/52,180/52,210/52,63/38,78/38,129/24,144/24,195/10,210/10}
+  \node[maximum] at (\x,\y) {};
+\foreach \x/\y in {284/66,342/52,284/38,284/24,342/24,342/10}
+  \node[profile] at (\x,\y) {};

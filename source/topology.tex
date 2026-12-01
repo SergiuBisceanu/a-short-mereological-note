@@ -1,39 +1,16 @@
 % !TeX root = A_short_mereological_note.tex
-\section{What counts as a witness to difference}\label{sec:topology}
-I came to the diagonal by way of Evans. By the indiscernibility of identicals a difference of properties establishes inequality. Evans needs a further modal premise to conclude that the inequality is \emph{definite} \cite[p.~208]{evans}. Topologically we can ask when an observed difference persists nearby.
+\section{From two witnesses to a supported division}\label{sec:topology}
+On the three sites we could assign each place to its side of $ab\mid c$. Does separation of readings alone give such a division? Take the readings $f(x)=x$ on $[0,1]$. Distinct values have disjoint neighbourhoods. Give the left side everything below $\tfrac12$ and the right side the rest. What observation warrants the midpoint's label throughout a neighbourhood? Every neighbourhood reaches the left side. Giving the midpoint to the left leaves the same difficulty on the right.
 
-On Mormann's Leibnizian reading \cite[Prop.~5.7, Thm.~5.11]{mormann}, opens serve as positive tests. For distinct $x,y$ in a $T_0$ space some test distinguishes them. In a Hausdorff space they have disjoint open neighbourhoods, written $x\mathrel{\#_X}y$. For continuous readings $f,g:S\to X$, persistence of disagreement means
+Fix the conditions admitted as positive tests, including the always-true condition and finite conjunctions. A \emph{profile} lists the tests passed at a position. Their truth sets give a basis on the space $X$ of profiles, or on tuples for a relational test. A test grounds a label at $x$ if $x$ passes it and the same label applies wherever it passes. A side has local grounds at every one of its points precisely when it is open. If two exclusive labels exhaust the places, each side needs to be open. Each is then also closed, being the other's complement. These are the \emph{clopen} divisions. The usual interval has only the trivial ones.
+
+Let $\mathsf{X}$ hold at one position, $\mathsf{Y}$ at another, and both at a third. At the first position a report of $\mathsf{X}$ could equally have come from the third. The report of $\mathsf{Y}$ at the second has the same difficulty. Using only positive tests, a supported label at either position extends to the third. All three must receive the same label. Now admit absence as a test. Presence of $\mathsf{X}$ and absence of $\mathsf{Y}$ single out the first position. Its counterpart singles out the second, and the two positive tests together single out the third. In a finite profile space admitting the complement of every test makes every singleton open. For each other profile choose a distinguishing test, take the side passed at the given profile, and intersect these finitely many conditions. The resulting space is discrete, as universal \textup{(Stab)} requires at finite resolution.
+
+For a proposition with open truth set $U$, its negation $\neg U=\operatorname{int}(X\setminus U)$ holds wherever a neighbourhood warrants denial. At $0$ on the real line, for instance, neither membership in $(0,1)$ nor its negation holds. Yet $(0,1)$ is recovered by negating twice. Call $U$ \emph{stable} if $\neg\neg U=U$ and \emph{decidable} if $U\cup\neg U=X$. Here stability concerns one proposition. In \textup{(Stab)} we asked whether the disagreement of two readings persists.
+
+The \emph{logical (space)invariant} keeps the following inclusion of Boolean algebras up to isomorphism,
 \[
-                   f(s)\ne g(s)\ \Longrightarrow\ s\in\operatorname{int}_S\{t\in S:f(t)\ne g(t)\}. \tag{Stab}
+       \LoINV[X]=\bigl(\B_X\hookrightarrow\D_X\bigr),\qquad
+       \B_X=\Clop(X),\qquad \D_X=\RO(X)=\{U:U=\operatorname{int}\overline U\}.
 \]
-In modal notation this reads $f\ne g\Rightarrow\Box(f\ne g)$. Since the readings disagree on $(f,g)^{-1}(X^2\setminus\Delta_X)$, an open complement of the diagonal suffices. The projections of $X^2$ give the converse. Thus (Stab) for all $S,f,g$ is exactly the classical Hausdorff criterion \cite{stacksHausdorff}.
-
-Two disjoint opens covering $X$ give \emph{clopen} sides, whose occupancy is a further question. The two wholes in Figure~\ref{fig:wholes} have the same space and diagonal, yet only the compound has a part at $ab$. Casati and Varzi's \emph{Arbitrary Partition} would require an exact occupant for every pervaded subregion \cite[\S4.1, (P.10)]{calosi}.
-
-\plate[.82]{diagonal-witness}{For $s\in J=(1/8,3/8)$, $(s,1-s)$ stays off the diagonal in $U\times V=J\times(1-J)$. In the incidence space (Section~\ref{sec:incidence}), even the least neighbourhood of $(P,T)$ (open circle) contains $(b,b)$.}{fig:diagonal}
-
-Paasch reads subobjects as generalized parts \cite[\S13]{paasch}. In $\Sh(X)$ the subobjects of $1$ are the opens \cite{maclane}, with $\neg U=\operatorname{int}(X\setminus U)$. An open $U$ is \emph{decidable} if $U\cup\neg U=X$ and \emph{stable} if $\neg\neg U=U$.
-
-\begin{samepage}The \emph{logical (space)invariant} is the Boolean inclusion, up to isomorphism,
-\[
- \LoINV[X]:=\bigl(\B_X\hookrightarrow\D_X\bigr),\qquad
- \B_X=\Clop(X),\quad \D_X=\RO(X)=\{U:U=\operatorname{int}\overline U\}.
-\]
-\end{samepage}
-The join in $\D_X$ is $\neg\neg(U\cup V)$. In global sections this inclusion reads $\Gamma(1+1)\hookrightarrow\Gamma(\Omega_{\neg\neg})$, where $\Omega_{\neg\neg}$ classifies stable propositions. In the product locale, rectangles $u\times v$ with $u\wedge v=0$ generate the diagonal's exterior. The space of points can be Hausdorff while the localic diagonal fails to be closed \cite[\S4]{johnstonePointless}.
-
-\smallskip\noindent\begin{minipage}{\linewidth}\small
-\renewcommand{\arraystretch}{1.17}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Condition & Available witnesses & Consequence for cuts\\
-\midrule
-$T_0$ & Some open distinguishes each distinct pair. & Its complement can fail to be open.\\
-$T_1$ & Each has an open missing the other. & Finite spaces are discrete.\\
-Hausdorff ($T_2$) & Distinct points have disjoint open witnesses. & The two witnesses can leave sites uncovered.\\
-$T_{2\frac12}$ through $T_6$ & Successively stronger separation conditions. & $[0,1]$ has only trivial clopens.\\
-Totally separated & A clopen distinguishes each pair. & Each pair can be assigned opposite sides.\\
-\bottomrule
-\end{tabularx}
-\captionof{table}{Separation and eligible cuts, with Hausdorff conventions from $T_3$ on \cite{steen}.}
-\end{minipage}\par\medskip
+A stable proposition can leave a place undecided. The inclusion singles out those that give a supported verdict everywhere. Joins in $\D_X$ take the interior of the closure of a union. In $\Sh(X)$ the subobjects of the terminal sheaf correspond to opens. The subobject belonging to $U$ has a section over $V$ exactly when $V\subseteq U$ \cite{maclane}. Paasch considers subobjects as generalized parts \cite[\S13]{paasch}. Casati and Varzi's \emph{Arbitrary Partition} would require a part exactly occupying every pervaded subregion \cite[\S4.1, (P.10)]{calosi}. Already the $ab$ side in the simple shows what that principle would add. The \hyperref[app:separation]{appendix} compares the topological conditions on the places themselves.

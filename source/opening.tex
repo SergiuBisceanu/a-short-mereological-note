@@ -1,29 +1,5 @@
 % !TeX root = A_short_mereological_note.tex
-What can all the cuts of a whole tell us about one of its parts? A \emph{cut} divides the region of the whole in two and succeeds when each nonempty side is the exact location of a part. On three sites $a,b,c$, all three nontrivial cuts can fail even though some part fills $\{a,b\}$ exactly.
+\section*{How the question arose}
+What can all the cuts of a whole tell us about one of its parts? I came to this question by way of Evans. In his argument about vague identity, a difference of properties establishes that there are two things. Suppose instead that the world has property $\mathsf{X}$ here and property $\mathsf{Y}$ there, with each absent where the other is present. Could one extended bearer answer for both readings? Assign $\mathsf{X}$ to one thing and $\mathsf{Y}$ to another and we have counted two bearers before giving a reason for the second. Horgan and Potr\v{c} allow the whole concrete world to be such a bearer \cite[pp.~249--254]{horgan}. Leibniz himself allowed a simple substance many affections, though his monads were unextended \cite[\S\S3, 13]{leibniz}.
 
-On the left in Figure~\ref{fig:wholes} an indivisible whole (a \emph{simple}) fills all three sites, as in Varzi's discussion of extended simples \cite[\S3.3.2]{varzi}. The whole on the right has two indivisible parts (its \emph{atoms}), $P$ at $\{a,b\}$ and $T$ at $\{b,c\}$. They share $b$ without sharing a part, the kind of interpenetration Leonard describes \cite[\S3.1]{leonard}.
-\plate{exact-locations}{Each row gives the full location of one atom. In the compound the two rows meet at $b$.}{fig:wholes}
-For the cut $\{a,b\}\mid\{c\}$, neither side has an occupant in the simple. In the compound $P$ fills the pair, and the cut fails solely because nothing fills $\{c\}$.
-
-The parts are the nonzero elements of a finite Boolean algebra, with distinct exact locations and fusion given by union. As the whole fills the space, omitting any atom must leave at least one site uncovered. That gives each atom a \emph{private site}, one it alone occupies.
-
-If some part fills $\{a,b\}$, there must be at least two atoms. Three would need a private site apiece, in which case every cut would succeed. There are therefore exactly two atoms, one filling the pair and the other reaching $c$. For the cut to fail, this second atom must meet the pair while leaving the first atom a private site.
-
-\smallskip\noindent\llap{\BourbakiBend\hspace{.65em}}\textbf{The cuts leave open whether anything fills the pair. If something does, it is indivisible and shares exactly one of its two sites with the other atom.}\par\smallskip
-Wiseman lists the four connected minimal covers of three named sites \cite{wiseman}. Two questions about exact location distinguish them, as the table shows.
-\begin{center}\small
-\renewcommand{\arraystretch}{1.16}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-& \multicolumn{2}{c}{Does a part occupy exactly $\{b,c\}$?}\\
-\cmidrule(lr){2-3}
-Exactly $\{a,b\}$? & No & Yes\\
-\midrule
-No & Simple & Two atoms meet at $c$\\
-Yes & Two atoms meet at $a$ & Two atoms meet at $b$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Since two atoms on two sites need a private site apiece, three is the first size at which they can meet and a compound can agree with a simple on every cut.\footnote{The British philosopher Nick Land asked, ``Does `Three is the smallest unit of irreducible non-unity' sound right to people?'' See Land's \href{https://x.com/xenocosmography/status/1940619118174261484}{post on X, 3 July 2025} \cite{landPost}. In \href{https://tradition.st/wp-content/uploads/2025/02/Iamblichus-The-Theology-of-Arithmetic.pdf\#page=36}{Nicomachus' account} the triad is likened to an ``unyielding'' person (\href{https://assets.acuity.institute/library/assets/5b5a4ae080b47deb9c8e1efcc67adda1ae247a424a5029ecceadfdba1c5f8031.pdf\#page=37}{{\fontencoding{LGR}\fontfamily{cmr}\selectfont >ateir'hc}}) because three units cannot be divided into two equal groups \cite[p.~52 and n.~7]{psIamblichus}.}
-
-On three sites deleting one site leaves a pair, on four a triple. If the atoms fill $ab$ and $bcd$ (writing $ab$ for $\{a,b\}$), the triple $abd$ contains the first atom although no part fills it.
+I called the premise I added \textup{(Stab)}. It asks an observed inequality to persist under a small change in the comparison. This led me to the Hausdorff condition. Only afterwards did I find Mormann's Leibnizian route to it. What remained for mereology was the step from two distinguishable places to a part filling one of them. Three places suffice to see the difficulty.

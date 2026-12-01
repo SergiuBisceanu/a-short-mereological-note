@@ -1,0 +1,25 @@
+% !TeX root = A_short_mereological_note.tex
+\section{One occupied side on any number of sites}\label{sec:oneside}
+Circle two sites again and allow as many places as you like outside. Could the occupant of the pair now have two atoms? The remainder must still reach inside or the cut would succeed. This spends one of the two sites. Each atom inside needs somewhere private, however large the world outside has become. The same argument settles the question for a circle of any size once we know where the remainder reaches it.
+
+\begin{samepage}
+\principalresult
+\begin{theorem}[One occupied side on $n$ sites]\label{th:oneside}
+Suppose every nontrivial cut fails on $n\ge3$ sites. Let $p$ fill a proper nonempty region $U$ of $d$ sites. Its material complement $p^*$ fills $(X\setminus U)\cup S$ for some nonempty proper subset $S$ of $U$. Every such $S$ occurs. For fixed $S$, the possible atom counts $i$ in $p$ and $j$ in $p^*$ are exactly
+\[
+              1\le i\le d-|S|,\qquad 1\le j\le n-d ,
+\]
+with every pair of counts attainable. All compatible inventories are obtained by taking an inventory on each of $U\setminus S$ and $X\setminus U$, extending at least one atom of each inventory through each site of $S$, and keeping the extensions that join all sites into one block.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+\begin{samepage}
+The two material sides fill $X$ together. They must meet inside $U$, since otherwise the cut would succeed. Erase the sites they share. No private site is lost. Each atom inside the circle keeps one of the $d-|S|$ sites left there, and each atom of the remainder keeps one of the $n-d$ outside. This proves both bounds and shows why $S$ cannot fill $U$. Erasing $S$ leaves the two indicated inventories. Recording which atom rows met each erased site puts the original inventory back uniquely. Conversely, an extension retains all private sites and its only shared sites between the two sides are those of $S$. One block is exactly the condition that all nontrivial cuts fail.\par\end{samepage}
+
+For sharpness, partition $U\setminus S$ into $i$ nonempty groups and $X\setminus U$ into $j$. Add all of $S$ to each group. They are the locations of $i+j$ atoms. Each group remains private, and every atom meets every other on $S$.
+\end{proof}
+\plate[.76]{occupied-side}{The part fills $abcd$ and its remainder fills $cdef$. Cover the shaded columns $c,d$. The four atoms keep their private sites $a,b,e,f$. Uncover them to see where the two sides meet.}{fig:occupied-side}
+
+Figure~\ref{fig:occupied-side} attains both bounds with two atoms inside and two outside. The private places do the counting. The shared places say how the pieces hold together. For a pair $ab$, if the remainder reaches $b$ it fills exactly $X\setminus\{a\}$ and can have any count from one to $n-2$. On three sites it too must be an atom.
+
+The inference depends on what makes an inventory faithful to its parts. If distinct parts may occupy exactly the same region, replace the atom at $ab$ by two coincident atoms there. Their fusion still fills $ab$, and every cut has its former answer. This time the occupant divides. The \hyperref[app:separation]{appendix} asks how far the inference goes when a named place can itself contain infinitely many points.

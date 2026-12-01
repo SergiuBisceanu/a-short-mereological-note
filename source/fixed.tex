@@ -1,0 +1,25 @@
+% !TeX root = Finite_reconstruction.tex
+\section{Which regions must be tested}
+On four sites in one block, suppose we know the answer at every pair and triple except $ab$ and $cd$. Those two blanks can be filled from the rest of the record. Change the blanks to $ab$ and $ac$ and this ceases to be true. One inventory has atoms $bcd,ab$, another has atoms $bcd,ac$. Both fill $bcd$ and the whole. The only other thing either inventory fills is the very pair we failed to ask about.
+
+Fix a list of exact-location questions before receiving any answers. In a block $C$ call a region $U$ \emph{eligible} if $U\subsetneq C$ and $|U|\ge2$. The full block is always occupied. In a block of at least two sites a singleton cannot be occupied, since its atom would have to meet another atom there and would lose its private site. Say the list tests $U$ \emph{locally} if it asks about $U$ with any number of other whole blocks adjoined. Such a question reads the local answer exactly.
+
+\principalresult
+\begin{theorem}[Which questions suffice]\label{th:fixed}
+For any known cut partition, a list of exact-location questions distinguishes every compatible inventory if and only if, in each block, the eligible regions left locally untested are pairwise disjoint. On a single block of $n\ge3$ sites the least possible number of questions is
+\[
+                 2^n-n-2-\lfloor n/2\rfloor .
+\]
+The minima add over blocks. Blocks of one or two sites cost no questions.
+\end{theorem}
+\begin{proof}
+If untested $U,V$ share $a\in C$, put $B=C\setminus\{a\}$. The atoms $B,U$ cover $C$, overlap, and each has a private site. The same holds for $B,V$. The resulting inventories differ locally at just $U,V$. Give each other block a single atom. Every question that splits any of those blocks then answers no in both inventories. This proves necessity even for lists that contain questions splitting several blocks at once.
+
+For sufficiency work in one block. Suppose inventories $F,G$ agree on every test and differ at $U$, occupied in $F$. Every other proper region meeting $U$ has the same answer in both inventories, since two differences would have to be disjoint. If $U$ were compound in $F$, each of its constituent atoms would be a proper occupied subregion common to both inventories. Their union would occupy $U$ in $G$. Hence $U$ is an atom in $F$.
+
+Some other $F$-atom $T$ meets $U$, by connectedness. Both $T$ and $W=U\cup T$ are common occupied regions, allowing $W=C$. Let $x$ be private to $U$ in $F$. Among the $G$-atoms making up $W$ choose one, $A$, covering $x$. Its location meets $U$ and differs from $U$, since $G$ has no occupant there. Thus $A$ is occupied in $F$. There it lies inside the fusion of the two atoms $T,U$ and contains $x$. Its only possibilities are $U$ and $W$. This makes $A=W$. But in $G$ the atom $A$ would have the proper nonzero part at $T$. The contradiction proves sufficiency.
+
+There are $2^n-n-2$ eligible regions. At most $\lfloor n/2\rfloor$ of them can be pairwise disjoint, and that many disjoint pairs exist. A question that serves as a local test of an eligible region in one block cannot serve a second block in that capacity. This gives the stated minimum and its additivity.
+\end{proof}
+
+If questions are selected by size alone, a local size $k$ is tested exactly when $k$ plus the sizes of some other whole blocks is among the queried sizes. For $2\le k<|C|$ an omitted layer contains two intersecting $k$-sets. Thus every such size must be reached, recovering the size criterion. Pairs and single-site deletions guarantee recovery exactly when each block has at most four sites. With the cuts withheld, testing all sizes from $2$ through $|X|-1$ still suffices by the parity argument in passage~\ref{sec:small}, and the two-atom construction makes each size necessary for a uniform guarantee when $|X|\ge3$.

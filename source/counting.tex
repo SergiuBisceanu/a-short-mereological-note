@@ -1,0 +1,82 @@
+% !TeX root = Finite_reconstruction.tex
+\section{The count for an arbitrary record}\label{sec:count}
+A record may determine the number of atoms in a part and still leave a great many ways of placing them. Start with one occupied pair in a connected whole. One end of the pair is shared. Erasing it leaves the other atom traces on the remaining $n-2$ sites. Each block of those traces must send at least one atom back to the shared end.
+
+How many other atoms reach the shared end of the pair? If there are $q=n-2$ other atoms, their traces use all $n-2$ remaining sites privately. Each trace stands alone, so every one must reach the shared end. For $1\le q<n-2$ exactly $1,2,\ldots,q$ of them can reach it. Indeed the remaining sites admit a connected trace inventory with $q$ atoms. For $q=1$ take the whole trace as an atom. For $q\ge2$ keep one site to join all $q$ and divide the rest among them. Any nonempty selection can now extend to the shared end.
+
+There is a second sense in which three comes first. A connected whole with $r\ge2$ atoms needs at least $r+1$ sites. Each atom keeps one private site and some site must be shared. At equality the one remaining site must join every atom, so the whole consists of $r$ pairs with a common end. Every $n\ge r+1$ is possible by adjoining further private sites to one atom. The familiar three-site compound is the case $r=2$ of this extremal description.
+
+For a fixed occupied pair $ab$, the numbers of compatible connected inventories show how fast the part one did not mark can vary. The two orientations of $ab$ are counted separately.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Sites &\multicolumn{5}{c}{Atoms in the material complement of $ab$}&All\\
+\cmidrule(lr){2-6}
+ &1&2&3&4&5&\\\midrule
+3&2&&&&&2\\
+4&2&2&&&&4\\
+5&2&24&2&&&28\\
+6&2&122&140&2&&266\\
+7&2&480&3,010&630&2&4,124\\\bottomrule
+\end{tabular}
+\end{center}
+On seven sites these $4{,}124$ inventories all agree that $ab$ is an atom. The last column counts different ways the whole can be put together. It measures the uncertainty left about the inventory after the nature of the marked part is settled.
+
+For one occupied $d$-set in a connected whole the construction of Proposition~\ref{th:oneside} gives a count in every size. Use $x$ for sites inside $U$ and $y$ for sites outside. Use $u,v$ for the atom counts on the two material sides, and $h$ for shared sites. In formal power series put
+\[
+ A_r(x)=\frac{(e^x-1)^r}{r!}\exp\bigl((2^r-r-1)x\bigr),\qquad
+ W=\sum_{r,q\ge0} u^r v^q A_r(x)A_q(y)
+                          \exp\bigl(xh(2^r-1)(2^q-1)\bigr).
+\]
+Then for fixed named $X,U$ the number of connected inventories with counts $r,q$ and overlap of size $t$ is
+\[
+       d!(n-d)!\,[x^dy^{n-d}u^rv^qh^t]\log W.
+\]
+Here $[\,\cdot\,]$ takes the coefficient of the indicated monomial. To see the formula, first distinguish the atoms on each side. Each atom needs a nonempty labelled set of private sites. Each further site on one side alone has $2^r-r-1$ or $2^q-q-1$ choices of two or more incident atoms. A shared site belongs to $U$ and chooses a nonempty family on each side. Dividing by $r!q!$ forgets the temporary atom names. These choices count arbitrary covers in $W$, including the empty cover. Every cover decomposes uniquely into an unordered set of connected components, and their site, atom and overlap counts add. The labelled exponential formula therefore gives $\log W$ for a single component. The factor $d!(n-d)!$ restores the site labels.
+
+For the pair table there is a shorter extraction. Write $A(x,z)=\sum_{r\ge0}z^rA_r(x)$. The polynomial by \emph{total} atom count for a fixed occupied pair in a connected $n$-site whole is
+\[
+       2z(n-2)!\,[x^{n-2}]\,\frac{A(x,2z)}{A(x,z)},\qquad n\ge3 .
+\]
+A trace component with $j$ atoms has $2^j-1$ choices of which atoms to extend to the shared endpoint. Its connected series thus changes from $\log A(x,z)$ to $\log A(x,2z)-\log A(x,z)$. Taking an unordered set of those components, choosing the endpoint, and adjoining the pair gives the formula.
+
+For a list of reports we count differently. In the inventory $abc,abd,abe$ the private sites are $c,d,e$. Each of these names one atom. The rest of the description says which atoms reach $a$ and which reach $b$. Here all three reach both. When an atom has several private sites, use that whole group to name it. This gives each inventory a single description whatever names we might otherwise have given its atoms.
+
+Write $\mathcal Y$ for the regions reported occupied, $\mathcal N$ for those reported unoccupied and $\cuts$ for the partition recovered from the cuts. For a list $Q$ of positive regions keep the site signatures of Theorem~\ref{th:profiles}, with one index for each member of $Q$. For a subset $S$ of the sites define a polynomial $H_Q(S)$ as follows. Put $H_Q(\varnothing)=1$. On a nonempty $S$, choose a nonempty set $P\subseteq S$ and a partition $\pi$ of $P$ into nonempty groups. All sites in a group $B$ must have the same signature $T_B$. For $x\in S\setminus P$ put
+\[
+ w_\pi(x)=\#\bigl\{J\subseteq\pi:\ |J|\ge2,\ \textstyle\bigcup_{B\in J}T_B=s(x)\bigr\}.
+\]
+Sum $z^{|\pi|}\prod_{x\in S\setminus P}w_\pi(x)$ over these choices of $P,\pi$ to obtain $H_Q(S)$. Next fix any $v\in S$ and calculate in order of increasing $|S|$
+\[
+ K_Q(S)=H_Q(S)-
+      \sum_{\{v\}\subseteq T\subsetneq S}K_Q(T)H_Q(S\setminus T).
+\]
+
+\begin{theorem}[All finite records]\label{th:signed}
+The coefficient of $z^j$ in
+\[
+ F(\mathcal Y,\mathcal N;z)=
+  \sum_{J\subseteq\mathcal N}(-1)^{|J|}
+        \prod_{C\in\cuts}K_{\mathcal Y\cup J}(C)
+\]
+is the number of inventories with precisely $j$ atoms that give every recorded answer. The record is realizable iff $F(1)>0$ and identifies the entire inventory iff $F(1)=1$. For a realizable record set $f=F(\mathcal Y,\mathcal N;1)$ and $g=F(\mathcal Y\cup\{U\},\mathcal N;1)$. For nonempty $U$, a part there is impossible if $g=0$, forced if $g=f$, and possible with an alternative if $0<g<f$.
+\end{theorem}
+\begin{proof}
+In a cover take $P$ to be \emph{all} its private sites. Group them by the atom they belong to. This names each atom exactly once, by a nonempty group of actual sites. A remaining site belongs to at least two of these atoms. The possible choices are precisely those counted by $w_\pi(x)$. They are independent from site to site. Conversely they construct an inventory in which the union of all atoms whose type contains $i$ has exactly the sites with $i$ in their signature. This gives a bijection and proves the formula for $H_Q$. It refines the private-site count of Hearne and Wagner \cite[\S2]{hearne} by keeping the reports.
+
+In a disconnected cover there is a unique component $T$ containing $v$. Its connected inventory and the unrestricted inventory on the rest reconstruct the cover by disjoint union. Subtraction therefore counts the connected choices in $K_Q(S)$. Multiplication chooses one connected inventory for each prescribed block. Inclusion--exclusion removes every inventory in which a forbidden region is occupied. Adjoining $U$ as a positive report counts exactly the survivors with an occupant there.
+\end{proof}
+
+For $abc,abd$ on the five-site block the polynomial is $3z^3+2z^4$. Forbidding $ab$ leaves $3z^3$. Of those three inventories exactly one fills $abe$. If some disjoint cuts themselves are unasked, sum the polynomial over all partitions for which every reported successful side is a union of blocks and every reported failure splits a block. Each inventory enters once, under its own partition. The calculation is finite and can be large. Theorem~\ref{th:profiles} needs only the signatures when all the reports are positive.
+
+With positive reports alone we could read feasibility from a graph of site signatures. A denial can rule out one combination of choices while leaving each choice possible on its own. Enough such denials can encode an entire Boolean formula. To see it, lay out $m$ disjoint pairs, with one spare site $z$. Require each pair to be occupied and the whole to be one block. There is exactly one free choice at each pair, namely which end a further atom reaches.
+
+\begin{theorem}[Complexity of mixed records]\label{th:hard}
+With named sites and explicitly listed observations, deciding whether a mixed record is consistent is $\mathrm{NP}$-complete. Counting its compatible inventories is $\#\mathrm{P}$-complete under parsimonious reductions. This holds on a single known block with disjoint positive pairs and with every forbidden region missing at most three sites. All the surviving inventories in the reduction have the same number of atoms.
+\end{theorem}
+\begin{proof}
+For $m\ge2$ write $P_i=\{a_i,b_i\}$ for the positive pairs. Their signatures are the $m$ singleton indices, each repeated twice, and the empty signature at $z$. Theorem~\ref{th:profiles} gives exactly one atom of each type. The atom belonging to report $i$ must be $P_i$ itself. The remaining atom $A$ covers $z$ and must meet each $P_i$ to connect it. It must leave the other end private to $P_i$. Thus the choice of one end in each pair gives a bijection with the $2^m$ truth assignments of $m$ variables.
+
+For a clause of at most three literals on distinct variables, form a region containing $z$, both ends of each absent variable, and just the falsifying end of each variable in the clause. Its occupant would have to contain $A$, since it covers $z$. It can include the full pairs of absent variables and none of the clause pairs. Hence the region is occupied exactly when the assignment falsifies the clause. Forbid this region for each clause. Discard tautological clauses and repeated literals first. The resulting inventories count satisfying assignments one for one, establishing hardness by counting 3-CNF satisfactions \cite[Thms.~6--7]{trevisan}.
+
+A certificate lists the atom locations in strictly increasing bit-mask order on the named sites, with at most one atom per site by the private-site bound. Check coverage, private sites and connected components directly. A region is occupied exactly when the union of the listed atoms wholly contained in it is that region. All checks take polynomial time in the input and certificate sizes, and the canonical order gives one certificate per inventory.
+\end{proof}

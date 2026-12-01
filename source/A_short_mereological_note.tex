@@ -1,65 +1,33 @@
-% !TeX program = pdflatex
-\documentclass[10pt,reqno]{amsart}
-\usepackage[LGR,T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
-\usepackage[a4paper,hmargin=19.5mm,vmargin=14mm]{geometry}
-\usepackage{graphicx,booktabs,tabularx,array}
-\makeatletter
-\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
-\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
-\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
-\newcommand{\captionof}[1]{\def\@captype{#1}\caption}
-\makeatother
-\usepackage[hidelinks]{hyperref}
-\urlstyle{same}
-\hypersetup{
-  pdftitle={A short mereological note},
-  pdfauthor={Sergiu Alexandru B\^{\i}sceanu},
-  pdfsubject={Exact location, cuts, and the reconstruction of parts in finite mereology}}
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
-\newcommand{\B}{\mathrm B}
-\newcommand{\D}{\mathrm D}
-\newcommand{\CoINV}{\operatorname{CoINV}}
-\newcommand{\LoINV}{\operatorname{LoINV}}
-\newcommand{\Pow}{\mathcal P}
-\newcommand{\Sh}{\operatorname{Sh}}
-\newcommand{\Sub}{\operatorname{Sub}}
-\newcommand{\Set}{\mathbf{Set}}
-\newcommand{\Clop}{\operatorname{Clop}}
-\newcommand{\RO}{\operatorname{RO}}
-\newcommand{\fac}{\mathcal F}
-\newcommand{\extent}{E}
-\newcommand{\plate}[4][.83]{%
-  \par\smallskip\noindent\begin{minipage}{\linewidth}
-    \centering\includegraphics[width=#1\linewidth]{figures/#2.pdf}%
-    \captionof{figure}{#3}\label{#4}%
-  \end{minipage}\par\smallskip}
-\linespread{.975}
-\setlength{\emergencystretch}{1.5em}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
-\renewcommand{\bibliofont}{\normalfont\fontsize{9.5pt}{10.9pt}\selectfont}
+% !TeX program = xelatex
+\input{preamble}
 \title{A short mereological note}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \input{folio-style.tex}
-\geometry{left=.95in,right=.95in,top=.90in,bottom=.83in}
+\geometry{left=.87in,right=.87in,top=.76in,bottom=.70in}
+\linespread{1.00}
+\hypersetup{pdftitle={A short mereological note},
+  pdfauthor={Sergiu Alexandru B\^{\i}sceanu},
+  pdfsubject={From Evans and stable inequality to the Hausdorff condition, supported divisions, and material parts}}
+\def\mainrefkeys{bittner,calosi,cameron,chen,dempster,dowker,dunham,evans,grilletti,hearne,hockemeyer,horgan,jarvinen,kemoto,landPost,leibniz,leonard,levine,maclane,mahoozi,mcmorris,minian,mormann,paasch,psIamblichus,robertson,spendlove,stacksComponents,stacksHausdorff,steen,varzi,varzi1996,wiseman}
 \begin{document}
-\begin{abstract}
-\input{abstract}
-\end{abstract}
+\begin{abstract}\input{abstract}\end{abstract}
 \maketitle
 \pagestyle{folio}
 \raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
+\widowpenalty=10000 \clubpenalty=10000
 \input{opening}
-\input{inverse}
+\input{material-example}
+\input{stability}
 \input{topology}
 \input{facets}
 \input{occupants}
-\input{recovery}
+\input{inverse}
+\input{oneside}
+\input{tested-regions}
+\input{material-conclusion}
+\input{closing}
 \input{references}
+\clearpage
+\input{separation-appendix}
 \end{document}

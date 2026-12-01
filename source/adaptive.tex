@@ -1,0 +1,43 @@
+% !TeX root = Finite_reconstruction.tex
+\section{The cost of choosing the next question}
+The first answer can make a whole page of questions unnecessary. If deleting $a$ leaves a part, for instance, then $a$ is the only private site of an atom. If just two atoms make up the whole, we have already located the other one. On four sites, suppose we are even told that there are two atoms and that one fills $bcd$. The other could fill $ab,ac,ad,abc,abd$ or $acd$. If we ask about $abc$ and the answer is no, both $ab$ and $ac$ remain possible. A part can lie inside the triple without filling it. In this example five questions can still be necessary after the first atom has been given to us.
+
+\begin{theorem}[Adaptive exact-location tests]\label{th:adaptive}
+On a known connected block of $n\ge3$ named sites, the minimum worst-case number of deterministic yes-or-no exact-location questions required to identify the inventory is
+\[
+                            D(n)=2^{n-1}-2 .
+\]
+One or two sites require no tests. The same worst-case lower bound already holds when the whole is promised to have at most two atoms.
+\end{theorem}
+\begin{proof}[Lower bound]
+Discard constant questions. For the first proper question $V$, choose $a$ outside $V$. Consider the inventories with one atom at $B=X\setminus\{a\}$ and the other at a proper nonsingleton $U$ through $a$. There are $2^{n-1}-2$ choices for $U$. Both atoms have a private site and they meet. The first question has the same answer for all these inventories, since $V$ can only be $B$ or a region none of them fills. Each later informative question tests one candidate $U$. In the worst case all but one candidate must be tried.
+\end{proof}
+
+For the upper bound we first locate the private sites of the atoms. The full set of private sites of one atom will be called its \emph{private group}. If we omit just that atom, its private group is exactly what disappears from the location of the whole. If we omit several atoms, at least their private groups disappear. Thus the minimal nonempty omissions that leave an occupied region are precisely the private groups. Once these groups are known, an occupied region containing exactly one group's private sites can only be the atom owning that group. The proof in passage~\ref{sec:budget} counts the questions used by these two searches. It also covers inventories with many atoms.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Sites in one block &3&4&5&6&7\\ \midrule
+Compatible inventories &4&23&241&3,732&83,987\\
+Tests fixed in advance &2&8&23&53&116\\
+Tests chosen from earlier answers &2&6&14&30&62\\\bottomrule
+\end{tabular}
+\end{center}
+The inventory counts are Wiseman's \cite{wiseman}. Independent decision trees attain the last row and distinguish every labelled inventory through seven sites. With only two atoms, possible compound inventories can also be viewed as the edges of a graph on candidate locations. A query asks whether a named vertex is an endpoint, the graph-search model of Aigner and Triesch \cite{aigner}. Angluin and Chen \cite{angluin} ask whether a set contains an edge of a hidden hypergraph. A containing region can return no to the exact-location question used here.
+
+\input{budget}
+\section{When questions can cross blocks}
+Now put two known blocks side by side. A question naming a region in each returns yes only if both local answers are yes. A single no leaves open which side failed. Write $D(n_1,\ldots,n_r)$ for the optimal adaptive depth when we may ask any such joint question and all the block sizes are at least three. Working block by block gives an upper bound. In the language of product concept classes each whole block supplies a known positive example \cite{caulfield}. The following conjecture asks whether the joint questions can improve it.
+
+\begin{conjecture}[Adaptive reconstruction across cut blocks]\label{conj:direct}
+For every $r\ge1$ and $n_1,\ldots,n_r\ge3$,
+\[
+         D(n_1,\ldots,n_r)=\sum_{j=1}^r (2^{n_j-1}-2).
+\]
+\end{conjecture}
+
+The possible gain is at most $r-1$ tests. Indeed, at the first probe choose in each block a two-atom family as in the lower-bound proof on which the local answer is constant. A trivial local trace is already constant. The whole Cartesian product survives the first answer. In each remaining block family an informative trace can single out just one candidate. If the joint test includes such a trace in a factor with at least two candidates left, answer no and remove that candidate in that factor alone. The Cartesian product of the remaining candidates survives. In all other cases the answer is constant on the current product. At least $\sum_j(D(n_j)-1)$ further questions are needed. For two blocks this leaves just one question between the two bounds.
+
+In fact adjoining a three-site block to \emph{any} collection costs exactly two extra questions. At the first informative trace on that block, answer no. Each pair is filled in exactly two of its four inventories, so this preserves two possibilities and all possibilities elsewhere. At the next trace distinguishing these two, answer no again and retain one. At every other step its local answer is constant on the surviving possibilities, so a question either gives a constant or reduces to a question on the other blocks. Two questions have been spent on this block alone. The reverse bound follows by testing separately. Exhaustive minimax search also gives $D(4,4)=12$. The conjecture concerns exact worst-case identification with freely chosen joint questions. Theorem~\ref{th:fixed} already proves additivity when the questions are chosen in advance.
+
+For a single block the question count is exact, whether an inventory has two atoms or many. For a collection of blocks the fixed questions already have an exact price. What remains open is whether an early answer on one block can ever save a question on another when the observer is free to cross their boundary.

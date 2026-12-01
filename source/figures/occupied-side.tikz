@@ -1,0 +1,27 @@
+% !TeX root = occupied-side.tex
+% U = abcd; E(p*) = cdef. Erasing c,d leaves four private singletons.
+% c joins P1 to T1; d joins P1 and P2 to T2.
+\path[use as bounding box] (0,0) rectangle (348,92);
+\tikzset{
+  site guide/.style={draw=black!36,line width=.42pt,dash pattern=on 1pt off 2pt},
+  site bracket/.style={draw=black!63,line width=.52pt}}
+\fill[black!10,rounded corners=3pt] (180,2) rectangle (254,90);
+\node[heading] at (131,84) {Part alone};
+\node[heading] at (217,84) {Shared sites \textit{S}};
+\node[heading] at (303,84) {Remainder alone};
+\foreach \left/\right in {103/159,189/245,275/331}{
+  \draw[site bracket] (\left,72)--(\left,75)--(\right,75)--(\right,72);
+}
+\foreach \x/\name in {114/a,148/b,200/c,234/d,286/e,320/f}{
+  \node[tag] at (\x,66) {$\name$};
+  \draw[site guide] (\x,58)--(\x,3);
+}
+\node[tag,anchor=west] at (4,45) {Atoms of $p$};
+\node[tag,anchor=west] at (4,15) {Atoms of $p^*$};
+\foreach \y/\name in {52/{P_1},39/{P_2},22/{T_1},9/{T_2}}{
+  \node[tag,anchor=east] at (91,\y) {$\name$};
+}
+\draw[black!43,line width=.45pt] (6,30.5)--(335,30.5);
+\foreach \x/\y in {114/52,200/52,234/52,148/39,234/39,200/22,286/22,234/9,320/9}{
+  \node[maximum] at (\x,\y) {};
+}

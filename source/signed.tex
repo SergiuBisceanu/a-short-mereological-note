@@ -1,0 +1,38 @@
+% !TeX root = Finite_reconstruction.tex
+\section{What a denial can force}
+Go back to the reports at $abc$ and $abd$. Ask whether anything fills $ab$. A no settles a question about parthood. A common atom would have to fit in $ab$, and an atom cannot fill a singleton in this connected block. The two parts therefore share two places and have no common part. What can a refusal like this ever make us add to the inventory?
+
+Start with the four atoms $ac,ad,ae,ab$. Let $ac$ take in the whole of $ab$, and let $ad$ do the same. Take $abc,abd,ae$ as the three atoms of a second inventory. Both original reports still hold. Anything the new atoms can fill was already filled by a fusion of the old ones, so every earlier negative answer is safe. Yet a part at $ab$ has disappeared. This change, carried out one atom at a time, proves the following theorem.
+
+\principalresult
+\begin{theorem}[What a denial can force]\label{th:denials}
+Fix the cuts and any consistent list of positive and negative exact-location answers. From any compatible inventory one may decrease any of its type counts, independently and one at a time, as far as the lower bound in Theorem~\ref{th:profiles}. Every intermediate inventory gives all the same recorded answers. Thus the least number of atoms, in the whole or in any Boolean expression in the reported positive parts, is fixed by the cuts and the positive reports alone. Every count between that minimum and the greatest count compatible with the full record occurs.
+\end{theorem}
+\begin{proof}
+In one block let $A$ be an atom of type $T$ in excess of the lower bound. If $T$ is a generator, keep a second atom of that type. Otherwise choose generator types whose nonempty union is $T$ and keep one atom of each chosen type. Replace each chosen atom by its fusion with $A$, then discard $A$ as an atom. The private site of every surviving atom stays private. All sites formerly on $A$ now lie in each of the enlarged atoms, so paths through $A$ still connect the block.
+
+Every newly available fusion was already a fusion in the old inventory. Thus every denial remains true. For positive report $i$, fuse the surviving atoms whose \emph{old} types contain $i$. Their union regains $A$ exactly when $i\in T$, so it gives the original reported region. Private sites ensure that the surviving atoms have their old types for these reports. Exactly one type count has fallen by one. Iteration proves the assertion. For a Boolean expression start at a compatible maximizer and decrease the counts of its selected types to their minima.
+\end{proof}
+
+Order compatible inventories by inclusion of their families of occupied regions. The proof puts a minimum-rank inventory below every inventory. Conversely all inventories of rank $j$ have $2^j$ occupied regions, so none can properly contain another of the same rank. The minimal inventories in this order are therefore precisely the ones of least rank. This comparison concerns the regions we can observe. Material complements are taken within each inventory.
+
+There is an abstract inventory common to the descriptions of least rank. Name the occupant of each cut block as well as each positively reported part. A Boolean expression in these names specifies a part by fusion, material intersection and material complement. To test whether two such expressions must denote different parts, only a finite truth table is needed.
+
+\begin{corollary}[Differences forced by a signed record]\label{cor:boolean-denials}
+For each block $C$ mark the pairs $(C,T)$ with $T\in\GTypes$. On a singleton mark its sole signature. Let $K$ be the set of marked pairs. Given a consistent signed record, two Boolean expressions $u,v$ in the named parts denote different parts in every compatible inventory iff some $(C,T)\in K$ gives them different truth values. In that row, report $i$ is true iff $i\in T$, and the name of block $D$ is true iff $D=C$.
+
+Up to an isomorphism respecting all these names, every inventory of least rank has the same material algebra $\Pow(K)$. Each expression there denotes the set of marked pairs on which it is true.
+\end{corollary}
+\begin{proof}
+On an atom of type $T$ in $C$, every name has the stated truth value, with true meaning that the atom is part of the thing named. Boolean operations preserve this evaluation. Every marked pair must occur. A difference on one of them consequently keeps $u$ and $v$ apart. Conversely Theorem~\ref{th:denials} gives a single compatible inventory with exactly one atom at every marked pair and none elsewhere. Agreement on the marked pairs gives equality there. In any least-rank inventory the atoms have these same distinct labels, which gives the claimed isomorphism.
+\end{proof}
+
+A denial can therefore force an equality. In the five-site example, $ab$ forbidden gives $p_1\wedge p_2=0$. Every inequality between previously named expressions that holds throughout a consistent signed record was already forced before the negative answers arrived. There is a distinction between this conclusion and a prediction about a new region. On $abc$ in one cut block, a yes at $ab$ and a no at $bc$ force a yes at $ac$. Before the no, either $ac$ or $bc$ could have been the second atom. The two possible inventories had isomorphic named material algebras and put their material remainders in different places.
+
+There can still be a choice about \emph{where} to put an extra atom. On one block $abcde$ require $abc$ and forbid $ab,cd$. Count atoms first in the part at $abc$ and then in its material complement. The counts $(1,1),(2,1),(1,2)$ occur, witnessed respectively by
+\[
+     \{abc,cde\},\qquad \{ac,bc,cde\},\qquad \{abc,ad,ae\}.
+\]
+The count $(2,2)$ would use four private sites. The fifth would have to join all four atoms and lie in $abc$. If it were $a$ or $b$, a part would fill $ab$. If it were $c$, a part would fill $cd$. This explains why the greatest counts of two parts may require different wholes.
+
+For the first two reports at $abc,abd$ there are five compatible inventories. Three have three atoms and two have four. Forbidding $ab$ leaves the three with three atoms, and just one of these fills $abe$. The next passage derives these numbers from a formula for any finite record.
