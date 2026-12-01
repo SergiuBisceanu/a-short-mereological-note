@@ -43,4 +43,6 @@ check:
 	$(PYTHON) checks/check_queries.py
 	$(PYTHON) checks/check_adaptive.py --max-sites 7
 	$(PYTHON) checks/check_adaptive_strategy.py
+	$(PYTHON) checks/check_adaptive_product.py
+	$(PYTHON) checks/check_adaptive_triple.py
 	$(PYTHON) checks/adaptive_upper_bounds.py
