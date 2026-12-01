@@ -1,0 +1,23 @@
+% !TeX root = Finite_reconstruction.tex
+\section{Finitely many old parts on infinitely many sites}\label{sec:distributed-cells}
+One old atom fills a sheet with sites $1,2,3,\ldots$. Double each site. At the first place over $n$ put only fine atom $n$. At the second put every fine atom. Allow the fusion of any set of these atoms. A nonempty proper fusion misses some atom $n$. It fills the second place over $n$ and leaves the first empty. Hence it fills no region made of whole old sites. Its remainder meets it at each second place, so it supplies no new cut. The fine algebra is $\mathcal P(\mathbb N)$, with unions as locations of all fusions. Each old site supplied just two places. With finitely many old sites, infinitely many distinguishing places had to accumulate in a single fibre. Here they are needed one at a time, at different addresses.
+
+A finite algebra of old parts can occupy an infinite set $X$. Keep the candidate occupants $u_j$ of its atoms, the cells $c_t$ and the finite algebra $D$ of Theorem~\ref{th:fixed-geography}. Now $t$ records membership in the $u_j$, and $s(x)$ records the old atoms present at $x$. Put
+\[
+ H_t=\bigcup\{Y_x:s(x)=t,\ |Y_x|\ge2\}.
+\]
+These are the places where a part of $c_t$ could be seen alone and its absence could still be registered under the same old name.
+
+\begin{theorem}[Capacity across fibres]\label{th:distributed-cells}
+For arbitrary $X$, $B$ fits exactly when some such $D$ fits with the proposed $u_j$ and $|H_t|\ge d(c_t)$ for each infinite interval $B_{c_t}$. For preservation of all existing fusions replace $d$ by $\pi$.
+\end{theorem}
+\begin{proof}
+The finite column test for $D$ still applies. Both old and proposed algebras have finitely many atoms, so the proof by unions of graph components works for any $X$. In a fitting $B$, restriction gives the required $D$. For $0<v<c_t$, the part $v^*$ splits $c_t$, hence lies outside $D$. Its extent is unsaturated, since every old occupant has its lift in $D$. In a fibre that it partly fills, take a place missing $v^*$. Its sole $D$-atom is $c_t$, so it belongs to $H_t$. As in Theorem~\ref{th:fixed-geography}, extending the absence ideal at each such place gives ultrafilters meeting every nonzero part of $c_t$. Under the stronger law choose a nonzero annihilator of each absence ideal instead. These form an order-dense family.
+
+Conversely, start with fitting columns for $D$. Keep a private place for each of its atoms. For each part outside the old lifts keep two places in one fibre where its answers differ. For each part outside the lifts of old successful sides keep a place seeing it and its complement. These finitely many places certify the whole record as long as every column still gives the prescribed answers for the $u_j$.
+
+In each $H_t$ of infinite required size, set aside the places just kept. Discard fibres with fewer than two free places. Only finitely many places are thereby lost. Reserve one free place in each remaining fibre. The other free places still number $|H_t|$, since each such fibre has at least one of them. At each reserved place test contact with $c_t$. Spread the ultrafilter tests for $c_t$, or the order-dense contact tests, over the others. All these columns give the old signature $t$. Distinct cells use disjoint sets $H_t$. Elsewhere use the original columns with the ordinary contact rule of Theorem~\ref{th:fixed-geography}.
+
+The tests distinguish parts as before. If $b$ splits $c_t$, one test misses $b$ and its reserved neighbour sees $b$ and $b^*$. Thus $b$ neither fills a saturated region nor gives a cut.
+\end{proof}
+With just one old atom, an infinite $B$ therefore fits exactly when the places in fibres of size at least two number at least $d(1)$, or $\pi(1)$ under the stronger law.
