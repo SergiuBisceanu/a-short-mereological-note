@@ -20,7 +20,7 @@
   \node[tag,left=6pt] at (a) {$a$};
   \node[tag,right=6pt] at (b) {$b$};
   \node[tag,right=4pt] at (c) {$c$};
-  \node[tag,below=3pt] at (w) {$w$};
+  \node[tag,below=3pt] at (w) {$h$};
 \end{scope}
 \begin{scope}[shift={(303,68)}]
   \coordinate (a) at (-54,0);  \coordinate (b) at (0,23);
@@ -51,9 +51,9 @@
 }
 
 \foreach \rowy/\bits/\simpletruth/\simplefacet/\compoundtruth/\compoundanswer/\compoundfacet in {
-    30/110/{a,b}/{c,w}/{a,b,P}/Yes/{c,T},
-    18/101/{a,c}/{b,w}/{a,c}/No/{b,P,T},
-     6/011/{b,c}/{a,w}/{b,c,T}/Yes/{a,P}}{
+    30/110/{a,b}/{c,h}/{a,b,P}/Yes/{c,T},
+    18/101/{a,c}/{b,h}/{a,c}/No/{b,P,T},
+     6/011/{b,c}/{a,h}/{b,c,T}/Yes/{a,P}}{
   \node[smalllabel] at (16,\rowy) {$\bits$};
   \node[smalllabel] at (63,\rowy) {$\{\simpletruth\}$};
   \node[smalllabel] at (121,\rowy) {No};

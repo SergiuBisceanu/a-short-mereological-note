@@ -1,10 +1,14 @@
 % !TeX root = A_short_mereological_note.tex
 \section{Running the cut record backwards}\label{sec:inverse}
-Suppose all we keep are the yeses and noes for disjoint cuts of the discrete sites. These recover the blocks, since a block is a smallest nonempty successful side. One block is Varzi's self-connection condition when contact means intersection of locations \cite[eq.~(48)]{varzi1996}. A failed cut tells us that something crossed, while leaving its name open. Compare \emph{all} inventories giving the recorded answers. What can one still say about the thing at a named region?
+The answers to the disjoint cuts of the discrete sites still carry information after the atom rows have been erased. Each block is recognizable as a smallest nonempty successful side. One block gives Varzi's condition of self-connection when contact means intersection of locations \cite[eq.~(48)]{varzi1996}. Each nontrivial cut then tells us that an atom crossed its boundary. It can leave open whether one side has an occupant of its own.
 
 \begin{theorem}[What the cuts determine]\label{th:inverse}
 A nonempty region $U$ is occupied in every inventory with the given cuts exactly when it is a union of blocks. It is occupied in some such inventory exactly when it takes at least two sites from every block it meets only partly. If so, its occupant can contain any number of atoms from $h$ to $|U|-t$, inclusive, where $h$ counts the blocks it meets and $t$ those in which it takes at least two sites.
 \end{theorem}
 \begin{proof}
-Every union of blocks is occupied. Taking exactly one atom per block realizes only those unions. In a partly filled block some selected atom meets an unselected one, so the selected sites include a private site and a shared one. Could $d\ge2$ selected sites house $d$ selected atoms? Each site would then be private to a different atom. None of those atoms could meet a neighbour, though they belong to the same block. To realize any $k$ from $1$ to $d-1$, reserve one selected site, partition the others into $k$ groups, and adjoin the reserved site to every group. If sites remain outside $U$ in this block, let them form one more atom with the reserved site. Give an untouched block one atom. A whole singleton block contributes one selected atom. Adding the independent choices gives every integer in the stated interval.
+The atoms in a block fuse to fill it, and one atom per block gives an inventory in which only unions of blocks are occupied.
+
+Suppose a part fills $U$ and call its atoms selected. In a block partly filled by $U$, a chain of meeting atoms runs from a selected to an unselected atom. Where the chain crosses, $U$ contains both the shared site and the selected atom's private site. Among $d\ge2$ sites of a block, at most $d-1$ selected atoms can fit. With $d$ atoms every site would be private to a different atom, leaving each alone in its own block.
+
+One shared site suffices to keep the block together. Reserve one of the $d$ sites, partition the rest into $k$ nonempty groups, and adjoin the reserved site to each. Any sites of the block outside $U$ form one further atom with the reserved site. This realizes every $k$ from $1$ to $d-1$. Give each untouched block one atom. A singleton block in $U$ contributes its one atom. These independent ranges add to the full interval from $h$ to $|U|-t$.
 \end{proof}

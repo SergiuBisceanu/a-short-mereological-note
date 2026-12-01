@@ -1,25 +1,26 @@
 % !TeX root = A_short_mereological_note.tex
 \section{One occupied side on any number of sites}\label{sec:oneside}
-Circle two sites again and allow as many places as you like outside. Could the occupant of the pair now have two atoms? The remainder must still reach inside or the cut would succeed. This spends one of the two sites. Each atom inside needs somewhere private, however large the world outside has become. The same argument settles the question for a circle of any size once we know where the remainder reaches it.
+Keep $ab$ occupied, add a hundred sites outside it, and suppose every nontrivial cut of this larger whole still fails. There may now be many atoms to account for those sites. If the atoms of the remainder all stayed outside, their fusion would fill the exterior exactly and the cut would succeed. At least one of them reaches back into $ab$. At most one of the two sites can then be private to an atom of the part inside. The same count applies to any region once we know where its remainder reaches it.
 
 \begin{samepage}
 \principalresult
 \begin{theorem}[One occupied side on $n$ sites]\label{th:oneside}
-Suppose every nontrivial cut fails on $n\ge3$ sites. Let $p$ fill a proper nonempty region $U$ of $d$ sites. Its material complement $p^*$ fills $(X\setminus U)\cup S$ for some nonempty proper subset $S$ of $U$. Every such $S$ occurs. For fixed $S$, the possible atom counts $i$ in $p$ and $j$ in $p^*$ are exactly
+Suppose every nontrivial cut fails on $n\ge3$ sites. Let $p$ fill a proper nonempty region $U$ of $d$ sites. Its material complement $p^*$ fills $(X\setminus U)\cup S$, where $S$ is a nonempty proper subset of $U$. Every such $S$ occurs. For fixed $S$, the possible numbers of atoms $i$ in $p$ and $j$ in $p^*$ are exactly the pairs
 \[
-              1\le i\le d-|S|,\qquad 1\le j\le n-d ,
+              1\le i\le d-|S|,\qquad 1\le j\le n-d .
 \]
-with every pair of counts attainable. All compatible inventories are obtained by taking an inventory on each of $U\setminus S$ and $X\setminus U$, extending at least one atom of each inventory through each site of $S$, and keeping the extensions that join all sites into one block.
+Every compatible inventory can be constructed from an inventory on $U\setminus S$ and another on $X\setminus U$. At each site of $S$ specify which atoms are present, including at least one from each side. The admissible choices are precisely those for which the sites form one block.
 \end{theorem}
 \end{samepage}
 \begin{proof}
-\begin{samepage}
-The two material sides fill $X$ together. They must meet inside $U$, since otherwise the cut would succeed. Erase the sites they share. No private site is lost. Each atom inside the circle keeps one of the $d-|S|$ sites left there, and each atom of the remainder keeps one of the $n-d$ outside. This proves both bounds and shows why $S$ cannot fill $U$. Erasing $S$ leaves the two indicated inventories. Recording which atom rows met each erased site puts the original inventory back uniquely. Conversely, an extension retains all private sites and its only shared sites between the two sides are those of $S$. One block is exactly the condition that all nontrivial cuts fail.\par\end{samepage}
+The locations of $p$ and $p^*$ cover $X$. Their intersection $S$ must be nonempty since the cut along $U$ fails. At a shared site $x$ there are dots $\alpha\atsite x$ and $\beta\atsite x$ from opposite sides. Such a column cannot be private to any atom. The $i$ atoms of $p$ therefore have distinct private sites in $U\setminus S$, and the $j$ atoms of $p^*$ have theirs outside $U$. This gives both bounds.
 
-For sharpness, partition $U\setminus S$ into $i$ nonempty groups and $X\setminus U$ into $j$. Add all of $S$ to each group. They are the locations of $i+j$ atoms. Each group remains private, and every atom meets every other on $S$.
+On deleting $S$, every atom retains its private site. Its surviving row can still be distinguished from every union of other rows. We have the two inventories in the statement, and putting the deleted entries back recovers the original one. Conversely, specifying the entries as above preserves the private sites and makes the overlap exactly $S$. Having one block then guarantees failure of every nontrivial cut.
+
+To attain a particular pair $i,j$, partition $U\setminus S$ into $i$ nonempty groups and $X\setminus U$ into $j$. Make each group the private sites of an atom and give every atom all of $S$. The groups distinguish the atoms, and $S$ joins them into a single block.
 \end{proof}
-\plate[.76]{occupied-side}{The part fills $abcd$ and its remainder fills $cdef$. Cover the shaded columns $c,d$. The four atoms keep their private sites $a,b,e,f$. Uncover them to see where the two sides meet.}{fig:occupied-side}
+\plate[.76]{occupied-side}{Here $U=abcd$ and $S=cd$. With the shaded columns covered, each row can still be identified by a single dot. Restoring those columns recovers the meetings at $c$ and $d$.}{fig:occupied-side}
 
-Figure~\ref{fig:occupied-side} attains both bounds with two atoms inside and two outside. The private places do the counting. The shared places say how the pieces hold together. For a pair $ab$, if the remainder reaches $b$ it fills exactly $X\setminus\{a\}$ and can have any count from one to $n-2$. On three sites it too must be an atom.
+With $U=ab$, a remainder reaching $b$ fills exactly $X\setminus\{a\}$. Its atom count can be anything from one to $n-2$. Only on three sites is the remainder itself forced to be simple.
 
-The inference depends on what makes an inventory faithful to its parts. If distinct parts may occupy exactly the same region, replace the atom at $ab$ by two coincident atoms there. Their fusion still fills $ab$, and every cut has its former answer. This time the occupant divides. The \hyperref[app:separation]{appendix} asks how far the inference goes when a named place can itself contain infinitely many points.
+The assumption of distinct locations matters. Replace the atom at $ab$ by two coincident atoms there. Their fusion is a divisible part at $ab$, with all the old answers to every cut and every occupancy question. The \hyperref[app:separation]{appendix} keeps locations distinct and allows each site to contain infinitely many points.

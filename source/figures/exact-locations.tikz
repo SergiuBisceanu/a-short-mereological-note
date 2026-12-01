@@ -5,26 +5,24 @@
 \tikzset{register/.style={draw=black!38,line width=.5pt,dash pattern=on 1pt off 2.2pt}}
 \foreach \offset/\title in {98/The simple,298/The compound}{
   \begin{scope}[shift={(\offset,0)}]
-    \node[heading] at (0,86) {\title};
-    % The same proposed cut in both inventories. A line of an atom
-    % crosses this boundary precisely when it meets both sides.
+    \node[heading] at (-12,87) {\title};
+    \node[tag] at (-72,65) {Atom};
+    \node[tag] at (0,65) {Sites (dot means present)};
+    % The outline encloses the same two site columns in each account.
     \draw[draw=black!52,fill=black!4,line width=.54pt,rounded corners=12pt]
-      (-55,8) rectangle (11,75);
+      (-55,3) rectangle (11,57);
     \foreach \column/\site in {-44/a,0/b,44/c}{
-      \node[tag] at (\column,66) {$\site$};
-      \draw[register] (\column,56)--(\column,10);
+      \node[tag] at (\column,49) {$\site$};
+      \draw[register] (\column,41)--(\column,5);
     }
   \end{scope}
 }
 \begin{scope}[shift={(98,0)}]
-  \node[tag,anchor=east] at (-61,32) {$w$};
-  \draw[edge] (-44,32)--(44,32);
-  \foreach \column in {-44,0,44}{\node[maximum] at (\column,32) {};}
+  \node[tag] at (-72,23) {$h$};
+  \foreach \column in {-44,0,44}{\node[maximum] at (\column,23) {};}
 \end{scope}
 \begin{scope}[shift={(298,0)}]
-  \node[tag,anchor=east] at (-61,45) {$P$};
-  \node[tag,anchor=east] at (-61,19) {$T$};
-  \draw[edge] (-44,45)--(0,45);
-  \draw[edge] (0,19)--(44,19);
-  \foreach \where in {(-44,45),(0,45),(0,19),(44,19)}{\node[maximum] at \where {};}
+  \node[tag] at (-72,33) {$P$};
+  \node[tag] at (-72,13) {$T$};
+  \foreach \where in {(-44,33),(0,33),(0,13),(44,13)}{\node[maximum] at \where {};}
 \end{scope}
