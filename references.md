@@ -416,3 +416,9 @@ In a related worked example, Järvinen and Radeleczki calculate the lower approx
 ## 51. D. Lewis
 
 On pp. 129–130 Lewis asks when the indeterminacy of an identity sentence can be attributed to an object. If a name has indeterminate reference, a change in its interpretation can explain the change of truth value. Lewis also prints Evans’s reply endorsing his reading. [Vague Identity: Evans Misunderstood](https://doi.org/10.1093/analys/48.3.128)
+
+<a name="stone"></a>
+
+## 52. M. H. Stone
+
+The points of the Stone space of a Boolean algebra are its ultrafilters. Each nonzero element determines a nonempty clopen set of points. A set of points is dense exactly when it meets each such clopen. The companion uses this cardinal when a fine site must respect binary fusion. [The Theory of Representations for Boolean Algebras](https://doi.org/10.1090/S0002-9947-1936-1501865-8)

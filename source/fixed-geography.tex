@@ -1,0 +1,80 @@
+% !TeX root = Finite_reconstruction.tex
+\section{Fixed geography}\label{sec:fixed-geography}
+Keep the map $\rho:Y\to X$. A spare place over $a$ does little good if the part we are looking for can occur only over $b$. Write $Y_x=\rho^{-1}(\{x\})$ and $n_x=|Y_x|$. We first give a finite test for a proposed finite algebra $B$. The same test, with one cardinal bound for each infinite cell, will settle the general case.
+
+Let $A$ be the set of atoms of $B$. Identify a part with the subset of $A$ that it contains. A column $K$ lists the atoms present at one fine site. Over each $x$ choose a nonempty family $\mathcal K_x$ of distinct nonempty subsets of $A$, with $|\mathcal K_x|\le n_x$. Repetitions will fill the places left over. For an old region $U$ put
+\[
+ A_U=A\setminus\bigcup_{x\notin U}\ \bigcup_{K\in\mathcal K_x}K .
+\]
+These are the atoms that stay inside the boundary of $U$. Fuse them all. If even their fusion misses a place inside, nothing fills $U$ at the finer scale.
+
+\begin{theorem}[Fixed geography for finite algebras]\label{th:fixed-finite}
+A finite Boolean algebra $B$ with the proposed named parts fits $\rho$ exactly when the column families can be chosen to pass the following tests.
+\begin{enumerate}
+\item Every atom $d\in A$ occurs alone in some column.
+\item For every $U\subseteq X$, the old answer at $U$ is yes exactly when every column over every $x\in U$ meets $A_U$. For each named region $U_i$, its proposed occupant is $A_{U_i}$.
+\item Join two atoms by an edge if a column contains both. The connected components of this graph can be put in bijection with the old cut blocks so that every column over $x$ lies in the component assigned to the block of $x$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+A part reaches a fine site precisely when one of its atoms occurs in that column. The first test distinguishes the whole from the fusion omitting any one atom. Conversely a singleton column for each atom distinguishes any two different fusions. A part filling the inverse image of $U$ uses only atoms of $A_U$. If all the inside columns meet $A_U$, their region is filled by $A_U$ itself. Uniqueness gives the assertion about names.
+
+In a successful cut the two occupants are material complements. Their union fills the whole, and any common part would have empty location. A division of the atoms therefore gives a successful cut exactly when no column contains atoms from both sides. The unions of graph components give all such divisions. Each component occupies the sites of its columns and has a private site for each of its atoms. The third test therefore matches the individual fine cut blocks, including every place above each old block. Given the families, assign each listed column to one place of $Y_x$ and copy any listed column to the rest. The three tests prove this inventory has the required record. Conversely, collecting the distinct columns of a fitting inventory gives all three tests.
+\end{proof}
+
+There are only $2^{|A|}-1$ possible columns. Capping every $n_x$ at that number gives the same answer, even on an infinite sheet. On a finite sheet every fitting algebra is finite, since its parts have distinct locations. Its atoms need private places, so it suffices to try the ranks $1$ through $|Y|$ and the finitely many assignments of names.
+
+Return to the occupants of $ab$ and $bc$. Can they have a common part on the given sheet? Let $h$ be their nonzero meet. It can reach only places over $b$. One such place must miss $h$, since the old singleton $b$ was unoccupied. Another must miss $h^*$, since $h^*$ is proper and has a different location from the whole. A third must see both, or their locations would give a new cut. When $n_b\ge3$, three fine atoms $u,v,h$ suffice. Use the columns
+\[
+\begin{array}{ccccc}
+ a & \multicolumn{3}{c}{b} & c\\
+ \cmidrule(lr){1-1}\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+ \{u\} & \{u,v\} & \{h\} & \{u,v,h\} & \{v\}
+\end{array}
+\]
+Read the middle three columns from left to right. At the first only the remainder is present. At the second $h$ is alone. At the third $h$ and the remainder meet. The fusions $u\vee h$ and $v\vee h$ fill $ab$ and $bc$ at the old scale. The only other saturated occupants are $0$ and $1$. Copy columns to fill spare places. Thus a common part is possible exactly when $n_b\ge3$, however many places lie over $a$ and $c$.
+
+For a finite algebra we can count all three kinds of atoms. Let $i,j$ count the fine atoms belonging only to the first and only to the second occupant, respectively, and $k$ those belonging to both. The possible finite counts are exactly
+\[
+  1\le i\le n_a,\qquad 1\le j\le n_c,\qquad k>0\ \Longrightarrow\ k+2\le n_b .
+\]
+Each exclusive atom needs a private site at its own end. A private site for such an atom over $b$ would be missed by the other named occupant. Each common atom needs its own private site over $b$. If $k>0$, their fusion needs two more places there, one it misses and one it shares with its complement. Conversely give each exclusive atom a private column at its end. Over $b$ give each common atom a singleton column, then put in one column of all exclusive atoms and one of all atoms. When $k=0$ these last two coincide. For a region to be saturated, each group at an end must be taken whole or left out. Reading the middle columns then leaves precisely the four old occupants, and the column containing every atom prevents any new cut.
+
+For an arbitrary Boolean algebra $B$, including one with no atoms, we need one more distinction. A site may answer yes to two disjoint parts. An ultrafilter answers yes to exactly one of each complementary pair and respects finite meets and fusions. For a nonzero $c\in B$ take the relative algebra $B_c=[0,c]$. Write $d(c)$ for the least size of a family of ultrafilters of $B_c$ such that every nonzero element belongs to at least one of them. This is the density of its Stone space \cite{stone}. Write $\pi(c)$ for the least size of a family of nonzero parts of $c$ such that every nonzero part of $c$ contains a member. Both cardinals are infinite if $B_c$ is infinite. Indeed finitely many ultrafilters meeting every nonzero element distinguish all the elements, and a finite order-dense family gives such ultrafilters by extending one filter per member.
+
+List the old atoms as $\alpha_1,\ldots,\alpha_m$. Choose $u_j\in B$ as candidates for the fine occupants of their old regions. Their fusion must be $1$. For each named $p_i$ require $b_i=\bigvee_{\alpha_j\le p_i}u_j$. The $u_j$ may overlap. Form their nonzero Boolean cells by choosing $u_j$ or $u_j^*$ for each $j$ and taking the meet. Split each cell $c$ with finite $B_c$ into its atoms. Keep each cell with infinite $B_c$ whole. The resulting finite partition generates a finite subalgebra $D$ of $B$. Every $u_j$ belongs to $D$. An infinite cell is one atom of $D$ and still has all its subdivisions in $B$.
+
+\principalresult
+\begin{theorem}[Fixed geography]\label{th:fixed-geography}
+Let the old inventory be finite and $\rho:Y\to X$ a prescribed surjection. A nontrivial Boolean algebra $B$, with the prescribed occupants $b_i$, fits this map exactly when some choice of the $u_j$ and column families for $D$ satisfies both conditions below.
+\begin{enumerate}
+\item The families pass Theorem~\ref{th:fixed-finite} for $D$, naming every old atom $\alpha_j$ and its proposed occupant $u_j$.
+\item For each cell $c$ with infinite $B_c$ there is an $x$ such that
+\[
+                  \{c\}\in\mathcal K_x
+                  \qquad\text{and}\qquad n_x\ge d(c).
+\]
+\end{enumerate}
+If every fusion that exists in $B$ must have the union of its members' locations, the same equivalence holds with $\pi(c)$ in place of $d(c)$.
+\end{theorem}
+\begin{proof}
+In a fitting inventory take the actual occupants for the $u_j$. Restriction to $D$ retains all old occupants and both sides of every old successful cut. Every occupancy or cut it exhibits was already present in $B$. Its columns give (1).
+
+Fix an infinite cell $c$. For each $0<v\le c$, some site misses $v^*$, since $v^*$ and $1$ have distinct locations. It sees $v$ and misses every other atom of $D$. Its column in $D$ is $\{c\}$. At any site $y$ with this column, the elements of $B_c$ absent there form a proper ideal $I_y$ by the binary fusion law. Extend it to a maximal ideal and take the complementary ultrafilter. If $y$ missed $v^*$, this filter contains $v$ because $c\wedge v^*\in I_y$. The resulting ultrafilters meet every nonzero $v\le c$. Thus at least $d(c)$ places have the singleton column $\{c\}$. Since there are only finitely many old fibres and $d(c)$ is infinite, one of those fibres contributes at least $d(c)$ places.
+
+Under the stronger fusion law choose at each such $y$ a nonzero $h_y\le c$ disjoint from all of $I_y$. To see why one exists, suppose $c$ were the only upper bound of $I_y$ in $B_c$. Then its join would exist and equal $c$, although $y$ misses every member and sees $c$. A proper upper bound therefore exists, and its complement in $c$ supplies $h_y$. Joins in $B_c$ are also joins in $B$. Wherever $y$ misses $v^*$ we have $h_y\le v$. Hence the $h_y$ witness the lower bound $\pi(c)$.
+
+Conversely, assign places to the prescribed columns of $D$. At an ordinary column $K$, let a part $b\in B$ be present if $b\wedge e\ne0$ for some $e\in K$. For each infinite cell $c$, use the fibre supplied by (2). There keep one ordinary column $\{c\}$ and put in a further such column for each ultrafilter in a family witnessing $d(c)$. At the latter sites let $b$ be present when $b\wedge c$ belongs to the site's ultrafilter. In the stronger version use a family witnessing $\pi(c)$ and put $b$ at the site for $h$ when $b\wedge h\ne0$. Only finitely many cells can call on the same fibre. If its size is infinite it can hold finitely many families of that size, as well as an ordinary copy of each listed column. Fill any spare places by repetition.
+
+These rules agree on $D$. They preserve binary fusion. The contact rule also preserves every existing fusion. If all members miss $h$, their common upper bound $h^*$ bounds their join. The ordinary rule uses the same argument for each $e\in K$. If $b\not\le a$, choose an atom $e$ of $D$ with $v=b\wedge a^*\wedge e\ne0$. If $e$ is an atom of $B$, its singleton column sees $b$ and misses $a$. Otherwise use an ultrafilter of $B_e$ containing $v$, or a reserved $h\le v$.
+
+Finally, any $b$ outside $D$ splits some infinite cell $c$ into two nonzero pieces. In the chosen fibre one of the special sites sees the piece in $b$, and another sees $c\wedge b^*$ and misses $b$. Thus $b$ leaves that fibre partly filled. The ordinary column $\{c\}$ there sees both $b$ and $b^*$, so their locations cannot divide the sheet. All saturated occupants and all successful cuts consequently come from $D$, as required.
+\end{proof}
+
+On one old site the counts have a short form. For a finite algebra with one atom any nonempty fibre suffices. For a finite algebra with $r\ge2$ atoms, $r$ places are needed for private columns and one more for the atoms to meet. A column containing all $r$ suffices. For an infinite algebra the minimum is $d(1)$ under binary fusion and $\pi(1)$ under the stronger law. In either construction a single ordinary site seeing every nonzero part keeps the whole in one cut block.
+
+For the occupants $P,T$ of $ab,bc$ the general theorem also gives a cardinal answer one can read directly off the map. We need $P\vee T=1$ and nonzero exclusive cells $u=P\wedge T^*$, $v=T\wedge P^*$. Put $h=P\wedge T$. For a nonzero cell $e$ let $w(e)$ be its finite atom count when $B_e$ is finite, and otherwise $d(e)$ or $\pi(e)$ according to the fusion law. The exact conditions are
+\[
+ n_a\ge w(u),\qquad n_c\ge w(v),\qquad h\ne0\ \Longrightarrow\ n_b\ge w(h)+2 ,
+\]
+where addition is cardinal addition. Indeed, a singleton column for a piece of $u$ can occur only over $a$, one for a piece of $v$ only over $c$, and one for a piece of $h$ only over $b$. Apply the finite construction above with each infinite cell still in one piece. The indicated fibre supplies its finer distinctions by Theorem~\ref{th:fixed-geography}. Thus even an infinite supply of places at either end leaves the obstruction in the middle exactly where it was.
