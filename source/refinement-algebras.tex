@@ -1,6 +1,6 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Which algebras can occur after refinement}\label{sec:refinement-algebras}
-Suppose the fine occupants of $ab$ and $bc$ have a common part. Must it be an atom? Could every nonzero part of it divide again? Classical mereology with unrestricted fusion has a representation by complete Boolean algebras \cite[Thm.~2.3]{pietruszczak}. Here we know where certain parts are. We ask which algebras can accommodate them.
+Suppose the fine occupants of $ab$ and $bc$ have a common part. Must it be an atom? Could every nonzero part of it divide again? Classical mereology with unrestricted fusion has a representation by complete Boolean algebras \cite[Thm.~2.3]{pietruszczak}. Here we know where certain parts are. We ask which algebras can accommodate them. In this passage the finer sites and their projection are free to choose. The fine algebra may be any nontrivial Boolean algebra, including an incomplete one. We can require every join that exists to have union as its location without requiring every family to have a join.
 
 Fix a finite inventory on $X$. Name parts $p_1,\ldots,p_k$ with locations $U_i=E(p_i)$. A site has signature $s(x)=\{i:x\in U_i\}$. An old atom $\alpha$ has type $\{i:\alpha\le p_i\}$. Let $m_t$ count the old atoms of type $t$. In a proposed nontrivial Boolean algebra $B$ name elements $b_1,\ldots,b_k$. The largest part lying in each $b_i$ listed in $t$ and disjoint from all the others is the \emph{cell}
 \[
@@ -29,7 +29,7 @@ Use each optional nonzero cell as one piece. For $m_t>0$, take the $m_t$ witness
 For the old atoms $P,T$ at $ab,bc$ the material types are $\{1\},\{2\}$. Site $b$ adds the signature $\{1,2\}$. Each fine occupant keeps a nonzero part disjoint from the other. Their common part can be zero, an atom, or a part whose own parts form any prescribed nontrivial Boolean algebra. With no names there is only one cell. The whole need only contain as many disjoint nonzero parts as the old inventory had atoms.
 
 \begin{corollary}[Which material sentences the record settles]\label{cor:material-decisions}
-Given a consistent finite record and names for positively reported parts, one can decide whether a first-order sentence holds in every agreeing refinement, in none, or in some but not all. Its quantifiers range over all fine parts. It may use the names, parthood, equality and Boolean operations.
+Given a consistent finite record and names for positively reported parts, one can decide whether a first-order sentence holds in every agreeing refinement with freely chosen finer sites and an arbitrary nontrivial Boolean algebra of fine parts, in none, or in some but not all. Its quantifiers range over all fine parts. It may use the names, parthood, equality and Boolean operations.
 \end{corollary}
 \begin{proof}
 Range over the coarse inventories $D$ giving the recorded answers and the refinements of each $D$ in passage~\ref{sec:refinement}. To enumerate the inventories, take every cover of the finite sites by regions with a private site apiece and retain those giving the answers. For each $D$ the two conditions above form a first-order formula $A_D(\bar b)$. Require $c_t=0$ for every absent site signature and $m_t$ disjoint nonzero witnesses under each remaining cell. The proposed sentence $\psi$ is forced exactly when
@@ -38,3 +38,4 @@ Range over the coarse inventories $D$ giving the recorded answers and the refine
 \]
 is valid in nontrivial Boolean algebras for each $D$. This is decidable \cite{kozen}. Apply the same test to $\neg\psi$. If both tests fail, there are refinements giving opposite answers.
 \end{proof}
+This decision statement concerns the class just specified. Requiring completeness of the fine algebra, or fixing the finer geography in advance, changes the class over which validity must be tested.

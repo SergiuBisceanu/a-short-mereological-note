@@ -1,0 +1,228 @@
+=== check_invariants | exit 0 | 0.193168s ===
+1 sites: {'T0 spaces': 1, 'adjunction pairs': 12, 'inventories': 1, 'diagonal entries': 4, 'eligible regions': 2, 'bit reconstructions': 1}
+2 sites: {'T0 spaces': 3, 'adjunction pairs': 160, 'inventories': 4, 'diagonal entries': 43, 'eligible regions': 12, 'bit reconstructions': 4}
+3 sites: {'T0 spaces': 19, 'adjunction pairs': 4304, 'inventories': 32, 'diagonal entries': 640, 'eligible regions': 136, 'bit reconstructions': 32}
+4 sites: {'T0 spaces': 219, 'adjunction pairs': 183040, 'inventories': 411, 'diagonal entries': 12857, 'eligible regions': 2324, 'bit reconstructions': 411}
+Total: {'T0 spaces': 242, 'adjunction pairs': 187516, 'inventories': 448, 'diagonal entries': 13544, 'eligible regions': 2474, 'bit reconstructions': 448}. All three coatom rows passed in both three-site examples.
+Omitting a coatom can change the complex: all choices checked for 2–6 facets.
+
+=== check_clopen_spectrum | exit 0 | 2.518175s ===
+Clopen spectrum: 7331 labelled spaces through five points (7326 nondiscrete), 13536 inventories, 6224 regions, 47490 region/overlap tests.
+Both six-point examples with five components passed.
+
+=== check_cuts | exit 0 | 2.923215s ===
+1 sites: complete joint pair/deletion records by fibre size {1: 1}
+1 sites: 1 inventories, 1 cut records, 2 region classifications and atom-count spectra
+2 sites: complete joint pair/deletion records by fibre size {1: 2}
+2 sites: 2 inventories, 2 cut records, 8 region classifications and atom-count spectra
+3 sites: complete joint pair/deletion records by fibre size {1: 8}
+Two anonymous pair tests on three sites: {'simple': (False, False), 'a': (True, False), 'b': (True, True), 'c': (False, True)}
+3 sites: 8 inventories, 5 cut records, 40 region classifications and atom-count spectra
+4 sites: complete joint pair/deletion records by fibre size {1: 49}
+4 sites: 49 inventories, 15 cut records, 240 region classifications and atom-count spectra
+Without cuts: 371 of 387 five-site records determine the inventory. All 16 ambiguous records match the predicted atom locations.
+5 sites: complete joint pair/deletion records by fibre size {1: 416, 6: 5, 16: 1}
+5 sites: 462 inventories, 52 cut records, 1664 region classifications and atom-count spectra
+Two three-site blocks: 529 partial exact-deletion records and 270848 partial exact-pair records checked.
+Shared-site constructions realize every predicted atom count for (p,h) = (1,3), (2,3), (3,4) with identical cut, pair and deletion answers per case.
+Total: 522 inventories, 75 cut records, 1954 region classifications and atom-count spectra
+Unique identification checked for all 2235 observed combinations of cut record, queried sites, and omission answers.
+Exact single-deletion criterion checked for all 4203 observed combinations of cut record, queried sites, and exact answers.
+Exact pair criterion checked for all 137308 observed combinations of cut record, queried pairs, and exact answers.
+Size-layer criterion checked for all 977 choices of cut record and nontrivial queried sizes through five sites, plus the two-block product.
+Anonymous omission tests recover the sites common to all atoms in every inventory. The four-site example has the same answers with two and with three atoms.
+Full visibility by disjoint cuts, disjoint atom locations and preservation of meets are equivalent in all 522 inventories.
+Least covering partners and minimum overlap verified in all 522 inventories; sharp universal repair budgets verified for all 75 records.
+Per-region minimum overlap and the separation criterion verified for every record, including the 16 inventories on two three-site blocks.
+
+=== check_overlap_recovery | exit 0 | 2.384577s ===
+Both sharp thresholds hold for 75 cut records and 522 inventories on up to five sites.
+Two three-site blocks: budget 1 distinguishes all 16 inventories; budget 2 first exhibits every proper part in every inventory.
+
+=== check_refinement | exit 0 | 0.366969s ===
+Every cut, local Arbitrary Partition, all Boolean type sets, and both overlap endpoints verified in all 522 inventories on one through five sites.
+Verified all 945 choices of private pivots with rank-two fibres.
+Verified a mixed-rank private refinement including a rank-three fibre.
+Checked the common-part bounds in all 14974 saturated-record-preserving coarsenings of inventories with at most five fine sites.
+
+=== check_refinement_algebras | exit 0 | 0.771113s ===
+Verified the necessary type bounds in 116136 named records across all 8337 agreeing projections through five fine sites.
+Verified 612 prescribed finite multiplicities through three coarse sites.
+Verified 30 seven-site witnesses with a repeated old type and two optional types.
+
+=== check_fixed_geography | exit 0 | 4.107409s ===
+All finite type multisets agree for 812 inventories on 31 fibre-size vectors through five fine sites, including 34857 named cases.
+The inside-atom and graph-block tests match exact unions on all 334361 coarse and fine inventory pairs, of which 3004 agree on the record.
+The private-column test agrees with injectivity on 2824 covers through four sites, allowing redundant and repeated rows.
+Verified the one-site threshold and the fixed-fibre spectrum for atoms at ab,bc, including placements with two common atoms.
+
+=== check_general_geography | exit 0 | 3.853326s ===
+Signed witness allocations match exact locations and cuts for 6444 anchored join embeddings on 31 projections through five sites, with at most four fine atoms (1062 realizable).
+Compared both fusion laws on 65536 local sign families; relaxing either the shared fibre or the simultaneous cut witness gives a false positive.
+
+=== check_pointed | exit 0 | 1.269831s ===
+  log W matches all marked/unmarked ranks and overlap sizes for d=0..1
+  log W matches all marked/unmarked ranks and overlap sizes for d=0..2
+3 sites: 2 inventories occupy a fixed pair; counts by total rank {2: 2}
+  All 6 nonempty proper regions, 6 occupied cases, each generated exactly once
+  log W matches all marked/unmarked ranks and overlap sizes for d=0..3
+4 sites: 4 inventories occupy a fixed pair; counts by total rank {2: 2, 3: 2}
+  All 14 nonempty proper regions, 60 occupied cases, each generated exactly once
+  log W matches all marked/unmarked ranks and overlap sizes for d=0..4
+5 sites: 28 inventories occupy a fixed pair; counts by total rank {2: 2, 3: 24, 4: 2}
+  All 30 nonempty proper regions, 1180 occupied cases, each generated exactly once
+  log W matches all marked/unmarked ranks and overlap sizes for d=0..5
+6 sites: 266 inventories occupy a fixed pair; counts by total rank {2: 2, 3: 122, 4: 140, 5: 2}
+  log W matches all marked/unmarked ranks and overlap sizes for d=0..6
+7 sites: 4124 inventories occupy a fixed pair; counts by total rank {2: 2, 3: 480, 4: 3010, 5: 630, 6: 2}
+
+=== check_profiles | exit 0 | 2.446010s ===
+sites inventories partitions positive_families checked_records
+    1           1          1                1               1
+    2           2          2                4               8
+    3           8          5               64             320
+    4          49         15            16384          245760
+    5         462         52            31931         1660412
+
+=== check_signed | exit 0 | 2.130070s ===
+Positive abc, abd: {3: 3, 4: 2}
+Also negative ab: {3: 3}
+Further probe abe (yes, no): ({3: 1}, {3: 2})
+Verified 1 signed records on 1 named sites.
+Verified 18 signed records on 2 named sites.
+Verified 3,645 signed records on 3 named sites.
+Verified 49,575 signed records on 4 named sites.
+Verified the five-site conditional counts by direct enumeration.
+Verified the five-site trade-off and the signed down-set property.
+Verified the reduction on 256 CNFs with 2 variables.
+Verified the reduction on 256 CNFs with 3 variables.
+
+=== check_queries | exit 0 | 0.415473s ===
+1 sites: 1 connected inventories, 1 identifying panels, 0 minimal obstructions, minimum 0 tests
+2 sites: 1 connected inventories, 1 identifying panels, 0 minimal obstructions, minimum 0 tests
+3 sites: 4 connected inventories, 4 identifying panels, 3 minimal obstructions, minimum 2 tests
+4 sites: 23 connected inventories, 14 identifying panels, 42 minimal obstructions, minimum 8 tests
+5 sites: 241 connected inventories, 51 identifying panels, 275 minimal obstructions, minimum 23 tests
+6 sites: 3732 connected inventories, 202 identifying panels, 1410 minimal obstructions, minimum 53 tests
+3+3 sites: all 64 local trace selections, with and without nine joint tests, agree
+
+=== check_adaptive | exit 0 | 7.337947s ===
+3 sites: 4 simple/two-atom records, depth 2; 4 connected records, depth 2
+4 sites: 19 simple/two-atom records, depth 6; 23 connected records, depth 6
+5 sites: 76 simple/two-atom records, depth 14; 241 connected records, depth 14
+6 sites: 271 simple/two-atom records, depth 30; 3732 connected records, depth 30
+7 sites: 904 simple/two-atom records, depth 62; 83987 connected records, depth 62
+3+3 sites: 16 records, joint depth 4
+3+4 sites: 92 records, joint depth 8
+4+4 sites: 529 records, joint depth 12
+
+=== check_adaptive_strategy | exit 0 | 2.315075s ===
+1 sites: recovered all 1 connected inventories, at most 0 distinct nontrivial questions
+2 sites: recovered all 1 connected inventories, at most 0 distinct nontrivial questions
+3 sites: recovered all 4 connected inventories, at most 2 distinct nontrivial questions
+4 sites: recovered all 23 connected inventories, at most 6 distinct nontrivial questions
+5 sites: recovered all 241 connected inventories, at most 14 distinct nontrivial questions
+6 sites: recovered all 3732 connected inventories, at most 30 distinct nontrivial questions
+7 sites: recovered all 83987 connected inventories, at most 62 distinct nontrivial questions
+
+=== check_adaptive_product | exit 0 | 0.082791s ===
+4+5: checked 5543 product inventories, 285 first probes and 5700 second probes. 240 branches use the punctured grid. Depth 20.
+
+=== check_adaptive_triple | exit 0 | 32.463790s ===
+4+4+4: 12167 inventories, 1330 nonconstant probes. Certified depth 18. Prefix classes checked at lengths 0 to 4: [1, 10, 104, 1595, 21696].
+Three punctured squares: 27 tuples, joint depth 5.
+
+=== check_transcript_costs | exit 0 | 0.014705s ===
+Checked minimum transcript lengths and unreachable products for all 225 nonempty rectangles on 3+3 sites.
+Six 3-site blocks: the joint positive retains 64 inventories. Three negatives leave precisely the 27 punctured-square tuples.
+
+=== check_negative_deletion_pair | exit 0 | 7.204895s ===
+4+4 after a joint deletion negative: 448 inventories still cost 12. Examined 7489 unresolved minimax states.
+
+=== check_four_auxiliary | exit 0 | 46.550112s ===
+3 labels and two four-site blocks: depth 14. Verified 15,846 transcript classes.
+2 labels and two four-site blocks: depth 13. Verified 30,246 transcript classes.
+
+=== check_adaptive_four | exit 0 | 146.676485s ===
+2-deletion opening: negative branch requires at least 23 questions.
+3-deletion opening: negative branch requires at least 23 questions.
+4-deletion opening: negative branch requires at least 23 questions.
+Four four-site blocks: 279841 inventories, 14640 nonconstant questions, depth 24. Exhaustive next-question checks: 560.
+
+=== adaptive_upper_bounds | exit 0 | 0.019413s ===
+n= 4 bound=6 target=6 excess=0  one singleton: only one remaining large group
+n= 5 bound=14 target=14 excess=0  no singleton: simple
+n= 6 bound=30 target=30 excess=0  one singleton: only one remaining large group
+n= 7 bound=62 target=62 excess=0  no singleton: simple
+n= 8 bound=126 target=126 excess=0  one singleton: only one remaining large group
+n= 9 bound=254 target=254 excess=0  no singleton: simple
+n=10 bound=510 target=510 excess=0  one singleton: only one remaining large group
+n=11 bound=1022 target=1022 excess=0  no singleton: simple
+n=12 bound=2046 target=2046 excess=0  one singleton: only one remaining large group
+n=13 bound=4094 target=4094 excess=0  no singleton: simple
+n=14 bound=8190 target=8190 excess=0  one singleton: only one remaining large group
+n=15 bound=16382 target=16382 excess=0  no singleton: simple
+n=16 bound=32766 target=32766 excess=0  one singleton: only one remaining large group
+n=17 bound=65534 target=65534 excess=0  no singleton: simple
+n=18 bound=131070 target=131070 excess=0  one singleton: only one remaining large group
+n=19 bound=262142 target=262142 excess=0  no singleton: simple
+n=20 bound=524286 target=524286 excess=0  one singleton: only one remaining large group
+n=21 bound=1048574 target=1048574 excess=0  no singleton: simple
+n=22 bound=2097150 target=2097150 excess=0  one singleton: only one remaining large group
+n=23 bound=4194302 target=4194302 excess=0  no singleton: simple
+n=24 bound=8388606 target=8388606 excess=0  one singleton: only one remaining large group
+n=25 bound=16777214 target=16777214 excess=0  no singleton: simple
+n=26 bound=33554430 target=33554430 excess=0  one singleton: only one remaining large group
+n=27 bound=67108862 target=67108862 excess=0  no singleton: simple
+n=28 bound=134217726 target=134217726 excess=0  one singleton: only one remaining large group
+n=29 bound=268435454 target=268435454 excess=0  no singleton: simple
+n=30 bound=536870910 target=536870910 excess=0  one singleton: only one remaining large group
+n=31 bound=1073741822 target=1073741822 excess=0  no singleton: simple
+n=32 bound=2147483646 target=2147483646 excess=0  one singleton: only one remaining large group
+n=33 bound=4294967294 target=4294967294 excess=0  no singleton: simple
+n=34 bound=8589934590 target=8589934590 excess=0  one singleton: only one remaining large group
+n=35 bound=17179869182 target=17179869182 excess=0  no singleton: simple
+n=36 bound=34359738366 target=34359738366 excess=0  one singleton: only one remaining large group
+n=37 bound=68719476734 target=68719476734 excess=0  no singleton: simple
+n=38 bound=137438953470 target=137438953470 excess=0  one singleton: only one remaining large group
+n=39 bound=274877906942 target=274877906942 excess=0  no singleton: simple
+n=40 bound=549755813886 target=549755813886 excess=0  one singleton: only one remaining large group
+n=41 bound=1099511627774 target=1099511627774 excess=0  no singleton: simple
+n=42 bound=2199023255550 target=2199023255550 excess=0  one singleton: only one remaining large group
+n=43 bound=4398046511102 target=4398046511102 excess=0  no singleton: simple
+n=44 bound=8796093022206 target=8796093022206 excess=0  one singleton: only one remaining large group
+n=45 bound=17592186044414 target=17592186044414 excess=0  no singleton: simple
+n=46 bound=35184372088830 target=35184372088830 excess=0  one singleton: only one remaining large group
+n=47 bound=70368744177662 target=70368744177662 excess=0  no singleton: simple
+n=48 bound=140737488355326 target=140737488355326 excess=0  one singleton: only one remaining large group
+n=49 bound=281474976710654 target=281474976710654 excess=0  no singleton: simple
+n=50 bound=562949953421310 target=562949953421310 excess=0  one singleton: only one remaining large group
+n=51 bound=1125899906842622 target=1125899906842622 excess=0  no singleton: simple
+n=52 bound=2251799813685246 target=2251799813685246 excess=0  one singleton: only one remaining large group
+n=53 bound=4503599627370494 target=4503599627370494 excess=0  no singleton: simple
+n=54 bound=9007199254740990 target=9007199254740990 excess=0  one singleton: only one remaining large group
+n=55 bound=18014398509481982 target=18014398509481982 excess=0  no singleton: simple
+n=56 bound=36028797018963966 target=36028797018963966 excess=0  one singleton: only one remaining large group
+n=57 bound=72057594037927934 target=72057594037927934 excess=0  no singleton: simple
+n=58 bound=144115188075855870 target=144115188075855870 excess=0  one singleton: only one remaining large group
+n=59 bound=288230376151711742 target=288230376151711742 excess=0  no singleton: simple
+n=60 bound=576460752303423486 target=576460752303423486 excess=0  one singleton: only one remaining large group
+n=61 bound=1152921504606846974 target=1152921504606846974 excess=0  no singleton: simple
+n=62 bound=2305843009213693950 target=2305843009213693950 excess=0  one singleton: only one remaining large group
+n=63 bound=4611686018427387902 target=4611686018427387902 excess=0  no singleton: simple
+n=64 bound=9223372036854775806 target=9223372036854775806 excess=0  one singleton: only one remaining large group
+
+=== check_observable_cuts | exit 0 | 0.761500s ===
+1 sites: 1 inventories, 1 access partitions, 1 exact spectra
+2 sites: 2 inventories, 2 access partitions, 9 exact spectra
+3 sites: 8 inventories, 5 access partitions, 84 exact spectra
+4 sites: 49 inventories, 15 access partitions, 900 exact spectra
+5 sites: 462 inventories, 52 access partitions, 11098 exact spectra
+Restricted-cut checks passed: inventories=522, qualitative_partitions=75, labelled_partitions=168439, models_with_access=24804, observed_records=434, region_spectra=12092, signed_records=16180
+
+=== check_negative_prefix | exit 0 | 0.034976s ===
+Deletion stars: all 496 trace averages agree on 4--8 sites.
+Alphabet grids: exact minimax and minimum cylinder-cover weights verify all 844 nonempty survivor sets on four grids.
+Prefix consequences: 320 centre assignments give 375/512 < 3/4; support thresholds verified exactly for r=1--128.
+Negative-prefix checks passed. The adaptive direct-sum conjecture and the 31--32 gap remain unresolved.
+

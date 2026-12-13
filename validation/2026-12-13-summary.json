@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "full",
+  "git_revision": "94fbc9318e2a7204c06faba1513be841390bd1f1",
+  "git_worktree_status": "M .gitignore\n M Makefile\n M README.md\n M a-short-mereological-note.pdf\n M finite-reconstruction.pdf\n M references.md\n M source/A_short_mereological_note.tex\n M source/Finite_reconstruction.tex\n M source/abstract.tex\n M source/companion-opening.tex\n M source/cost-of-corners.tex\n M source/facets.tex\n M source/four-blocks.tex\n M source/inverse.tex\n M source/material-example.tex\n M source/references.tex\n M source/refinement-algebras.tex\n M source/stability.tex\n M source/three-blocks.tex\n?? .github/\n?? CITATION.cff\n?? checks/README.md\n?? checks/check_negative_prefix.py\n?? checks/check_observable_cuts.py\n?? checks/run_checks.py\n?? source/negative-prefix.tex\n?? source/observable-counts.tex\n?? source/observable-cuts.tex",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python_hash_seed": "0",
+  "assertions_enabled": true,
+  "check_source_sha256": {
+    "checks/adaptive_upper_bounds.py": "b2cdc108d02526df91493018da32ab10efb240a59b5a2217ae6ac079a6424672",
+    "checks/check_adaptive.py": "23413983293d96a5c171723263c6b72f56906685bf49806a0e39ba92b83d7f7e",
+    "checks/check_adaptive_four.py": "c76acac8ee83f549120a69dde400596866541d6b9ea35a3f89a37f729639d3c0",
+    "checks/check_adaptive_product.py": "50143275eda9eaff210e703d41c01c0288bf9d4063cd285888fdad083c27294d",
+    "checks/check_adaptive_strategy.py": "b35a45be5df6900a5af830e114dd0cbea567ffba777c9772847134d8bcabd0e4",
+    "checks/check_adaptive_triple.py": "d87df4bef0f19cc212ce6883b0908ebc7972f55513a1cdf83a7441567aea7f3a",
+    "checks/check_clopen_spectrum.py": "58e5aa17f1b18f3b18fe96b3ccbeeb5f0992f5c60f6021caeea3df9bc0554197",
+    "checks/check_cuts.py": "c2ed9b8b31bb980475bdb3e69647b01c8ff02d78678cd45b8b6ecc76d40dd71f",
+    "checks/check_fixed_geography.py": "806895aa5ec3098ce88f542f249dccb257f6acfbb7e7e797d6e11a36b5401d9a",
+    "checks/check_four_auxiliary.py": "bf19bea41d80fbb826b234fe973945d6665fa2676aee8f0e1b64da877f141de0",
+    "checks/check_general_geography.py": "b7090169c19b09a17873b427980e9b358b7a047731e6170e5a568785e6735cb1",
+    "checks/check_invariants.py": "a9eb395650dff8b8d5ba557eb51773c2c2c8f44f6b8ae17d2d6d44b7045b87bb",
+    "checks/check_negative_deletion_pair.py": "34072f7325d76fe67b54324a1016197c5d0416ff4f0885e0697d32f7ed7c01d2",
+    "checks/check_negative_prefix.py": "b9cd7016af46ff1a0e66f3fcaf8051a3d7fca0796d22d212f0d52bb99942bb1d",
+    "checks/check_observable_cuts.py": "600ce06e6bac8609bf5125e6661d307db47262d553209f6ad502af0ee8beee50",
+    "checks/check_overlap_recovery.py": "7f444a1ce0b7d8f27f0965f6c915253cd19af96895fc4e2b576cf2e046d9a6bf",
+    "checks/check_pointed.py": "e8c3517d98c453fdc39102ec0b85dab4cae6a7439f1eb96f6ac8405bc2af1c8f",
+    "checks/check_profiles.py": "aee015562a504d9f49c3789c7230a5f98a988910df8c3a9329d04aed5cf366fa",
+    "checks/check_queries.py": "2998f6ed0874d409ce7d33567db2bc96dcfbff6ed9ab7bf1b83a43fcaad6767c",
+    "checks/check_refinement.py": "965f7ebfbb8fe4c208ae896700d1ae912b39f66437e426647a9a0f31dce6807d",
+    "checks/check_refinement_algebras.py": "4cb594366d8066c9606da65e0f4e380140af2538e486aa1a549450b1c2dc2bbe",
+    "checks/check_signed.py": "b7b658a4d989b1ef2c7c5b58f6a803bf65960348fc58fade2dd39e666c07f9e0",
+    "checks/check_transcript_costs.py": "a2d4187764caa592adf7d47a87236a8da5e4aebe52b5710c69a42e2c5806bbce",
+    "checks/run_checks.py": "667d52ca7fa31d29e48cd78db3e6eeca692a7d69a95761290ffa3b53e0e416b6"
+  },
+  "selected_checks": [
+    "check_invariants",
+    "check_clopen_spectrum",
+    "check_cuts",
+    "check_overlap_recovery",
+    "check_refinement",
+    "check_refinement_algebras",
+    "check_fixed_geography",
+    "check_general_geography",
+    "check_pointed",
+    "check_profiles",
+    "check_signed",
+    "check_queries",
+    "check_adaptive",
+    "check_adaptive_strategy",
+    "check_adaptive_product",
+    "check_adaptive_triple",
+    "check_transcript_costs",
+    "check_negative_deletion_pair",
+    "check_four_auxiliary",
+    "check_adaptive_four",
+    "adaptive_upper_bounds",
+    "check_observable_cuts",
+    "check_negative_prefix"
+  ],
+  "results": [
+    {
+      "name": "check_invariants",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_invariants.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.193168,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_invariants"
+    },
+    {
+      "name": "check_clopen_spectrum",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_clopen_spectrum.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.518175,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_clopen_spectrum"
+    },
+    {
+      "name": "check_cuts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_cuts.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.923215,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_cuts"
+    },
+    {
+      "name": "check_overlap_recovery",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_overlap_recovery.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.384577,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_overlap_recovery"
+    },
+    {
+      "name": "check_refinement",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_refinement.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.366969,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_refinement"
+    },
+    {
+      "name": "check_refinement_algebras",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_refinement_algebras.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.771113,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_refinement_algebras"
+    },
+    {
+      "name": "check_fixed_geography",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_fixed_geography.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.107409,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_fixed_geography"
+    },
+    {
+      "name": "check_general_geography",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_general_geography.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.853326,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_general_geography"
+    },
+    {
+      "name": "check_pointed",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_pointed.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.269831,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_pointed"
+    },
+    {
+      "name": "check_profiles",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_profiles.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.44601,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_profiles"
+    },
+    {
+      "name": "check_signed",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_signed.py",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.13007,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_signed"
+    },
+    {
+      "name": "check_queries",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_queries.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.415473,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_queries"
+    },
+    {
+      "name": "check_adaptive",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_adaptive.py",
+        "--max-sites",
+        "7"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.337947,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_adaptive"
+    },
+    {
+      "name": "check_adaptive_strategy",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_adaptive_strategy.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.315075,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_adaptive_strategy"
+    },
+    {
+      "name": "check_adaptive_product",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_adaptive_product.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.082791,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_adaptive_product"
+    },
+    {
+      "name": "check_adaptive_triple",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_adaptive_triple.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 32.46379,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_adaptive_triple"
+    },
+    {
+      "name": "check_transcript_costs",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_transcript_costs.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.014705,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_transcript_costs"
+    },
+    {
+      "name": "check_negative_deletion_pair",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_negative_deletion_pair.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.204895,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_negative_deletion_pair"
+    },
+    {
+      "name": "check_four_auxiliary",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_four_auxiliary.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 46.550112,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_four_auxiliary"
+    },
+    {
+      "name": "check_adaptive_four",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_adaptive_four.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 146.676485,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_adaptive_four"
+    },
+    {
+      "name": "adaptive_upper_bounds",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/adaptive_upper_bounds.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.019413,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "adaptive_upper_bounds"
+    },
+    {
+      "name": "check_observable_cuts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_observable_cuts.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.7615,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_observable_cuts"
+    },
+    {
+      "name": "check_negative_prefix",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "checks/check_negative_prefix.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.034976,
+      "log": "2026-12-13-checks.txt",
+      "log_section": "check_negative_prefix"
+    }
+  ],
+  "elapsed_seconds": 266.863737,
+  "archived_on": "2026-12-13",
+  "archive_note": "Per-check logs are concatenated verbatim under named headings in the companion text file. Source hashes identify the exact checked scripts, including the dirty working-tree changes recorded at run time.",
+  "pdfs": {
+    "a-short-mereological-note.pdf": {
+      "pages": 10,
+      "sha256": "77e2a88ef6a676674ecda77b8aa16af76d1d7b05f3d82b06b85f15c2fc04fc85"
+    },
+    "finite-reconstruction.pdf": {
+      "pages": 30,
+      "sha256": "0c30605037970db6be5e61ca03b930dfa87079865a50267fca26f97794b51066"
+    }
+  }
+}

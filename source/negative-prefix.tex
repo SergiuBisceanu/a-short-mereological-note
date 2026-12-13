@@ -1,0 +1,49 @@
+% !TeX root = Finite_reconstruction.tex
+\begin{proposition}[The cost of a negative prefix]\label{prop:negative-prefix}
+Let $r$ blocks have sizes $n_i\ge4$ and put $S=\sum_i d_{n_i}$. On block $i$ define
+\[
+ \alpha_i(U)=
+ \begin{cases}
+ 1,&U=\varnothing\text{ or }U=X_i,\\
+ 0,&|U|=1,\\
+ \dfrac{|U|}{2n_i}+\dfrac{\ind_{\{|U|=n_i-1\}}}{n_i},
+       &2\le |U|<n_i.
+ \end{cases}
+\]
+Suppose the first $t$ questions along the all-negative branch have traces $U_{ji}$, and write
+\[
+                  W_t=\sum_{j=1}^t\prod_{i=1}^r\alpha_i(U_{ji}).
+\]
+If $W_t<1$, the strategy has worst-case depth at least
+\[
+                  t+S-r+\left\lceil\log_2(1-W_t)\right\rceil.
+\]
+In particular, a strategy of depth at most $S-1$ must satisfy
+\[
+                     W_t\ge 1-2^{r-t-1}\qquad(t\ge r)
+\]
+on every such prefix.
+\end{proposition}
+\begin{proof}
+Choose a deletion-star centre uniformly and independently in each block. This gives alphabets of sizes $d_{n_i}$, whose product has depth $L=S-r$. On a star each trace is constantly positive, constantly negative, or a test of one letter. Give these cases weights $1,0,\tfrac12$. A global negative removes a cylinder with weight equal to their product.
+
+For a proper nonsingleton $U$, every centre in $U$ makes it a one-letter test. Its expected contribution is $|U|/(2n_i)$. A deletion has one further centre, its omitted site, at which it is constantly positive. This adds $1/n_i$. Every other centre gives a constant negative. The expected local weight is therefore $\alpha_i(U)$. Independence and linearity show that some choice of centres leaves holes with total weight $w\le W_t$.
+
+If $W_t<1$, these holes cannot exhaust the grid. If the remaining decision tree has depth $h$, the alphabet-grid inequality \eqref{eq:grid-holes} gives $w\ge1-2^{h-L}$. Thus $h\ge L+\log_2(1-W_t)$. Taking the integer ceiling and adding the questions already asked proves the bound. If total depth is at most $S-1$, the same inequality gives $W_t\ge1-2^{r-t-1}$. When $W_t\ge1$ this necessary condition already holds. Along the negative branch all the traces are fixed, so the argument allows adaptivity and repeated questions.
+\end{proof}
+
+Call a block active when its trace is a proper nonsingleton region. Empty and full traces leave it unused, and a singleton trace makes the whole question constantly negative. For four blocks of sizes $4,4,4,5$, five questions active in all four give
+\[
+             W_5\le5\left(\frac58\right)^3\frac35
+                    =\frac{375}{512}<\frac34.
+\]
+The proposition forces all thirty-two questions. A strategy attaining thirty-one must therefore leave a block unused in one of its first five questions on the negative branch. Constantly negative questions can always be discarded. The same restriction holds for any four blocks of at least four sites with at least one of size five or larger.
+
+More generally, if $s_j$ blocks are active in question $j$, a strategy saving a question must obey
+\[
+          \sum_{j=1}^r\left(\frac58\right)^{s_j}\ge\frac12,
+          \qquad
+          \min_{1\le j\le r}s_j\le
+                     \left\lfloor\log_{8/5}(2r)\right\rfloor.
+\]
+Indeed every active trace has $\alpha_i\le5/8$, so the sum bounds $W_r$ from above. In particular, if $r\ge5$ and the first $r$ questions all use every block, then $r(5/8)^r<1/2$ and no saving is possible. The new restriction for four unequal blocks uses the larger allowance $3/4$ at the fifth question.

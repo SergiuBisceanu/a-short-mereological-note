@@ -1,0 +1,41 @@
+% Shared by A_short_mereological_note.tex and Finite_reconstruction.tex.
+\section{When only some cuts can be asked}\label{sec:observable-cuts}
+Suppose the qualitative tests allow us to draw fewer boundaries than the material inventory does. Let $\mathcal Q$ partition the finite set $X$ into cells, and allow as cut sides exactly their unions. In a finite topological space these cells are its connected components and their unions are its clopens. Atom locations may now be arbitrary subsets of $X$. In particular, we do not require them to be clopen.
+
+Join two sites whenever they lie in one qualitative cell or in one atom location. Call the resulting components $\mathcal K$. An admissible cut succeeds exactly when no edge crosses it, so its successful sides are precisely the unions of $\mathcal K$. Thus the observed cuts determine a partition coarser than $\mathcal Q$. Every such partition occurs, by putting one atom on each of its blocks.
+
+This Boolean algebra of successful sides has a standard contact description. Put $C_{\mathcal Q}(p,q)$ when some qualitative cell meets both locations. The successful cut occupants are exactly the parts with $\neg C_{\mathcal Q}(p,p^*)$. They form the Boolean subalgebra described in \cite[Lemma~3.2]{duntschli}. The question here is which inventories, and which occupants of a specified region, can realize that algebra of observed regions. Occupancy of an arbitrary $U$ is additional material information. The qualitative tests alone need not supply a name for $U$ or an answer about its occupant.
+
+\principalresult
+\begin{theorem}[Reconstruction with restricted cuts]\label{th:observable-cuts}
+Fix $\mathcal Q$ and an observed partition $\mathcal K$ coarser than it. For each block $K$ met by a nonempty region $U$, put $V_K=U\cap K$ and
+\[
+ \varepsilon_K(U)=
+ \begin{cases}
+ 1,&\text{some }Q\in\mathcal Q\text{ satisfies }Q\subseteq V_K\text{ and }Q\subsetneq K,\\
+ 0,&\text{otherwise.}
+ \end{cases}
+\]
+Across all inventories giving these admissible cut answers, the possible numbers of atoms of an occupant of $U$ in each $K$ are exactly the independent choices
+\[
+                   1\le i_K\le |V_K|-\varepsilon_K(U).
+\]
+An empty range means that $U$ cannot be occupied. Otherwise its total atom count takes every integer from the number of blocks it meets to $|U|-\sum_K\varepsilon_K(U)$. The region is occupied in every compatible inventory exactly when it is a union of observed blocks.
+\end{theorem}
+\begin{proof}
+Each observed block is occupied, and no atom crosses its boundary. Hence the choices in different blocks are independent. Work in a block $K$ and write $V=U\cap K$. Its selected atoms each need a private site in $V$, so their number is at most $|V|$. If equality holds, every site of $V$ is private to a different selected atom. These atoms are singletons and no other atom reaches $V$. A whole qualitative cell $Q\subseteq V$ would then be a separate observed block. This is impossible when $Q\subsetneq K$, proving the improved upper bound.
+
+For every $1\le i<|V|$, reserve a site $h\in V$, partition $V\setminus\{h\}$ into $i$ nonempty groups, and add $h$ to each group to obtain the selected atoms. If $K\setminus V$ is nonempty, use $(K\setminus V)\cup\{h\}$ as one further atom. Every atom has a private site, and their locations alone connect $K$. Their selected fusion fills $V$.
+
+The remaining case is $i=|V|$ with $\varepsilon_K(U)=0$. Put one singleton atom at each site of $V$. If $V\ne K$, put one further atom on $K\setminus V$. Every qualitative cell in $K$ meets this further atom, so the qualitative edges join all the singleton atoms to it. If $V=K$, the hypothesis says that $K$ is itself one qualitative cell, which already connects all its sites. This proves attainment of every choice.
+
+Unions of observed blocks are always occupied. Conversely, the inventory with just one atom per observed block occupies no other region.
+\end{proof}
+
+In particular, if $r=|\mathcal K|$ and $t$ of the observed blocks contain more than one qualitative cell, the possible numbers of atoms in the whole are exactly
+\[
+                              r,r+1,\ldots,|X|-t.
+\]
+These observations determine a unique inventory exactly when the qualitative cells are singletons and every observed block has at most two sites. A nonsingleton qualitative cell already allows hidden subdivision with no shared site. For example, take $\mathcal Q=\{ab,cd\}$ and suppose the only successful admissible sides are $\varnothing,abcd$. Any occupant of $ab$ is an atom. An occupant of $ac$ may have two atoms, as in the inventory $a,c,bd$. The qualitative cells connect its three disjoint atom locations.
+
+Giving a partition more than two labels adds no information. If all its cells are occupied, fusing the other occupants makes each cell a successful binary side. Conversely every successful side is occupied. The complete finite partition record therefore gives exactly the same algebra as the binary cuts.
