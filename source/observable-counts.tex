@@ -1,0 +1,25 @@
+% !TeX root = Finite_reconstruction.tex
+The count for a signed record extends to this restricted access. Keep the polynomial $H_Q(S)$ of passage~\ref{sec:count}, where $Q$ is a list of positive occupancy reports. For an observed block $K$, let $\mathcal Q_K$ be the qualitative cells it contains. Write $\Pi(\mathcal Q_K)$ for the set partitions of those cells. In a member $\pi$, each group $D$ is a collection of qualitative cells. Put
+\[
+ K^{\mathcal Q}_Q(K)=
+ \sum_{\pi\in\Pi(\mathcal Q_K)}
+       (-1)^{|\pi|-1}(|\pi|-1)!
+       \prod_{D\in\pi}H_Q\!\left(\bigcup_{A\in D}A\right).
+\]
+Then the rank polynomial for an arbitrary signed record is
+\[
+ F_{\mathcal Q}(\mathcal Y,\mathcal N;z)=
+ \sum_{J\subseteq\mathcal N}(-1)^{|J|}
+       \prod_{K\in\mathcal K}K^{\mathcal Q}_{\mathcal Y\cup J}(K).
+\]
+Its coefficient of $z^j$ counts the compatible inventories with $j$ atoms. All the feasibility, uniqueness and conditional-occupancy conclusions of Theorem~\ref{th:signed} apply unchanged.
+
+To prove the first formula, a product belonging to $\pi$ counts exactly the inventories whose observed component partition refines $\pi$. An inventory with $s$ observed components consequently receives total weight
+\[
+ \sum_{j=1}^{s}\left\{\!\begin{matrix}s\\j\end{matrix}\!\right\}
+                     (-1)^{j-1}(j-1)!
+       =\begin{cases}1,&s=1,\\0,&s>1,\end{cases}
+\]
+where the braces count partitions of $s$ objects into $j$ groups. This is the coefficient identity obtained from $\log(e^x)=x$, or equivalently inversion on the partition lattice. Thus only connected observed blocks remain. Multiplication over those blocks and inclusion--exclusion over the denials prove the second formula. Discrete qualitative cells recover the old count. A single qualitative cell imposes no connectivity requirement and gives $H_Q(X)$ directly.
+
+The accompanying check enumerates all $522$ inventories on one through five sites and all qualitative partitions on those sites. Direct union tables give the observed cuts and $12{,}092$ region spectra independently of the formulas. It also checks the polynomial for every such region, and for all $16{,}180$ records consisting of one positive and one negative report through four sites, including inconsistent records.

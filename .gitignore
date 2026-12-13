@@ -7,3 +7,5 @@ __pycache__/
 *.toc
 *.xdv
 source/A_short_mereological_note.pdf
+source/Finite_reconstruction.pdf
+build/

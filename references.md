@@ -1,8 +1,18 @@
 # Notes on the references
 
-*A short mereological note* · 1 December 2026
+*A short mereological note* · revised 13 December 2026
 
-Entries 1–45 follow the companion’s bibliography. The remaining entries are additional sources for the note. Each identifies the passage used and its bearing on the argument.
+The numbered entries retain the earlier reference-note order. They are independent of the numbering in each PDF. Each identifies the passage used and its bearing on the argument. Newly added sources appear first.
+
+<a name="duntschli"></a>
+
+## I. Düntsch and S. Li — contact and successful cuts
+
+[On the Homogeneous Countable Boolean Contact Algebra](https://doi.org/10.12775/LLP.2013.012), *Logic and Logical Philosophy* 22(2) (2013), 213–251. [Institutional manuscript](https://brocku.ca/mathematics-science/computer-science/wp-content/uploads/sites/109/cs1301.pdf)
+
+Lemma 3.2, printed page 8, states that the elements not in contact with their Boolean complements form a Boolean subalgebra, on which contact is material overlap. It attributes this result to Koppelberg, Düntsch and Winter, *Remarks on contact relations on Boolean algebras*, *Algebra Universalis* 68 (2012), 353–366. The preceding page describes finite contact relations through reflexive symmetric relations on atoms.
+
+For unrestricted cuts, define contact by intersection of exact locations. For restricted qualitative access, two parts are in contact when one qualitative cell meets both locations. In each case the elements not contacting their material complements are precisely the successful cut occupants. This is the established algebraic background. The new restricted-cut theorem classifies compatible occupants and their exact atom counts, and the companion counts compatible signed records.
 
 <a name="aigner"></a>
 
@@ -50,9 +60,7 @@ In §4.1, p. 32, Calosi attributes the principle formulated as (P.10), Arbitrary
 
 [Graphs on Topological Spaces](https://arxiv.org/abs/2610.14783v1)
 
-Definition 9.1 identifies the inseparability complex with the nerve of all least open neighbourhoods. Proposition 6.5 identifies its graph components with the components of the space. The proof of Theorem 7.3, equation (5), describes the closed graph neighbourhoods from which its facets can be recovered.
-
-[Theorem 7.3](https://arxiv.org/html/2610.14783v1#S7) · [Definition 9.1](https://arxiv.org/html/2610.14783v1#S9)
+The preprint studies graphs and complexes associated with topological inseparability. Its existence and collaboration are confirmed in [Cameron’s account](https://cameroncounts.wordpress.com/2026/10/15/graphs-on-topological-spaces/) and [author bibliography](https://cameroncounts.github.io/web/publ/). The note proves its finite component and minimal-row reconstruction statements directly.
 
 <a name="casativarzi"></a>
 

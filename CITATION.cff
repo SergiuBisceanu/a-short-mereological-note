@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the repository commit used for computational checks."
+title: "A short mereological note"
+authors:
+  - family-names: "Bîsceanu"
+    given-names: "Sergiu Alexandru"
+repository-code: "https://github.com/SergiuBisceanu/a-short-mereological-note"
+url: "https://github.com/SergiuBisceanu/a-short-mereological-note"
+abstract: >-
+  An inverse theory of exact-location inventories. The paper determines which
+  occupants and atom counts are compatible with observed cuts, including
+  restricted qualitative access. The companion treats signed observations,
+  reconstruction costs, and refinement at prescribed or freely chosen sites.
+keywords:
+  - mereology
+  - exact location
+  - Boolean algebras
+  - reconstruction
+  - query complexity
+preferred-citation:
+  type: article
+  title: "A short mereological note"
+  authors:
+    - family-names: "Bîsceanu"
+      given-names: "Sergiu Alexandru"
+  year: 2026
+  url: "https://github.com/SergiuBisceanu/a-short-mereological-note"
