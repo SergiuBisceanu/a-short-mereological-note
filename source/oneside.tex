@@ -1,26 +1,21 @@
 % !TeX root = A_short_mereological_note.tex
-\section{One occupied side on any number of sites}\label{sec:oneside}
-Keep $ab$ occupied, add a hundred sites outside it, and suppose every nontrivial cut of this larger whole still fails. There may now be many atoms to account for those sites. If the atoms of the remainder all stayed outside, their fusion would fill the exterior exactly and the cut would succeed. At least one of them reaches back into $ab$. At most one of the two sites can then be private to an atom of the part inside. The same count applies to any region once we know where its remainder reaches it.
+\section{How far the remainder reaches}\label{sec:oneside}
+If $p$ fills $U=abcd$ and its remainder fills $cdef$, there is room for at most two atoms in $p$. Neither $c$ nor $d$ can be private to one of them. Only $a$ and $b$ are left.
+\plate[.76]{occupied-side}{Cover the shaded columns with a finger. Each row still has a private dot.}{fig:occupied-side}
 
-\begin{samepage}
 \principalresult
-\begin{theorem}[One occupied side on $n$ sites]\label{th:oneside}
-Suppose every nontrivial cut fails on $n\ge3$ sites. Let $p$ fill a proper nonempty region $U$ of $d$ sites. Its material complement $p^*$ fills $(X\setminus U)\cup S$, where $S$ is a nonempty proper subset of $U$. Every such $S$ occurs. For fixed $S$, the possible numbers of atoms $i$ in $p$ and $j$ in $p^*$ are exactly the pairs
+\begin{theorem}[One failed cut]\label{th:oneside}
+Let $X$ be finite. If $p$ fills $U$ and the cut $U\mid (X\setminus U)$ fails, then
 \[
-              1\le i\le d-|S|,\qquad 1\le j\le n-d .
+ E(p^*)=(X\setminus U)\cup S,\qquad \varnothing\ne S\subsetneq U.
 \]
-Every compatible inventory can be constructed from an inventory on $U\setminus S$ and another on $X\setminus U$. At each site of $S$ specify which atoms are present, including at least one from each side. The admissible choices are precisely those for which the sites form one block.
+Every such $S$ occurs. For fixed $S$ the possible numbers $i,j$ of atoms of $p,p^*$ are exactly
+\[
+ 1\le i\le |U\setminus S|,\qquad 1\le j\le |X\setminus U|.
+\]
+All these possibilities remain even if we require every nontrivial cut to fail.
 \end{theorem}
-\end{samepage}
 \begin{proof}
-The locations of $p$ and $p^*$ cover $X$. Their intersection $S$ must be nonempty since the cut along $U$ fails. At a shared site $x$ there are dots $\alpha\atsite x$ and $\beta\atsite x$ from opposite sides. Such a column cannot be private to any atom. Each of the $i$ atoms of $p$ needs its own private site in $U\setminus S$ and each of the $j$ atoms of $p^*$ needs one outside $U$. Thus $S$ cannot exhaust $U$, and both upper bounds follow.
-
-On deleting $S$, every atom retains its private site. Its surviving row can still be distinguished from every union of other rows. We have the two inventories in the statement, and putting the deleted entries back recovers the original one. Conversely, specifying the entries as above preserves the private sites and makes the overlap exactly $S$. Having one block then guarantees failure of every nontrivial cut.
-
-To attain a particular pair $i,j$, partition $U\setminus S$ into $i$ nonempty groups and $X\setminus U$ into $j$. Make each group the private sites of an atom and give every atom all of $S$. The groups distinguish the atoms, and $S$ joins them into a single block.
+The failed cut forces $p^*$ back into $U$, and $p^*<1$ forces it to miss some of $U$. Erase the shared sites $S$. Each atom keeps a private site on its own side, giving the bounds. Conversely, partition $U\setminus S$ into $i$ nonempty groups and $X\setminus U$ into $j$. Add $S$ to each group to obtain the atom rows. Private sites distinguish all unions and $S$ joins the rows into one block.
 \end{proof}
-\plate[.76]{occupied-side}{Here $U=abcd$ and $S=cd$. Hide columns $c,d$. The four private dots at $a,b,e,f$ still distinguish the four atoms. Restoring those columns recovers the meetings at $c$ and $d$.}{fig:occupied-side}
-
-With $U=ab$, a remainder reaching $b$ fills exactly $X\setminus\{a\}$. Its atom count can be anything from one to $n-2$. Only on three sites is the remainder itself forced to be simple.
-
-The assumption of distinct locations matters. Replace the atom at $ab$ by two coincident atoms there. Their fusion is a divisible part at $ab$, with all the old answers to every cut and every occupancy question. The \hyperref[app:separation]{appendix} keeps locations distinct and allows each site to contain infinitely many points.
+To obtain all inventories, start with any inventories on $U\setminus S$ and $X\setminus U$. In each column of $S$ put a dot in at least one row of each side. All private sites survive. Any part completing $p$ to the whole contains $p^*$, so the cut still fails.

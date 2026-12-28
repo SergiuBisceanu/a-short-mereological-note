@@ -1,20 +1,20 @@
 % !TeX root = A_short_mereological_note.tex
 \section{Knowing where a part is and exhibiting it}\label{sec:exhibition}
-Name two proper regions covering $X$. They may overlap. Does a part fill each exactly? In Figure~\ref{fig:copies} the atom at $ab$ shares $b$ with its partner. Its copy at $de$ shares $e$. Their fusion fills $abde$. Any partner must reach $c$ and $f$, whose atoms reach back to $b$ and $e$. Exhibiting the fusion takes two shared sites.
-\plate[.78]{two-copies}{Dots mark the chosen part, rings its least covering partner. A ring around a dot marks a site they share.}{fig:copies}
+I name two proper regions covering $X$. I get one answer, yes if both are occupied and no otherwise. A yes \emph{exhibits} both occupants. Suppose I know the blocks $abc$ and $def$ and may allow one shared site per cover. Can I tell whether $abde$ is occupied?
 
-In general $p$ and a partner $q$ cover the whole exactly when $p\vee q=1$, or equivalently $p^*\le q$. The least partner is $p^*$, and the unavoidable overlap has size $|E(p)\cap E(p^*)|$. On the hypergraph of atom locations this is the connectivity function of Robertson and Seymour \cite[\S3]{robertson}.
+\plate[.83]{two-copies}{Dots mark a part, rings its least partner. A ring around a dot marks a shared site.}{fig:copies}
+
+In Figure~\ref{fig:copies} I get yes for $ab$ with $bcdef$ and for $de$ with $abcef$. So the parts at $ab$ and $de$ fuse to fill $abde$. Yet I cannot exhibit their fusion. To reach $c$ and $f$ its partner must take the atoms at $bc$ and $ef$, sharing both $b$ and $e$. Compare Bittner and Smith on a sum of cells without a cell of its own~\cite[\S3.5]{bittner}.
+
+\begingroup\interlinepenalty=10000
+The least partner is $p^*$ since $p\vee q=1$ iff $p^*\le q$. With atom locations as edges, $|E(p)\cap E(p^*)|$ is Robertson and Seymour's connectivity function~\cite[\S3]{robertson}. Its maximum is Max Cut on the dual hypergraph, with atoms as vertices and one edge per site, counting repetitions~\cite[\S1]{maxcut}.\par\endgroup
 
 \begin{theorem}[Locating and exhibiting parts]\label{th:overlap}
-Fix the cut blocks $C$ and put $d_C=\max(|C|-2,0)$. Allow covers by two proper nonempty regions with at most $k$ shared sites. The least $k$ for which the answers determine any compatible inventory is $\max_C d_C$. The least $k$ for which every proper nonzero part can itself appear on a successful cover, in every such inventory, is $\sum_C d_C$.
+Fix the blocks of a finite nonempty $X$. For each block $C$ put $d_C=\max(|C|-2,0)$. Allow covers sharing at most $k$ sites. The least $k$ for which the answers determine every compatible inventory is $\max_C d_C$. To exhibit every proper nonzero part in every such inventory the least $k$ is $\sum_C d_C$.
 \end{theorem}
 \begin{proof}
-Where $p$ and $p^*$ both have atoms in $C$, each has a private site. They can share at most $d_C$ sites. Summing over blocks gives room to exhibit every $p$ with $p^*$. For identification, work one block at a time. Put the other blocks on the opposite side. With $d_C$ shared sites allowed, each occupied proper region of $C$ can appear on a cover. These regions and the whole blocks give every occupied region by union.
+Where $p$ and $p^*$ both have atoms in $C$, each has a private site. They share at most $d_C$ others. Adding gives the exhibition bound. For identification, work one block at a time. Once $k\ge d_C$, each occupied proper nonempty subset of $C$ appears on a successful cover, since the remainder of its occupant takes all other blocks. These subsets and the blocks generate every occupied region by union. The minimal nonempty ones locate the atoms.
 
-For sharpness give each block of at least three sites two atoms, with one private site apiece and all other sites shared. A cover exhibiting either atom needs $d_C$ shared sites. Below that allowance we could replace the two atoms of a largest block by one and keep every answer. Now take one atom from each of the divided blocks. Any partner for their fusion contains all the atoms left out, so the shared sites of every divided block occur on the same cover. When all blocks have at most two sites, disjoint cuts suffice.
+For sharpness put two atoms in each block of size at least three, with one private site apiece and all other sites shared. A successful side meeting such a block $C$ only partly takes one atom there. Its partner must take the other. Both sides therefore contain all $d_C$ shared sites. If $k<d_C$, each successful side takes all of $C$ or none, so replacing its two atoms by one changes no answer. Now fuse one atom from each divided block. Exhibiting that fusion costs all the shared sites at once. If no block divides, disjoint cuts suffice.
 \end{proof}
-In $r$ copies, locating the chosen atoms takes one shared site per cover. Exhibiting their fusion takes $r$. Compare Bittner and Smith on a sum of cells without a cell of its own \cite[\S3.5]{bittner}.
-
-Distinguish finer places in Figure~\ref{fig:wholes}. Keep every old answer and let every new cut fail. Could the occupants of $ab$ and $bc$ share a part $s\ne0$? Only over $b$. One place there must miss $s$, or it would fill $b$. Another must miss its remainder $s^*$, or the remainder would fill the whole. A third must hold both, or a cut would divide them. All three are needed over $b$, and three suffice.
-
-If there are infinitely many atoms and finitely many old sites, one site must contain infinitely many private places. Let one old atom fill sites $1,2,3,\ldots$, and split each site in two. Over $n$ put atom $n$ alone at the first place and every atom at the second. A nonempty proper fusion misses the private place of an omitted atom but reaches its neighbour. It thus fills no region made of whole old sites, and it meets its remainder at every second place. Two places per site suffice. The \href{finite-reconstruction.pdf}{companion} treats any prescribed map between the scales.\par
+In $r$ copies, one shared site per cover lets me identify all the atoms. To exhibit the fusion of one atom from each copy I need all $r$ meeting sites on the same cover.\par

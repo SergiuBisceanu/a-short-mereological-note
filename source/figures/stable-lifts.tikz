@@ -5,7 +5,7 @@
 \path[use as bounding box] (0,0) rectangle (396,112);
 \tikzset{
   ring/.style={circle,draw=black!94,fill=white,minimum size=10.8pt,
-    inner sep=0pt,outer sep=0pt,line width=.8pt}}
+    inner sep=0pt,outer sep=0pt,line width=.8pt,partner/.try}}
 
 \foreach \panelx/\panelname in {119/The simple,303/The compound}{
   \node[heading] at (\panelx,106) {\panelname};
@@ -44,9 +44,9 @@
 \node[smalllabel] at (16,45) {At $abc$};
 \foreach \truthx/\atomx/\facetx/\ruleleft/\ruleright in {
     63/121/179/39/203,248/306/364/224/389}{
-  \node[smalllabel] at (\truthx,45) {Truth set $\widehat U$};
-  \node[smalllabel] at (\atomx,45) {Any atom inside?};
-  \node[smalllabel] at (\facetx,45) {Facet $I\setminus\widehat U$};
+  \node[smalllabel] at (\truthx,45) {\truthheading};
+  \node[smalllabel] at (\atomx,45) {\insideheading};
+  \node[smalllabel] at (\facetx,45) {\facetheading};
   \draw[line width=.35pt,black!68] (\ruleleft,38.2)--(\ruleright,38.2);
 }
 

@@ -1,23 +1,15 @@
 % !TeX root = A_short_mereological_note.tex
-\section{From a division of places to a division of the whole}\label{sec:material}
-A whole occupies three sites, $a,b,c$. A \emph{site} is the name the record gives to places it groups together. Here each name stands for a single place. Draw a line around $ab=\{a,b\}$. The \emph{cut} $ab\mid c$ succeeds if one part fills exactly the inside and another exactly the outside. There are three nontrivial cuts. Suppose all three fail.
+\section{Three sites}\label{sec:material}
+Mark a third place $b$ between $a$ and $c$. Draw a line around $ab=\{a,b\}$. A \emph{cut} succeeds if each side is the exact location of a part. In both drawings the cut $ab\mid c$ fails.
 
-In the left drawing of Figure~\ref{fig:wholes} the whole $h$ is a \emph{simple}. It extends over three places and has no proper nonzero part \cite[\S3.3.2]{varzi}. The compound on the right has two \emph{atoms}, $P$ and $T$. An atom is a nonzero material part with no smaller nonzero part. Write $p\atsite x$ when part $p$ is present at site $x$. Read across the row for $P$. It has a dot at $a$ and another at $b$. One indivisible thing extends over both places. Read down the column at $b$. It has a dot for $P$ and another for $T$. Two things are present at one place, though they have no nonzero part in common \cite[\S3.1]{leonard}.
-\plate[.79]{exact-locations}{The dot in row $P$, column $b$ reads $P\atsite b$. Shading marks the inside of the cut $ab\mid c$ in both drawings.}{fig:wholes}
+\plate[.81]{exact-locations}{Read across a row to see where one atom extends. Read down column $b$ to count how many atoms are there. The line encloses the same two sites in both drawings.}{fig:wholes}
 
-Why did $ab\mid c$ fail? In the simple, neither side has an occupant of its own. In the compound, $P$ fills the inside exactly. Write $E(P)=ab$ for its exact location. Outside the line we find $T$, which also reaches back inside at $b$. Nothing fills $c$ alone.
+On the left the whole is a \emph{simple}, an extended thing with no proper nonzero part \cite[\S3.3.2]{varzi}. On the right it has two indivisible parts, or \emph{atoms}. $P$ fills $ab$. If I take it away, I am left with $T$ at $bc$. At $b$ both atoms were present, though they had no nonzero part in common \cite[\S3.1]{leonard}. The region outside the line is $c$. The material remainder reaches back inside at $b$.
 
-Henceforth I call a region \emph{occupied} when some part fills it exactly. Thus $P\atsite b$, yet no part fills $b$ alone. Now suppose we know that $ab$ is occupied. Assume the parts form a finite Boolean algebra, distinct parts have distinct recorded locations, and fusion takes locations to their union. Each atom then needs a \emph{private site}, one reached by no other atom. Otherwise the other atoms together would be a proper part with the same location as the whole. Site $a$ is private to $P$, which also extends to $b$.
+Write $E(p)$ for the sites at which $p$ is present, and $p\atsite x$ for $x\in E(p)$. I call $U$ \emph{occupied} if $E(p)=U$ for some $p$. Thus $P\atsite b$, yet $b$ alone is unoccupied. I assume that the parts form a Boolean algebra. I write $1=h$ for the whole, $p^*$ for the material complement of $p$ and $p\vee q$ for the fusion of $p$ and $q$. On the set $X$ of sites I require $E$ to be injective and
+\[
+  E(0)=\varnothing,\qquad E(1)=X,\qquad E(p\vee q)=E(p)\cup E(q).
+\]
+Thus $p$ is part of $q$ ($p\le q$) iff $E(p)\subseteq E(q)$. Indeed, inclusion gives $E(p\vee q)=E(q)$, whence $p\vee q=q$. A proper part must miss at least one site of the larger part.
 
 \input{three-sites}
-
-An \emph{inventory} gives the exact location $E(p)$ of each part $p$. Read its row across the set $X$ of sites and compare it with the row for $q$.
-\[
-  E(p)=\{x\in X:p\atsite x\},\qquad
-  p\le q\ \Longleftrightarrow\ E(p)\subseteq E(q).
-\]
-Here $p\le q$ means that $p$ is part of $q$, and $p\vee q$ is their fusion. Its location is $E(p)\cup E(q)$. If $E(p)\subseteq E(q)$, the fusion has the same location as $q$ and therefore is $q$. The converse follows by taking locations. The zero part occupies nothing and the whole fills $X$. The material complement $p^*$ is the fusion of the atoms left when $p$ is set aside. In the drawing $P^*=T$ fills $bc$. The set complement of $ab$ is just $c$. Any cover of $X$ by regions with a private site apiece can serve as the atom rows. Their private sites distinguish all unions \cite[\S2]{hearne}. Two atoms that meet need at least three sites, one apiece and one in common.\footnote{The Nicomachean passage in \emph{The Theology of Arithmetic} likens the triad to an unyielding person. Its units cannot be divided into two equal shares \cite[p.~52 and n.~7]{psIamblichus}. Nick Land asks whether three is ``the smallest unit of irreducible non-unity'' \cite{landPost}. Of the two atoms in Figure~\ref{fig:wholes}, only $P$ reaches $a$ and only $T$ reaches $c$. The two atoms meet at $b$.}
-
-An $n$-site inventory fixes the number of columns. The number of atom rows is still to be found. An entire interval might bear the name $b$. If $W$ is the set of finer places, write $\rho(w)$ for the site name of $w$ and $L(p)$ for all the places $p$ reaches. Then $E(p)=\{\rho(w):w\in L(p)\}$. Two atoms recorded at $b$ could lie at opposite ends of the interval. The union of the cells named in the row is $\rho^{-1}(E(p))$. It equals the finer extent exactly when $p$ fills every cell it reaches. In Figure~\ref{fig:wholes} each site is already a single place.
-
-From $a$ we can follow $P$ to $b$, change there to $T$, and reach $c$. Sites joined by such chains form a \emph{block}. A cut succeeds precisely when it keeps every block intact. Occupants of disjoint complementary sides fuse to the whole, so each atom must belong to one side. Conversely, if no atom crosses, the atoms on each side fuse to fill it \cite[Prop.~3.5]{jarvinen}.

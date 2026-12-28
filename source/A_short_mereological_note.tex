@@ -1,16 +1,20 @@
 % !TeX program = xelatex
+\PassOptionsToClass{11pt}{amsart}
 \input{preamble}
 \title{A short mereological note}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \input{folio-style.tex}
-\geometry{left=.78in,right=.78in,top=.65in,bottom=.62in}
-\linespread{.965}
+\input{crimson.tex}
+\geometry{a4paper,top=.62in,bottom=.72in,footskip=24pt,left=.74in,right=.68in}
+\linespread{.96}
 \hypersetup{pdftitle={A short mereological note},
   pdfauthor={Sergiu Alexandru B\^{\i}sceanu},
-  pdfsubject={From Evans and stable inequality to the Hausdorff condition, supported divisions, and material parts}}
-\def\paperrefkeys{bittner,calosi,cameron,chen,dempster,dowker,dunham,evans,grilletti,hearne,hockemeyer,horgan,jarvinen,kemoto,landPost,leibniz,leonard,lewisEvans,levine,maclane,mahoozi,mcmorris,minian,mormann,paasch,psIamblichus,robertson,spendlove,stacksComponents,stacksHausdorff,steen,varzi,varzi1996,wiseman}
+  pdfsubject={Exact location, failed cuts and the indivisibility of a part}}
+\def\paperrefkeys{bittner,calosi,cameron,chen,dempster,dowker,evans,grilletti,hearne,hockemeyer,horgan,jarvinen,kemoto,landPost,leibniz,leonard,lewisEvans,maclane,maxcut,mahoozi,mcmorris,minian,mormann,paasch,psIamblichus,robertson,spendlove,stacksComponents,stacksHausdorff,steen,varzi,varzi1996,wiseman}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}\input{abstract}\end{abstract}
 \maketitle
 \pagestyle{folio}
@@ -18,18 +22,15 @@
 \widowpenalty=10000 \clubpenalty=10000
 \input{opening}
 \input{material-example}
+\input{inverse}
+\input{oneside}
+\input{material-conclusion}
+\input{tested-regions}
 \input{stability}
 \input{topology}
 \input{facets}
 \input{occupants}
-\input{inverse}
-\input{oneside}
-\input{tested-regions}
-\input{material-conclusion}
 \input{closing}
-\enlargethispage{12pt}
-\renewcommand{\bibliofont}{\normalfont\fontsize{9.5pt}{9.55pt}\selectfont}
-\input{references}
-\clearpage
 \input{separation-appendix}
+\input{references}
 \end{document}

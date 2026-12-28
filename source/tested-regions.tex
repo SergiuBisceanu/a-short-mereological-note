@@ -1,33 +1,4 @@
 % !TeX root = A_short_mereological_note.tex
-\section{What can be recovered on four and five sites}\label{sec:tested}
-The deletion at $s$ asks whether anything fills $X\setminus\{s\}$ exactly. On three sites it leaves a pair, on four a triple. With atoms at $ab,bcd$, a part lies inside $abd$ although nothing fills that triple.
+Return to the first drawing of the compound and resolve $a$ into $a_1,a_2$. Replace the row $ab$ by two rows $a_1b,a_2b$, leaving $bc$ alone. The old question about $ab$ asks whether anything fills \emph{all} of $a_1a_2b$. Every old answer survives and every new nontrivial cut fails. Yet what fills the old pair now divides. We have three sites where we counted two.
 
-Once every pair and deletion on four sites has been tested, only the singletons remain. If the deletion at $s$ succeeds, every atom left out needs a private site outside it. There is only $s$. Thus exactly one atom is left out and $s$ is its only private site. Conversely, omitting an atom with just one private site fills that deletion \cite[Thm.~1(i)]{hockemeyer}. A failed deletion rules out a singleton occupant there.
-
-For a successful deletion, pair the fusions reaching $s$ by adding or removing an atom from the occupied deletion. Let $d_s$ count occupied regions containing $s$ and at least one other site, including $X$. The count includes both members of every pair unless it omits the singleton $\{s\}$. Hence the singleton is occupied exactly when $d_s$ is odd. With atoms at $ab,bcd$, we count $ab$ and the whole, so $d_a=2$. With atoms at $a,bcd$, only the whole counts. Its missing partner fills $\{a\}$.
-
-On five sites a deletion leaves four places, so a triple too can be missing from the count. The simple at $abcde$ and the compound with atoms at $abc,cde$ agree on every cut, pair and deletion. Only the compound has a part filling $abc$.
-
-\begin{samepage}
-\begin{theorem}[Four and five sites]\label{th:small-recovery}
-Without the cut record, the occupied pairs and deletions determine every part on four sites. On five they do so exactly when a pair is occupied or exactly two deletions are occupied. With no occupied pairs, fix the sites whose deletions succeed. Each summand in the last row counts inventories with the same cuts.
-\begin{center}\normalfont\fontsize{9.5pt}{10.8pt}\selectfont
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Positive deletions & $0$ & $1$ & $2$ & $3$\\\midrule
-Compatible inventories & $16$ & $7$ & $1$ & $4$\\
-Grouped by cut record & $16$ & $6+1$ & $1$ & $1+1+1+1$\\\bottomrule
-\end{tabular}
-\end{center}
-\end{theorem}
-\end{samepage}
-For the sixteen in the first column every atom needs two private sites, since every deletion fails. Two disjoint atoms would fill a pair and a triple, yet every pair failed. A compound therefore has two atoms with one shared site and two private sites apiece. Choose their meeting place in five ways and pair the remaining four sites in three ways. The simple makes sixteen, all with the same cuts. See \href{finite-reconstruction.pdf}{passage~5 of the companion} for the other cases.
-
-Suppose the only occupied pairs are $xa_1,\ldots,xa_r$, only the deletions of the $a_i$ succeed, and every nontrivial cut fails. Let $2h$ other sites remain, with $r,h\ge1$. Each pair has an atom, private at $a_i$ and shared at $x$ (Theorem~\ref{th:oneside}). At least one further atom reaches the remaining sites. Each needs two private sites there, since a lone private site would give another positive deletion. Partition the $2h$ sites into any $j$ groups of size at least two and give $x$ to each group. The same answers locate the $r$ named atoms and permit every total from $r+1$ to $r+h$.
-
-\smallskip
-No atom crosses a known cut. A question can. Name a region on each side and ask whether a part fills their union. A yes settles both local questions. A no leaves open which side failed.
-
-\begin{conjecture}[Adaptive reconstruction across cut blocks]\label{conj:note-direct}
-For known block sizes $n_1,\ldots,n_r$, the minimum worst-case number of exact-location questions needed to identify the inventory is $\sum_i d(n_i)$, with each question chosen in light of earlier answers. Here $d(1)=d(2)=0$ and $d(n)=2^{n-1}-2$ for $n\ge3$.
-\end{conjecture}
-For four blocks of four sites the \href{finite-reconstruction.pdf}{companion} proves that twenty-four questions are necessary. Learning the blocks separately always achieves the sum in the conjecture. To beat it, questions about both sides of a cut would have to save at least one question even on the hardest inventory.
+The \href{https://github.com/SergiuBisceanu/a-short-mereological-note/blob/main/finite-reconstruction.pdf}{companion, \emph{Finite reconstruction and the logic of cuts}}, treats changes of scale and what one can recover by asking about single regions. For example, $X\setminus\{s\}$ is occupied iff $s$ is some atom's only private site \cite[Thm.~1(i)]{hockemeyer}. On four sites these answers and the occupied pairs determine every part. On five sites a simple at $abcde$ and two atoms at $abc,cde$ agree on all those answers and every cut. Only the latter has a part at $abc$.

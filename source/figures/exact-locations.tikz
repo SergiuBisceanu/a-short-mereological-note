@@ -7,9 +7,9 @@
   \begin{scope}[shift={(\offset,0)}]
     \node[heading] at (-12,87) {\title};
     \node[tag] at (-72,65) {Atom};
-    \node[tag] at (0,65) {Sites (dot means present)};
+    \node[tag] at (0,65) {\siteheading};
     % The outline encloses the same two site columns in each account.
-    \draw[draw=black!52,fill=black!4,line width=.54pt,rounded corners=12pt]
+    \draw[draw=black!52,fill=black!4,line width=.54pt,rounded corners=12pt,cut outline/.try]
       (-55,3) rectangle (11,57);
     \foreach \column/\site in {-44/a,0/b,44/c}{
       \node[tag] at (\column,49) {$\site$};

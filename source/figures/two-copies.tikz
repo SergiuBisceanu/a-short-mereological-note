@@ -22,7 +22,7 @@
   150/41,174/41,219/41,243/41,267/41,
   126/25,150/25,174/25,243/25,267/25,
   150/6,174/6,243/6,267/6}
-  \draw[line width=.75pt] (\x,\y) circle[radius=3.8pt];
+  \draw[line width=.75pt,partner/.try] (\x,\y) circle[radius=3.8pt];
 \foreach \x/\y in {
   126/41,150/41,
   219/25,243/25,

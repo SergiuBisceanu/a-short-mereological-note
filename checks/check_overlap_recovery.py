@@ -42,11 +42,16 @@ def check_thresholds(sites, blocks, inventories):
     return answers
 
 
+def combine_blocks(blocks):
+    """All inventories with the prescribed cut blocks, including mixed fusions."""
+    local = [records_on(block)[frozenset((frozenset(), block))] for block in blocks]
+    return [frozenset(frozenset.union(*parts) for parts in product(*choice))
+            for choice in product(*local)]
+
+
 def check_two_blocks():
     blocks = (frozenset("abc"), frozenset("def"))
-    local = [records_on(block)[frozenset((frozenset(), block))] for block in blocks]
-    inventories = [frozenset(u | v for u in left for v in right)
-                   for left, right in product(*local)]
+    inventories = combine_blocks(blocks)
     assert len(set(inventories)) == len(inventories) == 16
     answers = check_thresholds(frozenset.union(*blocks), blocks, inventories)
     assert answers[:3] == [(1, False), (16, False), (16, True)]
@@ -73,6 +78,18 @@ def check_two_blocks():
           "budget 2 first exhibits every proper part in every inventory.")
 
 
+def check_unequal_blocks():
+    # Each cover has a single joint answer. Even allowing questions across
+    # both blocks, one shared site cannot resolve the four-site block.
+    blocks = (frozenset("abc"), frozenset("defg"))
+    inventories = combine_blocks(blocks)
+    assert len(set(inventories)) == len(inventories) == 4 * 23
+    answers = check_thresholds(frozenset.union(*blocks), blocks, inventories)
+    assert answers[:4] == [(1, False), (68, False), (92, False), (92, True)]
+    print("Three and four sites: budget 2 identifies all 92 inventories; "
+          "budget 3 first exhibits every proper part in every inventory.")
+
+
 if __name__ == "__main__":
     record_count = inventory_count = 0
     for size in range(1, 6):
@@ -87,3 +104,4 @@ if __name__ == "__main__":
     print(f"Both sharp thresholds hold for {record_count} cut records "
           f"and {inventory_count} inventories on up to five sites.")
     check_two_blocks()
+    check_unequal_blocks()

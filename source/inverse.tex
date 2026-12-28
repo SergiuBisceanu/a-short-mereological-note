@@ -1,14 +1,21 @@
 % !TeX root = A_short_mereological_note.tex
-\section{Running the cut record backwards}\label{sec:inverse}
-The answers to the disjoint cuts of the discrete sites still carry information after the atom rows have been erased. Each block is recognizable as a smallest nonempty successful side. One block gives Varzi's condition of self-connection when contact means intersection of locations \cite[eq.~(48)]{varzi1996}. Each nontrivial cut then tells us that an atom crossed its boundary. It can leave open whether one side has an occupant of its own.
+\section{What the cuts determine}\label{sec:inverse}
+Suppose all three cuts fail. A part filling a singleton would leave exactly the other two sites to its remainder. Hence every proper nonzero part fills a pair. An \emph{inventory} records the exact locations of all parts. Here it suffices to list the atoms' locations. Two questions distinguish the four possibilities~\cite{wiseman}.
+\begin{center}\fontsize{9.5pt}{10.8pt}\selectfont
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& \multicolumn{2}{c}{Is $bc$ occupied?}\\
+\cmidrule(lr){2-3}
+Is $ab$ occupied? & No & Yes\\
+\midrule
+No  & Simple at $abc$ & Atoms at $ac,bc$\\
+Yes & Atoms at $ab,ac$ & Atoms at $ab,bc$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If I allow coincident parts I can replace $P$ by two atoms, both at $ab$. Their fusion is divisible, yet every cut and every occupancy question gets its old answer.
 
-\begin{theorem}[What the cuts determine]\label{th:inverse}
-A nonempty region $U$ is occupied in every inventory with the given cuts exactly when it is a union of blocks. It is occupied in some such inventory exactly when it takes at least two sites from every block it meets only partly. If so, its occupant can contain any number of atoms from $r$ to $|U|-t$, inclusive, where $r$ counts the blocks it meets and $t$ those in which it takes at least two sites.
-\end{theorem}
-\begin{proof}
-The atoms in a block fuse to fill it, and one atom per block gives an inventory in which only unions of blocks are occupied.
+\begingroup\interlinepenalty=10000
+On finite $X$, injectivity leaves only finitely many parts. Each is the fusion of its atoms. Erase one atom's row. Since the others no longer fill the whole, a column has lost its only dot. Such a site is \emph{private} to that atom. Conversely, rows covering $X$ with a private site apiece give an inventory. Their private dots tell us which rows went into any union~\cite[\S2]{hearne}.\par\endgroup
 
-Suppose a part fills $U$ and call its atoms selected. In a block which $U$ meets only partly, a chain of meeting atoms runs from a selected atom to one left out of the part. Where the chain crosses, $U$ contains both the shared site and the selected atom's private site. If $U$ takes $d\ge2$ sites of a block, at most $d-1$ selected atoms can fit there. With $d$ selected atoms each of those sites would be private to a different one. Each would then be a one-site block.
-
-One shared site suffices to keep the block together. Reserve one of the $d$ sites, partition the rest into $k$ nonempty groups, and adjoin the reserved site to each. Any sites of the block outside $U$ form one further atom with the reserved site. This realizes every $k$ from $1$ to $d-1$. Give each untouched block one atom. A singleton block in $U$ contributes its one atom. These independent ranges add to the full interval from $r$ to $|U|-t$.
-\end{proof}
+Join two sites whenever one atom reaches both. In Figure~\ref{fig:wholes} I can go from $a$ to $b$ along $P$ and from $b$ to $c$ along $T$.\footnote{Nick Land asks whether three is ``the smallest unit of irreducible non-unity'' \cite{landPost}. Compare the Nicomachean passage on the triad \cite[p.~52 and n.~7]{psIamblichus}. Here two meeting atoms need three sites, one private to each and one in common.} Call the components \emph{blocks}. A cut succeeds iff it keeps each block intact. Occupants of complementary sides fuse to the whole, so each atom lies on one side. Conversely, if none crosses, the atoms on each side fill it~\cite[Prop.~3.5]{jarvinen}. The blocks are the smallest nonempty successful sides. One block gives Varzi's self-connection for contact by intersection of locations~\cite[eq.~(48)]{varzi1996}.

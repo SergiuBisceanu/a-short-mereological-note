@@ -1,8 +1,6 @@
 # Notes on the references
 
-*A short mereological note* · 1 December 2026
-
-Entries 1–45 follow the companion’s bibliography. The remaining entries are additional sources for the note. Each identifies the passage used and its bearing on the argument.
+These notes cover [A short mereological note](a-short-mereological-note.pdf) and its companion, [Finite reconstruction and the logic of cuts](finite-reconstruction.pdf). The numbering is local to this list.
 
 <a name="aigner"></a>
 
@@ -16,7 +14,7 @@ Their edge-search problem asks whether a named vertex is an endpoint of an unkno
 
 [Learning a Hidden Hypergraph](https://www.jmlr.org/papers/v7/angluin06a.html)
 
-Section 1 defines an edge-detection query. Does the chosen set contain an entire edge? With atom locations as edges, the minimal regions returning yes are precisely those locations, since each atom has a private site. The paper allows queries on arbitrary sets. The containment test in the note asks whether any part fits inside the region left by deleting one site from the whole. With several cut blocks, a part in another block always fits. Exact occupancy asks whether some part fills the entire remaining region. [Article text, p. 2215](https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf#page=1)
+Section 1 defines an edge-detection query. Does the chosen set contain an entire edge? With atom locations as edges, the minimal regions returning yes are precisely those locations, since each atom has a private site. The paper allows queries on arbitrary sets. The companion’s containment test asks whether any nonzero part fits inside the region left by deleting one site from the whole. With several cut blocks, a part in another block always fits. Exact occupancy asks whether some part fills the entire remaining region. [Article text, p. 2215](https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf#page=1)
 
 There is an older description in voting theory. Call a region winning if it contains an entire atom. A site is a *veto player* if it belongs to every winning region, equivalently to every minimal winning region. Omitting it makes the remaining region lose. This describes the containment answers on a block. The inverse question adds the successful cuts and asks which atom locations the combined record forces. [Ishikawa and Nakamura (1979), §3, p. 228](https://orsj.org/wp-content/or-archives50/pdf/e_mag/Vol.22_03_225.pdf#page=4) · [Aziz (2008), Proposition 4.4](https://arxiv.org/pdf/0809.0519#page=5)
 
@@ -32,7 +30,7 @@ In I.2 Aristotle considers an argument for indivisible magnitudes. Suppose that 
 
 [A Theory of Granular Partitions](https://www.acsu.buffalo.edu/~bittner3/tgp.pdf)
 
-Section 3.5 observes that two cells of a partition can have a mereological sum for which the partition has no cell. The overlap theorem in the note considers every cover within a given overlap allowance and asks when their answers determine the exact location of such a sum.
+Section 3.5 observes that two cells of a partition can have a mereological sum for which the partition has no cell. Theorem 2 of the note asks how much overlap suffices to identify all parts and how much is needed to exhibit each one. A cover gives one answer, yes if both regions have exact occupants.
 
 [Chapter text, §3.5](https://www.acsu.buffalo.edu/~bittner3/tgp.pdf#page=7)
 
@@ -82,7 +80,7 @@ Theorem 5.1 characterizes graphs realized by intersections of minimal open neigh
 
 [Upper and Lower Probabilities Induced by a Multivalued Mapping](https://doi.org/10.1214/aoms/1177698950)
 
-Equations (1.1) and (1.2) define the upper and lower inverse images of a set under a multivalued mapping. For a named atom, the first asks whether its location meets the region and the second whether it lies wholly inside. Taking the region to be all sites except one, the second question fails exactly when the atom occupies that omitted site. This is the incidence bit supplied by a coatom evaluation.
+Equations (1.1) and (1.2) define the upper and lower inverse images of a set under a multivalued mapping. For a named atom, the first asks whether its location meets the region and the second whether it lies wholly inside. Over discrete sites, taking the region to be all sites except one, the second question fails exactly when the atom occupies that omitted site. This is the incidence bit supplied by a coatom evaluation.
 
 [Article text](https://www.stat.purdue.edu/~chuanhai/projects/DS/docs/67Annals.pdf)
 
@@ -106,7 +104,7 @@ Dowker associates two simplicial complexes to a relation. On either side, a fini
 
 [Can There Be Vague Objects?](https://sites.ualberta.ca/~francisp/Phil428.526/EvansVagueObjects78.pdf)
 
-The note reads the metaphysics of identity in the argument as Leibnizian. A difference genuinely attributable to one object and absent from the other suffices to tell them apart. In lines (2), (4) and (5), Evans attributes to one referent a property the other lacks and infers that they are distinct. His final paragraph appeals to further modal assumptions to reach definite inequality. Bîsceanu asks what happens when two readings of a single thing vary continuously. For their inequality to persist locally is for the readings to differ throughout some neighbourhood of the setting. That is the sense of the box in (Stab). Even a difference that persists leaves open whether distinct material parts occupy the two places.
+The note reads the metaphysics of identity in the argument as Leibnizian. A difference genuinely attributable to one object and absent from the other suffices to tell them apart. In lines (2), (4) and (5), Evans attributes to one referent a property the other lacks and infers that they are distinct. His final paragraph appeals to further modal assumptions to reach definite inequality. Bîsceanu asks what happens when two readings of a single thing vary continuously. The additional premise (Stab) requires that whenever they differ, they differ throughout some neighbourhood of the setting. Even a difference that persists leaves open whether distinct material parts occupy the two places.
 
 [Journal record](https://doi.org/10.1093/analys/38.4.208)
 
@@ -126,7 +124,7 @@ Section 1 defines the cut size by counting hyperedges that meet both sides. For 
 
 [Composition and the Logic of Location: An Argument for Regionalism](https://academic.oup.com/mind/article-abstract/129/513/159/5237033)
 
-Section 3 of the authors’ manuscript gives a countermodel in which materially disjoint objects have overlapping exact locations. The authors call the coincidence of spatial and material overlap the Overlap principle. The note identifies its exact consequence for the visibility of all parts in a fixed finite inventory. The union rule for fusions and the inverse question are specified separately in the note.
+Section 3 of the authors’ manuscript gives a countermodel in which materially disjoint objects have overlapping exact locations. The authors call the coincidence of spatial and material overlap the Overlap principle. The companion shows that each cut record admits exactly one inventory satisfying this principle, with a single atom per block.
 
 [Authors’ text](https://philarchive.org/archive/GILCAT-8)
 
@@ -136,7 +134,7 @@ Section 3 of the authors’ manuscript gives a countermodel in which materially 
 
 [Esakia Duals of Regular Heyting Algebras](https://doi.org/10.1007/s00012-023-00833-5)
 
-Proposition 3.3 says that a regular proposition holds at a profile precisely when it holds at every maximal extension of that profile. Theorem 3.4, attributed there to Esakia, identifies the Boolean algebra of regular propositions by restriction to the maximal elements. In a finite poset a coatom omits one maximum. Its truth set therefore consists of the profiles outside that maximum’s downset. The note uses this specialization to identify the incidence information a cut record leaves open.
+Proposition 3.3 says that a regular proposition holds at a profile precisely when it holds at every maximal extension of that profile. Theorem 3.4, attributed there to Esakia, identifies the Boolean algebra of regular propositions by restriction to the maximal elements. In a finite poset a coatom omits one maximal profile. Its truth set consists of the profiles outside that profile’s downset. The note uses this specialization to identify the incidence information a cut record leaves open.
 
 <a name="hearne"></a>
 
@@ -154,7 +152,7 @@ In §2, equation (1), Hearne and Wagner count minimal covers by assigning the po
 
 [Using the Basis of a Knowledge Space for Determining the Fringe of a Knowledge State](https://doi.org/10.1006/jmps.1997.1170)
 
-Theorem 1(i), p. 276, computes the *inner fringe* of a state from its basis. Applied to a whole block, deleting a site leaves an occupied region precisely when the basis members that avoid that site cover the rest of the block. Here the basis consists of the atom locations. The note asks the inverse question. Given the cut blocks and some of these deletion answers, when are the atom locations forced?
+Theorem 1(i), p. 276, computes the *inner fringe* of a state from its basis. Applied to a whole block, deleting a site leaves an occupied region precisely when the basis members that avoid that site cover the rest of the block. Here the basis consists of the atom locations. The companion asks when the cut blocks and a selection of these deletion answers force the atom locations.
 
 <a name="horgan"></a>
 
@@ -296,7 +294,7 @@ In the excerpt headed “From Nicomachus’ Theology”, the triad is likened to
 
 [Graph Minors. X. Obstructions to Tree-Decomposition](https://doi.org/10.1016/0095-8956(91)90061-N)
 
-Section 3, p. 159, defines the connectivity of an edge subset in a fixed hypergraph by counting the vertices incident with edges on both sides. For a material part these are the sites it shares with its material complement. The proposition on separation at a given part fixes the cut record and a region admitting an occupant, and finds the least value across compatible inventories that realize the specified region as an exact location.
+Section 3, p. 159, defines the connectivity of an edge subset in a fixed hypergraph by counting the vertices incident with edges on both sides. For a material part these are the sites it shares with its material complement. The companion’s proposition on separation at a given part fixes the cut record and a region admitting an occupant, and finds the least value across compatible inventories that realize the specified region as an exact location.
 
 [Article text, p. 159](https://web.math.princeton.edu/~pds/papers/GM10/paper.pdf#page=7)
 
@@ -324,7 +322,7 @@ Topology, Lemma 5.3.1, Tag 08ZE. A space is Hausdorff if and only if its diagona
 
 [Counterexamples in Topology](https://doi.org/10.1007/978-1-4612-6290-9)
 
-The section “Separation Axioms” gives the tests used in the appendix. At T₂½ the authors require neighbourhoods with disjoint closures and call the property *completely Hausdorff*. The appendix uses *Urysohn* for this same disjoint-closure condition. Even these two closed neighbourhoods can leave points outside both.
+In “Separation Axioms” the authors call the existence of neighbourhoods with disjoint closures for every pair of distinct points *completely Hausdorff*. Even the closures can leave points outside both. Passage 6 of the note asks for a locally supported label at every point.
 
 [Book text](https://web.math.ucsb.edu/~bigelow/books/counterexamples.pdf)
 
@@ -354,7 +352,7 @@ Equation (48) defines a whole as self-connected when any two nonzero summands wh
 
 [Spatial Reasoning and Ontology: Parts, Wholes, and Locations](https://www.columbia.edu/~av72/papers/Space_2007.pdf)
 
-Section 3.3.2 describes top mirroring, the assumption that appropriate subregions of the location must themselves be the locations of parts. Figure 1.25 illustrates the issue with an extended atom. The inverse problem in the note asks which occupied regions are forced when all the cut outcomes are given.
+Section 3.3.2 describes top mirroring, the assumption that appropriate subregions of the location must themselves be the locations of parts. Figure 1.25 illustrates the issue with an extended atom. The opening proposition of the companion asks which occupied regions the full cut record forces.
 
 <a name="wiseman"></a>
 
@@ -362,7 +360,7 @@ Section 3.3.2 describes top mirroring, the assumption that appropriate subregion
 
 [Number of Connected Minimal Covers of n Vertices](https://oeis.org/A293510)
 
-Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the companion’s opening example. Any two of the three one-site deletions distinguish these four covers. On three sites the surviving pair contains a part precisely when it is exactly occupied. On four sites the surviving region is a triple and these two tests can give different answers. Even all four deletion answers can leave the shared site undetermined. The note's parity argument recovers every four-site inventory from the pair and deletion answers together. The theorem on recovery on five sites classifies the five-site records with all cuts withheld. The accompanying enumeration checks its proof on all 462 labelled inventories.
+Wiseman lists all four connected minimal covers on three labelled sites and gives the total of 23 on four. His three-site list already contains the simple and each of the three compounds in the companion’s opening example. Any two of the three one-site deletions distinguish these four covers. On three sites in one block the surviving pair contains a nonzero part precisely when it is exactly occupied. On four sites the surviving region is a triple and these two tests can give different answers. Even all four deletion answers can leave the shared site undetermined. The companion’s parity argument recovers every four-site inventory from the pair and deletion answers together. The theorem on recovery on five sites classifies the five-site records with all cuts withheld. The accompanying enumeration checks its proof on all 462 labelled inventories.
 
 <a name="pietruszczak"></a>
 
@@ -380,13 +378,13 @@ Kozen gives a decision procedure and complexity bounds for the first-order theor
 
 ## 46. W. Dunham
 
-Dunham characterizes Levine’s T½ spaces by the condition used in the appendix. Each singleton is either open or closed. In the two-point Sierpiński space, one point is open and the other is closed. Neither singleton is clopen, so the two cannot be assigned different locally supported labels. [T½-Spaces, *Kyungpook Mathematical Journal* 17 (1977), 161–169, zbMATH Open record](https://zbmath.org/3594257)
+Dunham shows that a space is T½ in Levine’s sense precisely when every singleton is open or closed. In the two-point Sierpiński space, one point is open and the other is closed. Neither singleton is clopen, so the two cannot be assigned different locally supported labels. [T½-Spaces, *Kyungpook Mathematical Journal* 17 (1977), 161–169, zbMATH Open record](https://zbmath.org/3594257)
 
 <a name="kemoto"></a>
 
 ## 47. N. Kemoto
 
-Kemoto’s account of the higher separation axioms is a reference for the numbered conditions in the appendix. The material question there fixes a region and asks how many atoms its exact occupant and its complement can have. Its answer counts the clopen pieces available on each side. [Higher Separation Axioms, pp. 158–161](https://doi.org/10.1016/B978-044450355-8/50043-X)
+Kemoto gives the background to perfect normality in passage 6. The closed interval is perfectly normal and connected. Every clopen location that meets a whole interval component contains it, as in the appendix. [Higher Separation Axioms, pp. 158–161](https://doi.org/10.1016/B978-044450355-8/50043-X)
 
 <a name="levine"></a>
 
@@ -404,7 +402,7 @@ In §8.2, Proposition 8.5, the closure of a pole contains every point for which 
 
 ## 50. The Stacks Project Authors
 
-For any positive finite number *k*, a space with at least *k* connected components admits a partition into *k* nonempty clopens. One can split a disconnected piece until there are enough pieces. Remark 5.7.4 also shows why the connected component of a specified point can be smaller than the intersection of its clopen neighbourhoods. The appendix uses the finite partition fact on the two sides of a prescribed region to count private pieces for the atoms and a shared piece for their overlap. [Topology, §5.7, “Connected components”](https://stacks.math.columbia.edu/tag/004R) · [Proof of Lemma 5.7.7](https://stacks.math.columbia.edu/tag/07VB)
+For any positive finite number *k*, a space with at least *k* connected components admits a partition into *k* nonempty clopens. One can split a disconnected piece until there are enough pieces. Remark 5.7.4 also shows why the connected component of a specified point can be smaller than the intersection of its clopen neighbourhoods. The appendix uses this finite partition fact to reserve a private cell for each piece of the whole and one more cell for the overlap. [Topology, §5.7, “Connected components”](https://stacks.math.columbia.edu/tag/004R) · [Proof of Lemma 5.7.7](https://stacks.math.columbia.edu/tag/07VB)
 
 In a related worked example, Järvinen and Radeleczki calculate the lower approximation of {a,b} in the fixed path a–b–c as {a}, which singles out b as the site in the pair related to c.
 

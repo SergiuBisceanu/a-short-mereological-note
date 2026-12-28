@@ -6,7 +6,7 @@
 \tikzset{
   axis/.style={draw=black!48,line width=.43pt},
   window/.style={draw=black!56,line width=.48pt,dash pattern=on 1.4pt off 1.4pt},
-  reading/.style={draw=black!84,line width=.77pt,dash pattern=on 3pt off 1.8pt}}
+  reading/.style={draw=black!84,line width=.77pt,dash pattern=on 3pt off 1.8pt,second reading/.try}}
 
 \node[heading] at (59,72) {Two readings};
 \begin{scope}[shift={(10,14)},x=91pt,y=45pt]
@@ -50,7 +50,7 @@
     \node[smalllabel,left=3pt] at (-9,\y) {$\name$};
   }
   \draw[fill=white,line width=.9pt] (0,0) circle[radius=2.6pt];
-  \fill (52,16) circle[radius=2.5pt];
+  \fill[common point/.try] (52,16) circle[radius=2.5pt];
   \draw[axis] (56,16)--(65,16);
-  \node[smalllabel,right=1.2pt] at (65,16) {$(b,b)\in\Delta_I$};
+  \node[smalllabel,right=1.2pt,accent label/.try] at (65,16) {$(b,b)\in\Delta_I$};
 \end{scope}

@@ -5,9 +5,9 @@
 \tikzset{
   site guide/.style={draw=black!36,line width=.42pt,dash pattern=on 1pt off 2pt},
   site bracket/.style={draw=black!63,line width=.52pt}}
-\fill[black!10,rounded corners=3pt] (180,2) rectangle (254,90);
+\fill[black!10,rounded corners=3pt,shared field/.try] (180,2) rectangle (254,90);
 \node[heading] at (131,84) {Part alone};
-\node[heading] at (217,84) {Shared sites \textit{S}};
+\node[heading,accent label/.try] at (217,84) {Shared sites \textit{S}};
 \node[heading] at (303,84) {Remainder alone};
 \foreach \left/\right in {103/159,189/245,275/331}{
   \draw[site bracket] (\left,72)--(\left,75)--(\right,75)--(\right,72);

@@ -1,24 +1,23 @@
 % !TeX root = A_short_mereological_note.tex
-\section{Where a cut fails}\label{sec:incidence}
-To read the dots in Figure~\ref{fig:wholes}, keep the points for the sites and adjoin one point for each atom. Put an atom below each site it reaches. In this \emph{incidence space} $I$, the comparison $\alpha\prec_I x$ reads $\alpha\atsite x$. Thus $P$ and $T$ are both below $b$, although the two atoms have no nonzero material part in common. Their smallest neighbourhoods are $N_I(P)=\{P,a,b\}$ and $N_I(T)=\{T,b,c\}$. Both contain $b$. Every open rectangle about $(P,T)$ therefore contains $(b,b)$, the marked point in Figure~\ref{fig:diagonal}.
+\section{Giving the atoms a verdict}\label{sec:incidence}
+Label $a,b$ inside and $c$ outside. I want to give each atom a label that holds wherever it extends. I can call $P$ inside. But $T$ would have to be inside at $b$ and outside at $c$. Here is where the cut fails.
 
-More generally, let $X$ be a finite $T_0$ space covered by the nonempty clopen atom locations $E(\alpha)$. In $I$ the atoms are incomparable, $X$ keeps its profile order, and $\alpha\prec_I x$ means $x\in E(\alpha)$. Openness of the locations ensures transitivity. Suppose $\alpha$ and $x$ have a common extension $y$. Then $y\in E(\alpha)$ and $x\preceq y$. Since $E(\alpha)$ is closed, it also contains $x$. Conversely, if $\alpha\atsite x$, then $x$ itself extends both. We can therefore read the row of $H_I$ at $\alpha$ in two ways. Among the sites it lists just those where $\alpha$ is present. Among the other atoms it lists just those that share a site with $\alpha$.
+Adjoin the atoms to the sites, putting each atom below the sites it reaches. Take the upward closed sets as opens. In this \emph{incidence space} $I$, $N_I(P)=\{P,a,b\}$ and $N_I(T)=\{T,b,c\}$. Their common extension $b$ accounts for the point $(b,b)$ in Figure~\ref{fig:diagonal}. The atoms share a site. They have no common nonzero material part.
 
-\begin{theorem}[What a failed cut detects]\label{th:incidence}
-Every stable proposition on $X$ extends uniquely to a stable proposition on $I$ with the same verdict at each site. For a clopen side $U$, the truth set of this extension is
+More generally let the sites form a finite $T_0$ space $X$, with each atom location nonempty and clopen. Keep the order on $X$, leave the atoms incomparable with each other and put $\alpha\prec_I x$ iff $x\in E(\alpha)$. Openness makes this transitive. Closedness ensures that if $x$ and $\alpha$ have a common extension then $x\in E(\alpha)$. The row of $H_I$ at $\alpha$ thus lists its sites and the atoms it meets.
+
+\begin{theorem}[Where the cut fails]\label{th:incidence}
+Each stable proposition on $X$ extends uniquely to a stable proposition on $I$. For a clopen side $U$ its extension has truth set
 \[
-            \widehat U=U\ \cup\ \{\alpha:E(\alpha)\subseteq U\}.
+ \widehat U=U\cup\{\alpha:E(\alpha)\subseteq U\}.
 \]
-The cut succeeds exactly when $\widehat U$ is decidable. The points where neither its assertion nor its negation holds are precisely the atoms crossing the cut.
+Exactly the atoms crossing the cut receive neither verdict. The cut succeeds iff $\widehat U$ is decidable.
 \end{theorem}
 \begin{proof}
-The maximal profiles of $I$ are those of $X$. By Theorem~\ref{th:bridge} a choice among them specifies a unique stable proposition on each space. At $\alpha$ the extension of $U$ holds when all maximal profiles above $\alpha$ lie in $U$. Every point of $E(\alpha)$ lies below such a maximum, and $U$ is clopen. The condition is therefore equivalent to $E(\alpha)\subseteq U$, Dempster's lower inverse image under the location relation \cite[eqs.~(1.1)--(1.2)]{dempster}. Its negation extends the opposite side $X\setminus U$. An atom left out of both truth sets meets both sides. The cut succeeds precisely when there is no such atom.
+The maximal profiles are unchanged, so the same selection determines a unique stable proposition on each space by Theorem~\ref{th:bridge}. At $\alpha$ the assertion holds iff every maximal profile above it lies in $U$. Each site in $E(\alpha)$ lies below a maximal profile there, and $U$ is clopen. Thus the accepted atoms are those with $E(\alpha)\subseteq U$, Dempster's lower inverse image~\cite[eqs.~(1.1)--(1.2)]{dempster}. Denial requires all sites outside. Only crossing atoms lack a verdict.
 \end{proof}
+\plate[.88]{stable-lifts}{Read the digits in order $a,b,c$, with $1$ for inside. Rings mark the truth set for $110$. The shaded facet consists of $b$ and both atoms reaching it.}{fig:lifts}
 
-Over discrete sites a facet consists of one site and its atoms. Chains of intersecting facets trace the cut blocks, whose unions are the successful sides. In the simple, the facets of $a,b,c$ are $\{a,h\},\{b,h\},\{c,h\}$. In the compound they are $\{a,P\},\{b,P,T\},\{c,T\}$. Each drawing has three facets in a single component. Of its eight stable propositions, $\LoINV[I]$ picks out just two as decidable, the proposition true everywhere and the one false everywhere. Every nontrivial cut fails in both drawings.
+For $110$ the cut fails in both drawings. Only on the right can I label an atom inside. In general the atoms so labelled fuse to the largest part contained in $U$. It fills $U$ exactly when their rows cover $U$.
 
-\plate[.84]{stable-lifts}{A digit $1$ includes the site in $U$, a digit $0$ leaves it out. Read from $a$ to $c$. The rings mark $\widehat U$ for $U=ab$ (row $110$). The shaded facet consists of $b$ and its two atoms. The dashed side joins incomparable atoms with a common extension. The last column gives the facet of the omitted site.}{fig:lifts}
-
-In row $110$ neither assertion nor denial is warranted at $h$, which crosses the cut. In the compound the assertion holds at $P$ because $E(P)=ab$. Denial holds just at $c$ in both drawings. The failed cut reports only that some atom crosses it. The further observation that an atom fits inside $ab$ settles more. A singleton atom would have its site to itself and its cut would succeed. An atom within this pair must therefore fill it. The row for $011$ settles the corresponding question about $bc$. On a larger side an atom can fit and leave other sites uncovered. The atoms accepted by $\widehat U$ fuse to the largest part contained in $U$, and that part fills $U$ precisely when their locations cover it.
-
-For $101$ the truth set is $\{a,c\}$ in both drawings. Its negation holds just at $b$. Every atom reaching $b$ in these drawings also reaches $a$ or $c$, so neither verdict is warranted there. The ordinary complement includes these atoms. It gives the facet of $b$, namely $\{b,h\}$ in the simple and $\{b,P,T\}$ in the compound (Figure~\ref{fig:lifts}). This incidence distinguishes two wholes that agree on every cut.
+For $101$ the assertion holds at $a,c$ and its denial at $b$. Neither holds at any atom in either drawing. The ordinary complement of the truth set includes the unlabelled atoms too. It gives the facet of $b$, namely $\{b,h\}$ on the left and $\{b,P,T\}$ on the right. Each drawing has three facets in one component. Both therefore have eight stable propositions, two of them decidable. The truth sets distinguish them.

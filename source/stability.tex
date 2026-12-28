@@ -1,22 +1,22 @@
 % !TeX root = A_short_mereological_note.tex
-\section{From Evans to stable inequality}\label{sec:stability}
-Suppose it is indeterminate whether $d=e$. On the supposition that the indeterminacy belongs to the objects themselves, Evans ascribes to $e$ the property of being indeterminately identical with $d$. Since $d$ is definitely itself, it lacks that property. Leibniz's law gives $d\ne e$. To derive \emph{definite} inequality Evans adds modal assumptions as strong as S5 \cite[p.~208]{evans}. Lewis identifies the disputed step. An unsettled reference for a name could make the sentence indeterminate without giving either object that property \cite[pp.~129--130]{lewisEvans}.
+\section{What a difference in readings warrants}\label{sec:stability}
+In asking what fills $ab$ I have gone well beyond the difference I observed at $a$ and $c$.
 
-Keep the two places fixed. At each setting $s$ of a dial, take a reading at each place. The readings $f(s)$ and $g(s)$ may both change as the dial turns. If they differ now, there should be a range of settings about $s$ throughout which they still differ. Writing $S$ for the settings, $O$ for the values and taking $f,g:S\to O$ continuous, this is
+I read Evans's argument on identity as Leibnizian. Suppose it is indeterminate whether $d=e$, and the indeterminacy belongs to the objects themselves. Evans ascribes to $e$ the property of being indeterminately identical with $d$. Since $d$ is definitely itself, it lacks that property. Hence $d\ne e$. To infer \emph{definite} inequality he adds modal assumptions as strong as S5 \cite[p.~208]{evans}. As Lewis observes, an unsettled reference could make the sentence indeterminate without conferring that property on either object \cite[pp.~129--130]{lewisEvans}.
+
+In my example Leibniz's law distinguishes the places. I add a premise about how the difference persists. Fix the places and vary the setting $s$ of a dial. If the readings differ now, they should still differ for all sufficiently small turns. For continuous $f,g:S\to O$ from settings to values, I require
 \[
- f(s)\ne g(s)\quad\Longrightarrow\quad
- s\in\operatorname{int}_S\{t\in S:f(t)\ne g(t)\}.
+ f(s)\ne g(s)\ \Longrightarrow\ s\in\operatorname{int}_S\{t:f(t)\ne g(t)\}.
  \tag{Stab}\label{eq:stab}
 \]
-In modal notation this reads $f\ne g\Rightarrow\Box(f\ne g)$. The square means that the disagreement persists throughout some neighbourhood of the present setting.
-
-\begin{proposition}[Stability of inequality]\label{prop:hausdorff}
-A value space $O$ satisfies \textup{(Stab)} for all $S,f,g$ exactly when $O$ is Hausdorff.
+\begin{proposition}\label{prop:hausdorff}
+\textup{(Stab)} holds for every $S,f,g$ iff $O$ is Hausdorff.
 \end{proposition}
 \begin{proof}
-A pair of readings gives a point $(f(s),g(s))$ in $O^2$. The pairs $(z,z)$ of equal values form the diagonal $\Delta_O$. If that diagonal is closed, the settings where the readings disagree form an open set, the inverse image of $O^2\setminus\Delta_O$. Conversely take the two coordinates on $O^2$ as the readings. By \textup{(Stab)} every unequal pair $(x,y)$ lies in an open rectangle $U\times V$ missing the diagonal. If some $z$ belonged to both $U$ and $V$, the rectangle would contain $(z,z)$. Thus $U$ and $V$ are disjoint neighbourhoods of $x$ and $y$. Such rectangles cover the complement of the diagonal precisely when $O$ is Hausdorff \cite{stacksHausdorff}.
+Disjoint neighbourhoods of the two values pull back to neighbourhoods of $s$ on whose intersection the readings differ. Conversely use the two coordinates on $S=O^2$. By \textup{(Stab)} each unequal pair lies in an open rectangle $U\times V$ missing the diagonal. Its sides are disjoint, since any $z$ in both would put $(z,z)$ in it~\cite{stacksHausdorff}.
 \end{proof}
-In Figure~\ref{fig:diagonal} one reading rises as $s$ and the other falls as $1-s$. At $s=\tfrac12$ they agree. Any open interval about that setting, however narrow, also allows unequal readings. To demand persistence for equality too, for every pair of readings, would make the diagonal open. An open rectangle about $(x,x)$ wholly in the diagonal can have only $x$ in either factor. The value space would have to be discrete.
-\plate[.84]{diagonal-witness}{For $s$ in the shaded interval $J$, the ordered pair stays in the rectangle with sides $U=J$ and $V=1-J$, clear of the diagonal. The right-hand rectangle is the least one about $(P,T)$ in the incidence space of passage~\ref{sec:incidence}. It contains $(b,b)$.}{fig:diagonal}
+\plate[.86]{diagonal-witness}{For $s\in J$ the pair $(s,1-s)$ stays clear of the diagonal. At right the smallest rectangle about $(P,T)$ contains $(b,b)$, as explained in passage~\ref{sec:incidence}.}{fig:diagonal}
 
-Mormann reads opens as admissible properties. At $T_0$ some positive test distinguishes any two distinct points. Hausdorff separation supplies two tests, one passed at each point, which no point can pass together \cite[Prop.~5.7, Thm.~5.11]{mormann}. The sites in the two drawings of Figure~\ref{fig:wholes} are discrete. We could distinguish them as finely as this account permits and still have to ask which drawing we were looking at.
+At $s=\tfrac12$ the readings agree. The slightest turn spoils the agreement. Requiring equality to persist as well would make the diagonal open, forcing each singleton in $O$ to be open.
+
+I learned afterwards of Mormann's Leibnizian route to Hausdorff separation. He reads opens as admissible properties. At $T_0$ one property distinguishes the two points. At $T_2$ each passes a test and nothing passes both \cite[Prop.~5.7, Thm.~5.11]{mormann}. Other values may pass neither test.

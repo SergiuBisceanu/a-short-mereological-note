@@ -1,0 +1,30 @@
+% !TeX root = A_short_mereological_note.tex
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{colorlinks=true,linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.5}{10.95}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+
+% Use the shared drawings in the text face. The companion retains its
+% standalone monochrome plates, which omit these optional TikZ styles.
+\input{figures/plate-styles.tex}
+\renewcommand{\siteheading}{Sites}
+\renewcommand{\truthheading}{$\widehat U$}
+\renewcommand{\insideheading}{Atom inside?}
+\renewcommand{\facetheading}{$I\setminus\widehat U$}
+\tikzset{
+  heading/.append style={font=\fontsize{10}{12}\selectfont},
+  cut outline/.style={draw=crimson,line width=.9pt},
+  shared field/.style={fill=crimson!9,draw=crimson!66,line width=.55pt},
+  accent label/.style={text=crimson},
+  partner/.style={draw=crimson,line width=1.05pt},
+  second reading/.style={draw=crimson,line width=1pt},
+  common point/.style={fill=crimson}}
+\renewcommand{\plate}[4][.83]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}
+    \centering\resizebox{#1\linewidth}{!}{%
+      \begin{tikzpicture}[plate]
+        \input{figures/#2.tikz}%
+      \end{tikzpicture}}%
+    \captionof{figure}{#3}\label{#4}%
+  \end{minipage}\par\smallskip}

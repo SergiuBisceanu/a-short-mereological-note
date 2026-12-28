@@ -5,6 +5,7 @@ and a set of material atoms are represented by separate bit masks. The observed
 spectra are computed from exact unions, without using the component bounds.
 We compare exact atom counts. Fusing atoms within either material side realizes
 the smaller partition counts without changing its extent or the shared trace.
+Compare failure of the specified cut alone with failure of every nontrivial cut.
 """
 
 from collections import Counter, defaultdict
@@ -39,6 +40,7 @@ def observed_spectra(clopens):
     whole = clopens[-1]
     by_region = defaultdict(set)
     by_trace = defaultdict(set)
+    one_cut = defaultdict(set)
     inventories = failures_only = 0
     for rank in range(1, len(clopens).bit_length()):
         # A rank-r inventory needs 2**r distinct clopen locations.
@@ -50,16 +52,20 @@ def observed_spectra(clopens):
             if len(occupied) != 1 << rank:
                 continue
             inventories += 1
-            if cut_sides(occupied, whole) != {0, whole}:
-                continue
-            failures_only += 1
+            all_fail = cut_sides(occupied, whole) == {0, whole}
+            failures_only += int(all_fail)
             full_support = len(extents) - 1
             for support in range(1, full_support):
                 region = extents[support]
+                if (whole ^ region) in occupied:
+                    continue
                 trace = region & extents[full_support ^ support]
                 atom_counts = (size(support), rank - size(support))
-                by_region[region].add(atom_counts)
-                by_trace[region, trace].add(atom_counts)
+                one_cut[region, trace].add(atom_counts)
+                if all_fail:
+                    by_region[region].add(atom_counts)
+                    by_trace[region, trace].add(atom_counts)
+    assert one_cut == by_trace, clopens
     return inventories, failures_only, by_region, by_trace
 
 
