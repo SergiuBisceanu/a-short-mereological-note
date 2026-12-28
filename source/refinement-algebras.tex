@@ -1,40 +1,39 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Which algebras can occur after refinement}\label{sec:refinement-algebras}
-Suppose the fine occupants of $ab$ and $bc$ have a common part. Must it be an atom? Could every nonzero part of it divide again? Classical mereology with unrestricted fusion has a representation by complete Boolean algebras \cite[Thm.~2.3]{pietruszczak}. Here we know where certain parts are. We ask which algebras can accommodate them.
+If $ab$ and $bc$ acquire a common part, must it be an atom? Could every nonzero part of it divide again? Classical mereology with unrestricted fusion admits a representation by complete Boolean algebras~\cite[Thm.~2.3]{pietruszczak}. Here we prescribe the locations of certain parts.
 
-Fix a finite inventory on $X$. Name parts $p_1,\ldots,p_k$ with locations $U_i=E(p_i)$. A site has signature $s(x)=\{i:x\in U_i\}$. An old atom $\alpha$ has type $\{i:\alpha\le p_i\}$. Let $m_t$ count the old atoms of type $t$. In a proposed nontrivial Boolean algebra $B$ name elements $b_1,\ldots,b_k$. The largest part lying in each $b_i$ listed in $t$ and disjoint from all the others is the \emph{cell}
+For the named $p_i$ at $U_i$ let $s(x)=\{i:x\in U_i\}$ be the signature of $x$. Let $m_t$ count the old atoms $\alpha$ of type $t=\{i:\alpha\le p_i\}$. In a proposed nontrivial Boolean algebra $B$ with names $b_i$, the largest part below every $b_i$ listed in $t$ and disjoint from the others is the \emph{cell}
 \[
-        c_t=\bigwedge_{i\in t} b_i\ \wedge\!
-                         \bigwedge_{i\notin t} b_i^* ,
-          \qquad t\subseteq\{1,\ldots,k\}.
+ c_t=\bigwedge_{i\in t} b_i\ \wedge\!\bigwedge_{i\notin t} b_i^*,
+ \qquad t\subseteq\{1,\ldots,k\}.
 \]
 An empty meet is $1$.
 
 \begin{theorem}[The fine material algebra]\label{th:refinement-algebras}
-On some finer set of sites the whole material algebra can be $B$, with $b_i$ filling the inverse image of $U_i$, exactly when
+A refinement of the finite inventory with algebra $B$ and $\phi(p_i)=b_i$ exists on some finer sheet iff
 \begin{enumerate}
-\item every $t$ with $c_t\ne0$ is the signature of an old site, and
+\item each nonzero $c_t$ has $t=s(x)$ for some old site $x$,
 \item each $c_t$ contains $m_t$ pairwise disjoint nonzero parts.
 \end{enumerate}
-All saturated occupancy answers agree and the successful fine cut sides are exactly the inverse images of the old ones. Every fusion that exists in $B$ can have the union of its members' locations as its location.
+Every fusion that exists in $B$ can have the union of its members' locations.
 \end{theorem}
 \begin{proof}
-A nonzero cell needs a site of its signature by Theorem~\ref{th:terms}. With no names the sole signature occurs everywhere. Write $\phi(p)$ for the fine occupant corresponding to $p$. As in that theorem, each old atom $\alpha$ has a nonzero witness $w_\alpha=\phi(\alpha)\wedge\phi(\alpha^*)^*$ of its old type. For distinct atoms $\alpha,\beta$, we have $\alpha\le\beta^*$, so $w_\alpha\le\phi(\beta^*)$ and $w_\beta$ is disjoint from it. This proves necessity.
+Theorem~\ref{th:terms} gives (1). With no names the sole signature occurs everywhere. The witnesses $w_\alpha$ in that proof give (2), since for distinct atoms $\alpha,\beta$ we have $w_\alpha\le\phi(\beta^*)$ and $w_\beta\le\phi(\beta^*)^*$.
 
-Keep the old atom rows. For each nonzero cell with $m_t=0$, choose one site $x$ of signature $t$. At each chosen site make the three copies from Figure~\ref{fig:commonpart}. The old rows through $x$ reach $x_0,x_2$. A new atom $H_x$ reaches $x_1,x_2$. Reading layer $0$ and the unsplit sites recovers the old rows. To fill a saturated occupied region, take the old rows that filled it and add $H_x$ at its chosen sites. A successful cut keeps each triple intact since all its sites are joined through $x_2$. Thus exactly the old cuts lift. The old atoms keep their types and $H_x$ has type $s(x)$. Each nonzero cell now has $\max(1,m_t)$ rows.
+For each nonzero cell with $m_t=0$, choose one site of signature $t$. Apply the three-place construction of Figure~\ref{fig:commonpart} just there. The unsplit sites and layer $0$ still recover the old rows, and each triple stays together in every successful cut. The extra atom $H_x$ takes precisely the type $s(x)$. This gives a refinement with $\max(1,m_t)$ atom rows per nonzero cell.
 
-Use each optional nonzero cell as one piece. For $m_t>0$, take the $m_t$ witnesses in (2) and add any remainder of the cell to the first. These pieces partition the whole. For each piece $d$ take the algebra $[0,d]$ of all parts below it. Substitute this algebra for its row by the private-site construction of Theorem~\ref{th:refinement}. Its test indexed by $v$ sees an entry precisely when their meet is nonzero. If $v$ misses every member of a family, its relative complement bounds them all and therefore bounds their fusion whenever it exists. Ordinary sites see every nonzero entry from an incident row. Thus existing fusions have unions as locations even for incomplete $B$. The product of the $[0,d]$ is $B$ itself up to isomorphism. A part $b$ gives the tuple $(b\wedge d)_d$, whose entries fuse to $b$. The pieces of types containing $i$ fuse to $b_i$. Composing the two projections preserves the required occupancy answers and cut sides.
+Partition each such cell into that many pieces, adding any remainder to the first witness in (2), or taking the whole cell when $m_t=0$. Match pieces to rows by type. The map $b\mapsto(b\wedge d)_d$ identifies $B$ with the product of the intervals $[0,d]$ over these pieces, with inverse given by fusion. Replace each row by its interval as in Theorem~\ref{th:refinement}. Its test by $v$ still respects every existing fusion, since the relative complement of $v$ bounds all entries missing $v$ and hence their join. This needs no completeness. Composing the projections preserves the record, and the pieces of types containing $i$ fuse to $b_i$.
 \end{proof}
 
-For the old atoms $P,T$ at $ab,bc$ the material types are $\{1\},\{2\}$. Site $b$ adds the signature $\{1,2\}$. Each fine occupant keeps a nonzero part disjoint from the other. Their common part can be zero, an atom, or a part whose own parts form any prescribed nontrivial Boolean algebra. With no names there is only one cell. The whole need only contain as many disjoint nonzero parts as the old inventory had atoms.
+For $P,T$ at $ab,bc$ the old types are $\{1\},\{2\}$. Site $b$ adds $\{1,2\}$. Each occupant keeps a nonzero part disjoint from the other. Their meet may be zero, an atom or a part carrying any nontrivial Boolean algebra. Without names the sole condition is room for as many disjoint nonzero parts as there were old atoms.
 
 \begin{corollary}[Which material sentences the record settles]\label{cor:material-decisions}
-Given a consistent finite record and names for positively reported parts, one can decide whether a first-order sentence holds in every agreeing refinement, in none, or in some but not all. Its quantifiers range over all fine parts. It may use the names, parthood, equality and Boolean operations.
+For a consistent finite record naming positively reported parts, one can decide whether a first-order sentence holds in every agreeing refinement, in none, or in some but not all. It may quantify over all fine parts and use names, parthood, equality and Boolean operations.
 \end{corollary}
 \begin{proof}
-Range over the coarse inventories $D$ giving the recorded answers and the refinements of each $D$ in passage~\ref{sec:refinement}. To enumerate the inventories, take every cover of the finite sites by regions with a private site apiece and retain those giving the answers. For each $D$ the two conditions above form a first-order formula $A_D(\bar b)$. Require $c_t=0$ for every absent site signature and $m_t$ disjoint nonzero witnesses under each remaining cell. The proposed sentence $\psi$ is forced exactly when
+Enumerate all covers with a private site per row and keep those giving the recorded answers. For each resulting inventory $D$ write (1) and (2) as a first-order formula $A_D(\bar b)$ by setting cells of absent signatures to zero and quantifying the disjoint witnesses. Then $\psi$ is forced iff for every~$D$
 \[
-              \forall\bar b\,\bigl(A_D(\bar b)\Rightarrow\psi(\bar b)\bigr)
+ \forall\bar b\,\bigl(A_D(\bar b)\Rightarrow\psi(\bar b)\bigr)
 \]
-is valid in nontrivial Boolean algebras for each $D$. This is decidable \cite{kozen}. Apply the same test to $\neg\psi$. If both tests fail, there are refinements giving opposite answers.
+is valid in nontrivial Boolean algebras. This is decidable~\cite{kozen}. Test $\neg\psi$ likewise. If both tests fail, refinements give opposite answers.
 \end{proof}

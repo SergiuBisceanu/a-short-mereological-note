@@ -1,46 +1,50 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Containment outside a site}
-An exact deletion asks whether a part fills $X\setminus\{s\}$. A containment question asks whether \emph{some nonzero part} lies wholly there \cite[\S1]{angluin}. An atom suffices as a witness. In the compound with atoms at $ab,bc$, both atoms reach $b$, so neither fits in $X\setminus\{b\}$. The atom at $bc$ does fit in $X\setminus\{a\}$. With more sites, an atom can fit outside a site even though no part fills the entire deletion.
+With atoms $ab,bcd$, nothing fills $acd$. Yet $ab$ fits wholly outside $c$. What if we ask only whether \emph{some nonzero part} fits outside a given site~\cite[\S1]{angluin}? An atom suffices as a witness. If we could ask about containment in every region, the minimal yeses would locate all atoms.
 
-On two or more cut blocks, each containment question has a witness in another block. On a single block of up to three sites, the containment answers give the same criterion for unique recovery as the exact deletions in passage~\ref{sec:small}. Now suppose the block has $n\ge4$ sites. Let $N$ consist of the sites that answered no. Every atom reaches every site in $N$. With only negative answers and at most one site unasked, the simple is forced, since a compound needs at least two private sites outside $N$. If there is a positive answer and just two sites $p,q$ outside $N$, the atoms must be $N\cup\{p\}$ and $N\cup\{q\}$.
+With several blocks another block always supplies a witness. On one block of at most three sites the recovery criterion agrees with that for deletions in passage~\ref{sec:small}. On a block of $n\ge4$ sites, write $N$ for the sites answering no. Every atom reaches all of $N$. A consistent record determines the inventory in just two cases.
 
-Every other realizable record admits at least two inventories. With only negative answers and at least two unasked sites, use those two as private sites of atoms sharing all the rest, or use one atom. Given a yes and three or more sites outside a nonempty $N$, adjoin $N$ to both sides of any bipartition of its complement. If $N$ is empty and a site is unasked, use that site as the common site of two atoms and partition the rest between them. An all-yes record on four sites is impossible. Two atoms must share a site, and three atoms must all pass through the sole site left after their private sites are counted. For any realizable all-yes record a shared site and a private one can exchange names, changing the inventory while preserving every answer. If we may ask about containment in \emph{every} region, the minimal positive regions are exactly the atom locations.
+\begin{itemize}
+\item All answers are negative and at most one site is unasked. Only the simple fits, since a compound needs two private sites outside $N$.
+\item Some answer is positive and just two sites $p,q$ lie outside $N$. The atoms must be $N\cup\{p\}$ and $N\cup\{q\}$.
+\end{itemize}
+
+With only noes and at least two unasked sites, use two as private sites and share the rest, or take the simple. With a yes and at least three sites outside nonempty $N$, adjoin $N$ to both classes of any bipartition of its complement. If $N$ is empty and a site is unasked, share that site and partition the rest. Finally, all yeses preclude a site common to all atoms. On four sites this is impossible, since two atoms must meet and three must share the only site left after their private sites are counted. Whenever all yeses are possible, interchanging a private site and a shared one changes the inventory and preserves the answers.
 
 \section{What one shared site buys}
-How many sites must the two sides share before a part and its remainder can both be shown? In the three-site compound with atoms $ab,bc$, the set complement of $ab$ is $\{c\}$, while the material complement of its occupant fills $bc$. To display the atom and its complement in one drawing we must mark $b$ twice. In general, allow the two proper nonempty regions covering $X$ to share at most $k$ sites. Such a cover succeeds when both regions are exact locations of parts. Every part that completes $p$ to a cover must contain its material complement $p^*$, since
-\[
-       E(p)\cup E(r)=X\quad\Longleftrightarrow\quad
-                  p\vee r=1\quad\Longleftrightarrow\quad p^*\le r .
-\]
-The unavoidable overlap $|E(p)\cap E(p^*)|$ is Robertson and Seymour's connectivity function on the hypergraph of atom locations \cite[\S3, p.~159]{robertson}.
+Allow two proper regions covering $X$ to share at most $k$ sites. We get a single yes if both are occupied, a no otherwise. A yes \emph{exhibits} both parts.
 
-In the note's incidence space $I$ the smallest open neighbourhood of an atom $\alpha$ is $N_I(\alpha)=\{\alpha\}\cup E(\alpha)$. It lists the atom and the sites it reaches. Two distinct atoms are \emph{apart} when they have disjoint neighbourhoods. Here that says precisely that their locations have no site in common.
+\plate[.82]{two-copies}{Dots mark a part, rings its least partner. To reach $c$ and $f$ the partner in the last row must take both remaining atoms, sharing $b$ and $e$.}{fig:copies}
+
+Suppose the blocks are $abc$ and $def$. Try $ab$ with $bcdef$. A yes means the two atoms in the first block meet at $b$. Try $a$ and $c$ in turn as meeting sites. Three noes give the simple. Repeat on the second block. These six questions distinguish all sixteen inventories with one shared site per question. The first two rows of Figure~\ref{fig:copies} locate the fusion at $abde$. Exhibiting it takes two shared sites at once. Compare Bittner and Smith on a sum of cells without a cell of its own~\cite[\S3.5]{bittner}.
+
+Why must the partner reach so far? The least partner of $p$ is its material complement, since
+\[
+  E(p)\cup E(r)=X\quad\Longleftrightarrow\quad p\vee r=1
+  \quad\Longleftrightarrow\quad p^*\le r .
+\]
+In the note's incidence space $I$ the smallest open neighbourhood of an atom $\alpha$ is $\{\alpha\}\cup E(\alpha)$. Distinct atoms are \emph{apart} if these neighbourhoods are disjoint.
 
 \begin{proposition}[Separation at a given part]\label{prop:part}
-For a proper nonzero part $p$ at $U$, the cut succeeds iff every atom of $p$ is apart in $I$ from every atom of $p^*$. Among inventories with these cuts and an occupant at $U$, the least overlap between that occupant and its material complement is one site per block partly met by $U$.
+For a proper nonzero part $p$ at $U$, the cut at $U$ succeeds iff every atom of $p$ is apart from every atom of $p^*$. Among inventories with the given cuts and an occupant at $U$, the least overlap with its complement is one site per block partly met by $U$.
 \end{proposition}
 \begin{proof}
-The cut at $U=E(p)$ succeeds iff $E(p^*)$ misses $U$, since any occupant covering the remainder must contain $p^*$. Intersecting atom locations on opposite material sides are exactly the failures of apartness. A block that $U$ meets only partly is connected, so it contains a site occupied by atoms on both sides. Proposition~\ref{th:inverse} realizes the lower bound with one such site in each partial block.
+A disjoint partner exists iff $E(p^*)$ misses $U$. A shared site witnesses failure of apartness. Connectedness forces one in each partly met block, and Proposition~\ref{th:inverse} attains the bound.
 \end{proof}
+In each such block $C$, any nonempty proper subset of $C\cap U$ can be shared, independently by Proposition~\ref{th:oneside}. Thus an atom at $abc$ can have its complement at $cd$ or $bcd$ with the same cuts.
 
-Proposition~\ref{th:oneside} also gives all the possibilities above this least cost. In each partly met block prescribe any nonempty proper subset of $U\cap C$ as the set of shared sites and choose the two atom counts within the stated bounds. The choices in distinct blocks can be made independently.
+Pairwise apartness of the atoms is equivalent to \emph{Overlap}, $E(p\wedge r)=E(p)\cap E(r)$ for all $p,r$~\cite[\S3]{gilmore}. Indeed, at each site there must then be just one atom. This gives one atom per block, always possible and forced exactly when every block has at most two sites.
 
-The same cuts allow an atom at $abc$ to have its partner at $cd$ or $bcd$. If all atoms are pairwise apart, we obtain $E(p\wedge r)=E(p)\cap E(r)$, the \emph{Overlap} principle \cite[\S3]{gilmore}. Each cut record admits exactly one such inventory, with one atom per block, and forces it precisely when every block has at most two sites.
-
-\plate[.79]{two-copies}{Dots mark each chosen side, rings its least partner. The first two rows locate $ab$ and $de$. A partner for their fusion at $abde$ must reach $c,f$ and hence share $b,e$.}{fig:copies}
-
-Bittner and Smith observe that a sum of cells can lack a cell of its own \cite[\S3.5]{bittner}. In Figure~\ref{fig:copies}, six tests allowing one shared site apiece distinguish all sixteen inventories. We therefore know exactly where the marked atoms have their fusion, although exhibiting it on a single cover takes two shared sites.
-
-\begin{samepage}
 \principalresult
 \begin{theorem}[How much overlap suffices]\label{th:overlap}
-Put $d_C=\max(|C|-2,0)$ for each cut block $C$. Across inventories with these blocks, the least overlap per cover that guarantees identification is $\max_C d_C$. To exhibit each proper nonzero part on some successful cover, the least such allowance is $\sum_C d_C$.
+Fix the blocks and put $d_C=\max(|C|-2,0)$ for each block $C$. The least $k$ for which the cover answers identify every compatible inventory is $\max_C d_C$. To exhibit every proper nonzero part in every such inventory takes $\sum_C d_C$.
 \end{theorem}
-\end{samepage}
 \begin{proof}
-Where $p$ and $p^*$ both have atoms, each keeps a private site, leaving at most $d_C$ shared sites per block. Summing gives the exhibition bound. For identification, overlap $d_C$ already exhibits every occupied proper nonempty region inside $C$. These regions and the blocks generate all parts by union.
+Where $p,p^*$ both have atoms in $C$, each has a private site. They share at most $d_C$ others. Summing gives the exhibition bound. For identification take one block at a time. At $k\ge d_C$ every occupied proper nonempty subset of $C$ appears on a successful cover, since its partner can take all the other blocks. These subsets and the blocks generate every occupied region by union.
 
-For sharpness consider a largest block $C$ of size at least three, with two atoms sharing all but their two private sites. Below $d_C$ no successful side cuts across $C$, so replacing the two atoms by one preserves every answer. Using this construction in each block of size at least three makes the fusion of one atom from each cost the full sum. If all blocks are smaller, disjoint cuts suffice.
+Put two atoms in each block of size at least three, with one private site apiece and all other sites shared. A successful side taking just one of these atoms needs a partner taking the other. If $k<d_C$ each successful side therefore takes all of $C$ or none. Replacing the pair by a single atom changes no answer. Now fuse one atom from each divided block. Exhibiting this part costs the full sum. When all blocks are smaller, disjoint cuts suffice.
 \end{proof}
 
-For a fixed inventory, hypergraph Max Cut gives the exhibition bound \cite[\S1]{maxcut}. The vertices are atoms, and an edge for each site crosses the cut exactly when $p$ and $p^*$ share that site. In $r\ge2$ disjoint copies of our compound, one shared site per cover locates the fusion of one atom from each copy. To exhibit that same part, a single cover must share all $r$ meeting sites.
+For a fixed inventory $|E(p)\cap E(p^*)|$ is Robertson and Seymour's connectivity function on the hypergraph of atom locations~\cite[\S3, p.~159]{robertson}. Maximizing gives Max Cut on the dual hypergraph~\cite[\S1]{maxcut}. Each site gives an edge on the atoms there, counting repeated edges separately.
+
+In $r$ copies of the three-site compound, one shared site per question identifies the inventory. Exhibiting the fusion of one atom from each copy takes all $r$ meeting sites at once. For blocks of three and four sites, one shared site gives $68$ distinct records among $4\cdot23=92$ inventories. Two identify all $92$. Exhibiting every part can take three.

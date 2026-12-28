@@ -420,3 +420,9 @@ On pp. 129–130 Lewis asks when the indeterminacy of an identity sentence can b
 ## 52. M. H. Stone
 
 The points of the Stone space of a Boolean algebra are its ultrafilters. Each nonzero element determines a nonempty clopen set of points. A set of points is dense exactly when it meets each such clopen. The companion uses this cardinal when a fine site must respect binary fusion. [The Theory of Representations for Boolean Algebras](https://doi.org/10.1090/S0002-9947-1936-1501865-8)
+
+<a name="ekr"></a>
+
+## 53. P. Erdős, C. Ko and R. Rado
+
+On five sites, how many two-site omissions can we leave untested and still certify that the whole is simple? Two disjoint omissions would leave room for two atoms sharing the fifth site. The untested pairs must therefore meet one another. Erdős–Ko–Rado gives a maximum of four, attained by taking all pairs through one site. [Intersection Theorems for Systems of Finite Sets](https://doi.org/10.1093/qmath/12.1.313)

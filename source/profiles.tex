@@ -1,34 +1,42 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Several parts of the same whole}
-Take five sites $a,b,c,d,e$ in one cut block. Two reports say that something fills $abc$ and something fills $abd$. It is possible that the things reported are atoms. Put a third atom at $abe$ and the whole is covered. It is also possible that both things divide. Put four atoms at $ac,ad,ae,ab$. The atom at $ab$ fuses with the atom at $ac$ to fill $abc$, and with the atom at $ad$ to fill $abd$. On the first account the two reported things touch at $a,b$ and have no common part. On the second they have a common part there. Which features of the accounts were ours to choose?
+Suppose $abc$ and $abd$ are occupied in one block $abcde$. Do their occupants have a common part? Compare two lists of atoms,
+\[
+                 abc,\ abd,\ abe
+       \qquad\text{and}\qquad
+                 ac,\ ad,\ ae,\ ab.
+\]
+On the left the reported parts are atoms. They meet at $a,b$ and have no common part. On the right each is a fusion and the atom at $ab$ belongs to both. Could they have two atoms in common?
 
-Let the reported locations be $U_1,\ldots,U_k$. Write on each site $x$ the indices of the reports that mention it, its \emph{signature} $s(x)=\{i:x\in U_i\}$. In the example $a,b$ bear both indices, $c$ bears the first, $d$ the second, and $e$ bears none. At $c$ the first report holds and the second does not. Some atom of the first part reaches $c$, and no atom of the second can reach it. At $a$ both reports hold. One atom might account for both reports there. Two distinct atoms meeting at $a$ would give the same reports.
+Number the reports $U_1,\ldots,U_k$. Write on each site the indices of the reports that mention it, its \emph{signature} $s(x)=\{i:x\in U_i\}$. If $p_i$ fills $U_i$, write on each atom $A$ its \emph{type} $T(A)=\{i:A\le p_i\}$. Reading down a column gives
+\[
+                        s(x)=\bigcup_{A\atsite x} T(A).
+\]
+At a private site we read the atom's type directly. In our example $c$ bears only $1$, so some atom there has type $\{1\}$. At $a$ we read both indices, perhaps from different atoms.
 
-When the reports hold, write $p_i$ for the part filling $U_i$. An atom $A$ has \emph{type} $T=\{i:A\le p_i\}$. The signature of $x$ is the union of the types of those atoms $A$ for which $A\atsite x$. At a private site there is just one atom, so its type can be read straight off the site.
+In a block $C$ let $\types$ be the set of signatures and $n_T$ the number of sites bearing $T$. Call $T$ a \emph{generator} if it cannot be written as a nonempty union of strictly smaller members of $\types$. The nonempty generators are the usual minimal generators of a Boolean cone~\cite[App.~A.2]{desantis}. Include $\varnothing$ whenever it occurs, since even a site bearing no index needs an atom.
 
-Work in a block $C$. Let $\types$ be its distinct signatures, and $n_T$ the number of sites of signature $T$. Two subfamilies matter. Put $T$ in $\GTypes$ when it cannot be written as a \emph{nonempty} union of strictly smaller members of $\types$. The nonempty generators are the usual minimal generators of a Boolean cone \cite[App.~A.2]{desantis}. Here the empty signature belongs to $\GTypes$ whenever it occurs. Put $T$ in $\MTypes$ when it is maximal under inclusion. Form a bipartite graph with one vertex per member of $\GTypes$ on the left and one per member of $\MTypes$ on the right, joining $G$ to $M$ when $G\subseteq M$. A type occurring on both sides supplies two vertices and an edge between them. To read an edge, take an atom whose private site bears the marks $G$. Wherever that atom goes, those marks must go with it. An edge to $M$ says that a site bearing $M$ can receive this atom without contradicting a report. A break in this graph would put a successful cut inside a block we were told was connected.
+Draw the generators $\GTypes$ on the left and the maximal signatures $\MTypes$ on the right, with an edge for $G\subseteq M$. A signature on both sides gives two vertices joined by an edge. An atom carries its indices wherever it goes. The edge says it can reach a site bearing $M$ without adding a new index there.
 
 \principalresult
 \begin{theorem}[Simultaneous exact location]\label{th:profiles}
-Fix the disjoint cuts of a finite whole. All the named regions $U_1,\ldots,U_k$ are occupied together precisely under the following conditions in every block of at least two sites. The bipartite graph is connected, and $n_T\ge2$ for each $T\in\GTypes\cap\MTypes$.
-
-When these conditions hold, the possible numbers $a_T$ of atoms of each type in the block are exactly the independent integer choices
+Fix the disjoint cuts of a finite whole. All $U_i$ can be occupied together iff in each nonsingleton block the graph is connected and $n_T\ge2$ for $T\in\GTypes\cap\MTypes$. In such a block the possible counts $a_T$ of atoms of each type are precisely the independent integer choices
 \[
        \boxed{\quad \ind_{T\in\GTypes}\ \le a_T\le\
                            n_T-\ind_{T\in\MTypes}\quad(T\in\types).\quad}
 \]
-Unobserved types have no atoms. A singleton block always contributes its one atom of the site's signature. Choices in distinct blocks are independent.
+No other type occurs. A singleton block supplies one atom of its site's signature. The blocks are independent.
 \end{theorem}
 \begin{proof}
-Choose one private site for each atom and call it its representative. Every atom has an observed type. Every observed signature is a nonempty union of atom types, so each $G\in\GTypes$ must occur as an atom type. Induction under strict inclusion also shows that every signature is a nonempty union of members of $\GTypes$ below it.
+Choose one private site to represent each atom. This puts every type in $\types$. Every generator must occur as a type by the column formula. Induction on inclusion writes every signature as a nonempty union of generators below it.
 
-Each maximal signature $M$ needs a site of that signature left over after representatives are chosen. If no atom has type $M$, any site of signature $M$ is left over. If an atom has type $M$ and there are other atoms, connectedness makes it meet another atom somewhere. That site has signature containing $M$, hence equal to $M$, and is private to neither. With a sole atom all sites have its type and the block has at least two sites. This proves both bounds and the multiplicity condition.
+Each maximal $M$ needs a site left over. If no atom has type $M$, every site bearing $M$ is free. Otherwise an atom of type $M$ meets another atom by connectedness, unless it fills the block alone. The meeting site bears $M$ by maximality and represents neither atom. In the exceptional case any second site will do. This proves both bounds.
 
-For connectedness, associate to each atom of type $T$ a generator $G\subseteq T$, choosing $G=T$ for generator types. If two atoms meet at a site $x$, a maximal signature above $s(x)$ joins their two generators in the graph. The atom locations connect the block, and every generator occurs. Every maximal signature lies above a generator. Thus the whole graph is connected.
+Assign each atom a generator below its type, choosing the type itself when possible. Wherever two atoms meet, a maximal signature above the site's signature joins their generators. The atoms connect the block, every generator occurs and every maximal signature lies above a generator. Hence the graph is connected.
 
-Conversely, reserve one site of each maximal signature. From the remaining sites of type $T$ choose $a_T$ representatives. Make an atom for each representative. Give it its own site and every site $x$ that is not a representative and whose signature contains its type. At each such $x$ the types present have union $s(x)$, since the generators below $s(x)$ already have that union. At a representative the equality holds by construction. Fusing the atoms whose types contain $i$ gives exactly $U_i\cap C$.
-
-The reserved sites join the generator atoms along the edges of the graph. Every other atom attaches at a reserved maximal site above its type. All sites are covered and every atom keeps its representative. Taking these covers block by block gives exactly the prescribed cuts.
+Conversely, reserve one site of each maximal signature. Among the remaining sites bearing $T$, choose $a_T$ representatives. Give each its own atom of type $T$ and extend that atom to every nonrepresentative site whose signature contains $T$. At each such site the generators alone give the required union. The reserved sites join the generator atoms along the graph and attach every other atom to them. Each atom keeps its representative. Fusing the atoms with $i$ in their types across all blocks now gives exactly $U_i$.
 \end{proof}
 
-In the five-site example the generators are $\varnothing,\{1\},\{2\}$ and the sole maximal signature is $\{1,2\}$. Each generator occurs as the type of exactly one atom. The number of atoms common to both reported parts can be zero or one. These are all the choices of counts. In general the total on a nonsingleton block runs from $|\GTypes|$ to $|C|-|\MTypes|$. To count the atoms in the $i$th part, sum $a_T$ over $i\in T$. To count the atoms in a material meet, sum over types containing every required index. More generally each Boolean expression picks out its own types. The same choice of the integers must be used for all the expressions about a given whole.
+In the example each of $\varnothing,\{1\},\{2\}$ forces one atom. Of the two sites bearing $\{1,2\}$ one must be left over. The two parts can therefore share at most one atom.
+
+In general a nonsingleton block contributes any total from $|\GTypes|$ to $|C|-|\MTypes|$. For $p_i$ sum $a_T$ over $T$ containing $i$, and for a material meet require all the indicated indices. Each Boolean expression selects its own types. All the sums must use the same counts.

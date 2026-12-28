@@ -1,51 +1,51 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Fixed geography for an arbitrary old inventory}\label{sec:arbitrary-geography}
-Now let the old material algebra $A$ itself be arbitrary. It may have no atoms. Its given location map $E:A\to\mathcal P(X)$ is injective, takes $0,1$ to $\varnothing,X$, and takes binary fusion to union. Fix a surjection $\rho:Y\to X$. A proposed fine algebra $B$ must still reproduce every old answer on inverse images and all successful cuts anywhere on $Y$. All sets and algebras here are set-sized. We can prescribe any family of names $p_i\in A$ with proposed fine occupants $b_i\in B$.
+Now let the old algebra $A$ itself be arbitrary, possibly atomless. Its location map $E:A\to\mathcal P(X)$ remains injective, taking $0,1$ to $\varnothing,X$ and binary fusion to union. Fix $\rho:Y\to X$ surjective. All algebras and families here are sets.
 
-What work must a fine place do? An old part already comes with an answer at its old site. A genuinely new part must leave some old site partly filled. Otherwise its location is the inverse image of an old region, and the answer there already determines its occupant. And if two new material complements never meet, tracing the location of either draws a new successful cut. These observations give a test in the order of $B$.
+What must a place witness when there are no atom rows to list? Every new part must leave some fibre partly filled. Otherwise its location is saturated and the old record already determines the occupant. Two new complements must meet somewhere, else they give a new cut.
 
-Choose an injective $f:A\to B$ preserving $0,1$ and binary joins, with $f(p_i)=b_i$. This chooses candidates for the old occupants. Meets need not survive the choice, as Figure~\ref{fig:commonpart} shows. Call $b$ \emph{new} if $b\notin f[A]$. Write $+b$ for a request that $b$ be present at a fine site and $-b$ for a request that it be absent. Make the following assignments.
+Choose an injection $f:A\to B$ preserving $0,1$ and binary joins, sending any prescribed names $p_i$ to $b_i$. Meets may change as in Figure~\ref{fig:commonpart}. Call $b\notin f[A]$ \emph{new}. Write $+b,-b$ to request presence and absence respectively. Over each $x$ form between one and $|Y_x|$ groups of requests, one group per place used.
 \begin{enumerate}
-\item For each new $b$, assign $+b$ and $-b$ to a single old fibre. They must be witnessed at different places of that fibre.
-\item For each unordered pair $\{b,b^*\}$ with both members new, assign the two requests $+b,+b^*$ together. They must be witnessed at one place, in any fibre.
+\item For each new $b$, put $+b$ and $-b$ in different groups over the same $x$.
+\item For each complementary pair with both members new, put $+b,+b^*$ together in some group.
 \end{enumerate}
-Over $x$, distribute the requests into at least one and at most $|Y_x|$ groups, respecting these rules. A group represents the requests one place will answer. Allow a group with no assigned requests. Give every group over $x$ the prescribed old answers as well, writing $+f(a)$ whenever $x\in E(a)$ and $-f(a)$ otherwise. Write $P,N\subseteq B$ for the elements requested present and absent in the group. In particular $1\in P$ and $0\in N$.
+Give every group over $x$ the old answers too, $+f(a)$ if $x\in E(a)$ and $-f(a)$ otherwise. A group may carry only these answers. Write $P,N$ for the elements requested present and absent. Thus $1\in P$ and $0\in N$.
 
 \principalresult
 \begin{theorem}[Fixed geography without finiteness]\label{th:arbitrary-geography}
-A nontrivial Boolean algebra $B$ with the proposed names fits the given map exactly when $f$ and the assignments above can be chosen so that every group satisfies
+A nontrivial $B$ with the proposed names fits iff $f$ and the groups can be chosen so that in each group
 \[
-  p\not\le\bigvee F \qquad(p\in P,\ F\subseteq N\ \text{finite}).                    \tag{1}
+ p\not\le\bigvee F \qquad(p\in P,\ F\subseteq N\ \text{finite}). \tag{1}
 \]
-If fine locations must preserve every fusion that exists in $B$, replace \textup{(1)} by
+To preserve every existing fusion in $B$, replace \textup{(1)} by
 \[
-  \text{for each }p\in P\text{ there is }0<h\le p
-                 \text{ with }h\wedge n=0\text{ for every }n\in N.                    \tag{2}
+ \text{for each }p\in P\text{ there is }0<h\le p
+ \text{ with }h\wedge n=0\text{ for every }n\in N. \tag{2}
 \]
-Neither algebra need be complete. For infinite $B$ one may cap every fibre size at $|B|$.
+Neither algebra need be complete. For infinite $B$ one may cap fibre sizes at $|B|$.
 \end{theorem}
 \begin{proof}
-First consider one group. Under binary fusion, a site missing all of $N$ misses every finite join from $N$ and everything below it. Conversely declare it to miss exactly those elements below such a join, taking the empty join as $0$. The missed elements form an ideal. Its complement gives a site that respects binary fusion and answers every request precisely when (1) holds.
+At one place binary fusion forces absence of everything below a finite join from $N$, including the empty join. Declaring exactly this ideal absent respects binary fusion and meets every request iff (1) holds.
 
-Under the stronger law, fix a present $p$. Look at all the absent parts below $p$. If their only upper bound in $[0,p]$ were $p$, their fusion would exist and equal $p$, both in $[0,p]$ and in $B$, since meeting any upper bound with $p$ gives one in $[0,p]$. This contradicts presence of $p$. The relative complement of a proper upper bound gives $0<h\le p$ disjoint from every absent part below $p$, hence from each $n\in N$ by considering $n\wedge p$. Conversely use as tests all $h>0$ disjoint from $N$. Put $b$ at the site whenever it meets at least one such $h$. If every member of a family misses $h$, then $h^*$ bounds them all and bounds their fusion whenever it exists. Thus this rule respects every existing fusion, and (2) gives every required presence.
+Under the stronger law fix a present $p$. The absent parts below $p$ have an upper bound strictly below $p$. Otherwise their fusion would exist and equal $p$, since every upper bound restricts by meet with $p$ to one in $[0,p]$. This contradicts presence of $p$. The relative complement $h$ of a proper bound misses each $n\in N$, since $n\wedge p$ is absent. Conversely let the place see $b$ iff $b$ meets some $h>0$ disjoint from $N$. Condition (2) ensures every requested presence. If a family misses $h$, then $h^*$ bounds it and any existing join, proving the stronger law.
 
-In an actual refinement let $f(a)$ be the unique occupant of $\rho^{-1}(E(a))$. Taking unions shows that $f$ preserves joins. Every new part partly fills a fibre, since every saturated occupied region already has its old occupant. Two new complements must share a place, since otherwise their locations give a successful fine cut with a new side. Their witnesses supply the assignments, and the one-site argument proves the inequalities.
+In a refinement take $f(a)$ to be the occupant of $\rho^{-1}(E(a))$. Uniqueness gives preservation of binary joins. The partly filled fibres and meetings of complements supply the requests, and the preceding argument gives the inequalities.
 
-Conversely, give each group a site in its fibre and use the rule just proved. Duplicate any group to fill the spare places. We recover the location of every $f(a)$. Every proper $b$ misses some place. The old answers ensure this for $b$ in the image of $f$, and the minus request supplies such a place for each new $b$. This already distinguishes all parts. If $s\not\le t$, take a site missing $(s\wedge t^*)^*$. It misses $t$ and sees $s$, since it sees the whole and therefore sees $s\wedge t^*$. Each new part partly fills a fibre, so exactly the old occupants have saturated locations.
+Conversely assign a place to each group by the corresponding rule and repeat groups to fill spare places. Every $f(a)$ has the prescribed location. Each new part partly fills a fibre, so exactly the old lifts have saturated locations. Every proper part misses some place, by the old answers or a negative request. This distinguishes all parts. If $s\not\le t$, a place missing $(s\wedge t^*)^*$ misses $t$. Since it sees $1$, it sees $s\wedge t^*$, hence $s$.
 
-The two occupants of any successful cut are material complements. Their join fills the whole, and their meet has empty location. If either side is saturated, its spatial complement is saturated too, and both occupants come from the old record. If both are new, the joint positive request gives a site on both sides, contrary to disjointness. Every old successful cut survives by the prescribed old answers. Finally there are at most $|B|$ requests when $B$ is infinite. In any fibre retain their groups and, if none were used, one group carrying the old answers. This proves the cap.
+The occupants of a successful cut are complements since their join fills the sheet and their meet has empty location. If either side is saturated, both are, giving an old cut. Two new complements have a joint positive request, ruling out disjoint sides. All old cuts survive. For infinite $B$ there are at most $|B|$ additional requests. Retain their groups and one group wherever none occurs, proving the cap.
 \end{proof}
 
-A site in $\mathcal P(\mathbb N)$ can see exactly the infinite sets and respect binary fusion. It misses every singleton and sees their union. This is where (1) and (2) differ.
+A place seeing just the infinite subsets of $\mathbb N$ respects binary fusion in $\mathcal P(\mathbb N)$. It misses every singleton and sees their union. Here (1) and (2) differ.
 
-For freely chosen fine sites let $P_x,N_x$ record just the old answers for a fixed $f$. Require that these pass the relevant inequality. For each new $b$ it is necessary and sufficient that at some $x$ both pairs
+If we may choose the finer sites, let $P_x,N_x$ record just the old answers for a fixed $f$. Require these to pass the relevant test. The remaining condition is that for each new $b$ there be some $x$ where both pairs
 \[
-             (P_x\cup\{b\},N_x),\qquad(P_x,N_x\cup\{b\})
+ (P_x\cup\{b\},N_x),\qquad(P_x,N_x\cup\{b\})
 \]
-pass. A partly filled fibre gives necessity. Conversely put one site over each $x$ using $N_x$, and add a site using $N_x\cup\{b\}$ in the fibre chosen for $b$. Adding negatives can only reduce what is present. The added site misses $b$ and sees $b^*$. The first site sees both. This supplies both witnesses. The same test suffices on any prescribed map with at least $1+|B\setminus f[A]|$ places per fibre.
+pass. Necessity follows from a partly filled fibre. Conversely use the rule of the proof once over each $x$ with $N_x$, and once more for each $b$ assigned there with $N_x\cup\{b\}$. Adding negatives only reduces presence. The second place misses $b$ and sees $b^*$, so the first sees both. This also works on any prescribed map with at least $1+|B\setminus f[A]|$ places per fibre.
 
-Give each natural number its own atom and take as parts all finite and cofinite sets, each at its usual location. Every singleton is a successful cut side. Their union over the even numbers has no occupant. Every fusion that exists has its union as location, since any extra point in a proposed least upper bound could be removed from it. The atom rows no longer determine which unions exist. The cuts can distinguish every site without admitting every union of blocks. Indeed a complete fine algebra preserving all fusions can fit a given old inventory only if the family $E[A]$ is closed under arbitrary unions. Fuse the fine occupants of any family of old regions. Their union is saturated and must itself have an old occupant. This condition also suffices when the fine algebra is free to choose. Closure under unions makes $A$ complete, and pulling its old locations back along $\rho$ gives the refinement.
+On $\mathbb N$ take the finite and cofinite sets at their usual locations. Every singleton gives a cut, yet the union of the even singletons has no occupant. Every existing fusion has its union as location, since any extra point could be removed from a least upper bound. Thus the atom rows alone no longer determine which unions exist.
 
-The general result is an existence criterion on a specified inventory. One cannot read it off finitely many occupancy or cut questions about an arbitrary infinite sheet. On $X=\mathbb N$ with $\rho$ the identity, every region is saturated, so fitting requires an isomorphism of the two material algebras. Given any finite list of regions, the countable field of sets generated by that list and the singletons agrees with $\mathcal P(\mathbb N)$ on every question in the list. Only the latter of these two old inventories can fit the proposed uncountable algebra $\mathcal P(\mathbb N)$. The same argument applies to a finite adaptive transcript by first answering for the full power set.
+When we can choose the fine algebra freely, a complete one preserving all fusions exists iff $E[A]$ is closed under arbitrary unions. Indeed a fusion of old lifts occupies their union, a saturated region which must have an old occupant. Conversely closure makes $A$ complete by order reflection, and pulling back its locations gives the refinement.
 
-We return to the three finite blocks of passage~\ref{sec:joint-questions}.
+Finally no finite list of questions decides fitting in general. With $\rho$ the identity on $\mathbb N$, every region is saturated, so fitting requires isomorphic material algebras. The countable field generated by the queried regions and the singletons agrees with $\mathcal P(\mathbb N)$ on every listed occupancy and cut. Only the latter fits the proposed $\mathcal P(\mathbb N)$. For adaptive questions take the transcript obtained by answering for the full power set.

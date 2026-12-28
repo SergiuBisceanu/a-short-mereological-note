@@ -1,16 +1,22 @@
 % !TeX program = xelatex
+\PassOptionsToClass{11pt}{amsart}
 \input{preamble}
-\title[Finite reconstruction and the logic of cuts]{Finite reconstruction and the logic of cuts\\[2pt]{\normalfont\small A companion to \emph{A short mereological note}}}
+\DeclareRobustCommand{\notelink}[1]{\href{https://github.com/SergiuBisceanu/a-short-mereological-note/blob/main/a-short-mereological-note.pdf}{#1}}
+\title[Finite reconstruction and the logic of cuts]{Finite reconstruction and the logic of cuts\\[2pt]{\normalfont\small A companion to \notelink{\emph{A short mereological note}}}}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \input{folio-style.tex}
-\geometry{left=.91in,right=.91in,top=.84in,bottom=.76in}
+\input{crimson.tex}
+\geometry{a4paper,top=.62in,bottom=.72in,footskip=24pt,left=.74in,right=.68in}
+\linespread{.96}
 \hypersetup{pdftitle={Finite reconstruction and the logic of cuts},
   pdfsubject={Companion to A short mereological note. Exact-location records, reconstruction, and refinement.}}
 \def\paperrefkeys{aigner,angluin,bittner,calosi,casativarzi,caulfield,desantis,ekr,gilmore,hearne,hockemeyer,jarvinen,kozen,maxcut,mcdaniel,pietruszczak,robertson,stone,trevisan,wiseman}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-Suppose we know which disjoint cuts of a finite whole succeed. Which parts can fill several named regions at once? We classify the possible atom counts in those parts and count the inventories compatible with any list of positive and negative exact-location answers. On one connected block of $n\ge3$ sites, the inventory takes exactly $2^{n-1}-2$ adaptive questions to identify in the worst case. These costs add across any two or three known blocks and across four four-site blocks. Even a complete record admits an atomless refinement with exactly the same successful cuts. For a prescribed map of finer sites to old ones we characterize the algebras of fine parts, even when the old inventory is infinite or atomless. For a finite record with the finer sites freely chosen, we decide which first-order statements about named parts survive every agreeing refinement.
+If every nontrivial cut fails, how many questions does it take to locate all the parts? Each question names a region and asks whether some part fills it exactly. On $n\ge3$ sites the optimal worst-case cost is $2^{n-1}-2$, choosing each question in light of earlier answers. The costs add for any two or three known cut blocks and for four blocks of four sites. We count the inventories left by partial answers. Even a complete record admits a finer description in which every nonzero part divides. We characterize the algebras possible on prescribed finer sites and decide which first-order statements about named parts survive every refinement of a finite record.
 \end{abstract}
 \maketitle
 \pagestyle{folio}
@@ -34,6 +40,5 @@ Suppose we know which disjoint cuts of a finite whole succeed. Which parts can f
 \input{three-blocks}
 \input{cost-of-corners}
 \input{four-blocks}
-\renewcommand{\bibliofont}{\normalfont\fontsize{9pt}{10.1pt}\selectfont}
 \input{references}
 \end{document}

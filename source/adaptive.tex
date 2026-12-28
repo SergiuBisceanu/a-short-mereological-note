@@ -1,19 +1,19 @@
 % !TeX root = Finite_reconstruction.tex
 \section{The cost of choosing the next question}
-The first answer can make a whole page of questions unnecessary. If deleting $a$ leaves a part, for instance, then $a$ is the only private site of an atom. If just two atoms make up the whole, we have already located the other one. On four sites, suppose we are even told that there are two atoms and that one fills $bcd$. The other could fill $ab,ac,ad,abc,abd$ or $acd$. If we ask about $abc$ and the answer is no, both $ab$ and $ac$ remain possible. A part can lie inside the triple without filling it. In this example five questions can still be necessary after the first atom has been given to us.
+Suppose we know there are two atoms on four sites and one fills $bcd$. The other could fill $ab,ac,ad,abc,abd$ or $acd$. A no at $abc$ leaves both $ab$ and $ac$ in play. A part can lie inside the triple without filling it. Each no rules out at most one candidate, so even with the first atom given we may need five questions.
 
 \begin{theorem}[Adaptive exact-location tests]\label{th:adaptive}
-On a known connected block of $n\ge3$ named sites, the minimum worst-case number of deterministic yes-or-no exact-location questions required to identify the inventory is
+On a known connected block of $n\ge3$ named sites the minimum worst-case number of deterministic adaptive exact-location questions is
 \[
                             D(n)=2^{n-1}-2 .
 \]
-One or two sites require no tests. The same worst-case lower bound already holds when the whole is promised to have at most two atoms.
+One or two sites cost nothing. The lower bound holds even with at most two atoms.
 \end{theorem}
 \begin{proof}[Lower bound]
-Discard constant questions. For the first proper question $V$, choose $a$ outside $V$. Consider the inventories with one atom at $B=X\setminus\{a\}$ and the other at a proper nonsingleton $U$ through $a$. There are $2^{n-1}-2$ choices for $U$. Both atoms have a private site and they meet. The first question has the same answer for all these inventories, since $V$ can only be $B$ or a region none of them fills. Each later informative question tests one candidate $U$. In the worst case all but one candidate must be tried.
+For the first nonconstant question $V$ choose $a$ outside $V$. Put one atom at $B_a=X\setminus\{a\}$. The other can fill any proper nonsingleton $U$ through $a$. They overlap and each has a private site. All $2^{n-1}-2$ choices give the same first answer, yes iff $V=B_a$. Each later informative question tests one candidate. In the worst case all but one must be tried.
 \end{proof}
 
-For the upper bound we first locate the private sites of the atoms. The full set of private sites of one atom will be called its \emph{private group}. If we omit just that atom, its private group is exactly what disappears from the location of the whole. If we omit several atoms, at least their private groups disappear. Thus the minimal nonempty omissions that leave an occupied region are precisely the private groups. A part reaches the private sites of precisely the atoms it contains. If its region meets just one private group, the atom owning that group fills the region. The proof in passage~\ref{sec:budget} counts the questions used by these two searches. It also covers inventories with many atoms.
+Why do more atoms cost us no more questions? Omit one atom from the whole. Exactly its private sites disappear. We can find these sites before knowing how far the atom extends, and leave them out of the search for the next atom's private sites. Passage~\ref{sec:budget} counts the saving.
 
 \begin{center}\small
 \begin{tabular}{@{}lrrrrr@{}}\toprule
@@ -23,68 +23,67 @@ Tests fixed in advance &2&8&23&53&116\\
 Tests chosen from earlier answers &2&6&14&30&62\\\bottomrule
 \end{tabular}
 \end{center}
-The inventory counts are Wiseman's \cite{wiseman}. Independent decision trees attain the last row and distinguish every labelled inventory through seven sites. With only two atoms, possible compound inventories can also be viewed as the edges of a graph on candidate locations. A query asks whether a named vertex is an endpoint, the graph-search model of Aigner and Triesch \cite{aigner}. Angluin and Chen \cite{angluin} ask whether a set contains an edge of a hidden hypergraph. A containing region can return no to the exact-location question used here.
+Wiseman gives the inventory counts \cite{wiseman}. Independent decision trees attain the last row through seven sites. With exactly two atoms, each inventory is an edge joining their two locations. We ask whether a vertex is an endpoint, as in Aigner and Triesch \cite{aigner}. Angluin and Chen \cite{angluin} ask whether a set contains a hidden hyperedge. The triple $abc$ above shows why containment gives a different test.
 
 \input{budget}
 \section{When questions can cross blocks}\label{sec:joint-questions}
-Suppose one cut block has four sites and another has five. Separately they cost six questions and fourteen. A question naming a region in each block gets a yes only when both regions have occupants. A yes might do the work of two questions. Can the observer always finish in nineteen? It takes twenty. The same argument settles every pair of block sizes. As in product concept learning, the whole of each block supplies an answer known to be positive \cite{caulfield}.
+A four-site block costs six questions and a five-site block fourteen. If we name a region in each, a yes settles both questions. Can we always finish in nineteen? It takes twenty.
 
-Write $D(n_1,\ldots,n_r)$ for the minimum worst-case number of deterministic adaptive questions when the known cut blocks have the indicated sizes. Put $d_n=2^{n-1}-2$ for $n\ge3$ and $d_1=d_2=0$.
+Call the intersection of the queried region with a block its \emph{trace} there. A joint question answers yes iff every trace is occupied. As in product concept learning \cite{caulfield}, we can leave any block unused by naming its whole. Write $D(n_1,\ldots,n_r)$ for the minimum worst-case adaptive cost on known blocks of those sizes, $d_n=2^{n-1}-2$ for $n\ge3$ and $d_1=d_2=0$.
 \newtheorem{jointresult}{Theorem}[theorem]
 \renewcommand{\thejointresult}{\thetheorem\alph{jointresult}}
 \principalresult
 \begin{jointresult}[Two cut blocks]\label{th:joint-pair}
 For any two block sizes $n,m$, we have $D(n,m)=d_n+d_m$. The lower bound already holds when each block contains at most two atoms.
 \end{jointresult}
-
 \begin{proof}
-A block of at most two sites has a unique inventory, so suppose $n,m\ge3$. The single-block theorem gives the upper bound. For the lower bound write $B_a=X\setminus\{a\}$ in a block $X$. Fix one atom at $B_a$. The second can fill any proper nonsingleton $U$ containing $a$. The atoms overlap at every site of $U$ except $a$. Each has a site to itself, so all $d_n$ choices give connected inventories. Their only occupied regions are $\varnothing,B_a,U,X$. Once $B_a$ is fixed, every informative question asks whether $U$ is one specified candidate.
+Search separately for the upper bound. Assume $n,m\ge3$. Call the $d_n$ inventories in the preceding lower bound the \emph{star at $a$}. Their only occupied regions are $\varnothing,B_a,U,X$. Within the star we can only test $U$ for equality with a candidate.
 
-We use two elementary facts about this search. First, an equality search among $p$ candidates adds $p-1$ questions to the cost of any independent collection of blocks. Whenever the query in this factor singles out a remaining candidate and at least two remain, answer no and discard just that candidate. The other blocks are untouched. A constant local yes passes the question to those blocks, and a constant no reveals nothing. To distinguish the product the observer must spend $p-1$ discards and must still solve the other experiment. Testing separately attains this bound.
+An equality search among $p$ candidates adds $p-1$ to the cost of any independent experiment. Answer no whenever the trace singles out a candidate among at least two. This discards just that candidate and leaves the other experiment untouched. Constant traces pass the question on or settle it outright. Thus $p-1$ discards and the full independent search are necessary. Separate tests suffice.
 
-Second, put $p$ candidates along the rows of a grid and $q$ along its columns, with $p,q\ge2$. Suppose a single specified pair has been ruled out. Identifying the pair still costs $p+q-2$. Each informative question tests one row, one column, or one cell. In a $2$-by-$2$ grid three pairs survive, so one question cannot suffice. In a larger grid, a test specifying a value in a dimension of size at least three can be answered no by discarding that entire row or column. Both dimensions still have size at least two, and at most one pair is missing. Induction gives the bound. The only remaining informative test specifies just one of two rows or two columns. Retain the one with no missing cell, taking its answer to the test. The complete line still needs its length minus one questions. These arguments also apply when no pair was ruled out.
+Two such searches of sizes $p,q\ge2$ still cost $p+q-2$ with one pair ruled out. A question tests a row, column or cell. In a $2$-by-$2$ grid three possibilities need two questions. Otherwise, when the test names a value on an axis of size at least three, answer no by dropping that value. Both axes retain size at least two and at most one pair is missing, so induction applies. A test confined to a binary axis can keep a complete line, which costs its length minus one more.
 
-Drop constant queries. If the first question uses just one block, choose $a$ outside its local region. The answer is constant on the full $B_a$ family, including when the queried region is $B_a$ itself. If it uses both blocks and one trace omits at least two sites, choose $a$ from those omitted sites. The whole $B_a$ family answers no there. In either case the first question leaves one full family and the other block unrestricted. The first fact now gives $1+(d_n-1)+d_m$ questions, exchanging blocks if necessary.
+If the opening uses one block, centre a star outside its trace. The answer is constant. If either trace omits at least two sites in a joint question, the same choice forces no. Either way we spend $1+(d_n-1)+d_m$ questions, exchanging blocks as needed.
 
-This leaves a first question asking about a deletion in each block, say $B_a$ and $B_b$. Answer no and inspect the second question on that branch. If it repeats one of these deletions, say $B_a$, choose a different site $c$ in the same block. In the $B_c$ family discard the single candidate $U=B_a$. The first two questions now both answer no regardless of the other block. There remain $d_n-1$ candidates here and the entire other block, costing $(d_n-2)+d_m$ further questions.
+Suppose then the opening names deletions $B_a,B_b$. Answer no. If the second question repeats $B_a$, centre a star at $c\ne a$ and drop candidate $B_a$. Both answers are no, leaving $(d_n-2)+d_m$ questions. Similarly for $B_b$.
 
-If neither deletion is repeated, choose a centre $c\ne a$ making the second trace constant on the $B_c$ family. Any proper trace different from $B_a$ omits a site other than $a$, which we may take as $c$. An empty or full trace allows any $c\ne a$. Choose a centre different from $b$ in the other block by the same rule. The second answer is now constant on the resulting grid. In that grid the first question could have answered yes at just one pair, when the two unknown atoms fill $B_a$ and $B_b$. Its no removed precisely that pair. By the second fact there remain $(d_n-1)+(d_m-1)$ questions. Including the two already asked gives the full sum.
+Otherwise choose $c\ne a$ outside the second trace in the first block, arbitrarily if unused. This is possible since the trace differs from $B_a$. Do likewise in the other block, avoiding $b$. On these stars the second answer is constant. The first no removed just the pair $(B_a,B_b)$, so the grid still costs $d_n+d_m-2$.
 \end{proof}
 
 \par\smallskip\noindent\begin{minipage}{\linewidth}
 \centering
-\begin{tikzpicture}[x=3.6mm,y=2.6mm]
-  \fill[black!14] (-.45,1.56) rectangle (13.45,2.44);
-  \draw[black!70,line width=.35pt] (8.55,-.43) rectangle (9.45,5.43);
+\begin{tikzpicture}[x=4.8mm,y=3.4mm]
+  \fill[crimson!14] (-.45,1.56) rectangle (13.45,2.44);
+  \draw[crimson,line width=.35pt] (8.55,-.43) rectangle (9.45,5.43);
   \foreach \x in {0,...,13} \foreach \y in {0,...,5} {
     \ifnum\numexpr\x+14*\y\relax=37\relax
-      \draw[line width=.55pt] (\x-.15,\y-.21) -- (\x+.15,\y+.21)
+      \draw[crimson,line width=.7pt] (\x-.15,\y-.21) -- (\x+.15,\y+.21)
                                (\x-.15,\y+.21) -- (\x+.15,\y-.21);
-    \else \fill (\x,\y) circle[radius=.57pt]; \fi
+    \else \fill (\x,\y) circle[radius=.82pt]; \fi
   }
 \end{tikzpicture}
-\captionof{figure}{Six possible locations for the second atom in the four-site block, fourteen in the five-site block. Asking about one location here tests the shaded row. Asking about one there tests the framed column. The joint question tests their intersection. Its no crosses out one of the $84$ pairs. The remaining $83$ can still cost eighteen questions.}\label{fig:joint-grid}
+\captionof{figure}{Six candidates in the four-site block, fourteen in the five-site block. The joint question tests the intersection of the shaded row and framed column. A no leaves $83$ of the $84$ pairs and can still cost eighteen more questions.}\label{fig:joint-grid}
 \end{minipage}\par\smallskip
 
-Three-site blocks have a further property. At the first informative trace on such a block, answer no. Each pair is filled in exactly two of the four connected inventories, so this preserves two possibilities and all possibilities elsewhere. At the next trace distinguishing these two, answer no again and retain one. All other traces on this block have constant answers on the surviving inventories. Thus adjoining a three-site block to any collection costs exactly two extra questions.
+A three-site block adds exactly two to any collection. Each pair is occupied in two of the four inventories. Answer no at the first informative trace and again when a trace separates the two survivors. Neither answer restricts any other block.
 
-With a third block a negative answer can leave two of the blocks linked. For instance, if each of two traces has an occupant in just one candidate inventory, their joint no rules out exactly one pair. The surviving rows and columns still cost their full price when searched alone. What has to be proved is that this price can still be charged when every question may also name a region in the third block.
+For three larger blocks the difficulty is already visible in the figure. The missing pair now removes an entire line, one point for each inventory of the third block. Can we still charge the full eighteen alongside that block?
 
 \begin{jointresult}[Three cut blocks]\label{th:three-blocks}
 For any three block sizes $n,m,\ell$, we have $D(n,m,\ell)=d_n+d_m+d_\ell$. The lower bound holds with at most two atoms per block.
 \end{jointresult}
-The proof is in passage~\ref{sec:three-block-proof}. Three four-site blocks therefore cost eighteen. For any number of blocks put $S=\sum_j d_{n_j}$ and let $k$ count those with at least four sites. Then
+See passage~\ref{sec:three-block-proof}. Three four-site blocks thus cost eighteen. More generally put $S=\sum_j d_{n_j}$ and let $k$ count the blocks with at least four sites. Then
 \[
                     S-\max(0,k-3)\ \le\ D(n_1,\ldots,n_r)\ \le\ S.
 \]
-For $k\ge3$ leave three of these blocks unrestricted. Fix a deletion atom in each of the other $k-3$ blocks. Each such family adds $d_{n_j}-1$ to the cost, and the three unrestricted blocks cost their full sum. Every three-site block adds two, and smaller blocks cost nothing. For $k<3$ use the corresponding one- or two-block theorem.
+Leave up to three large blocks unrestricted and fix a star in each remaining large block. Each star costs $d_{n_j}-1$ alongside the unrestricted blocks. Smaller blocks contribute their full costs.
 
 \begin{jointresult}[Four four-site blocks]\label{th:four-blocks}
 For four known blocks of four sites each, $D(4,4,4,4)=24$.
 \end{jointresult}
-The finite proof is in passage~\ref{sec:four-block-proof}. When at least four of the $k$ large blocks have four sites each, we may leave these four unrestricted in the preceding bound, giving $D\ge S-(k-4)$.
+The finite proof is in passage~\ref{sec:four-block-proof}. Whenever four blocks have four sites each, leaving these four unrestricted gives $D\ge S-(k-4)$.
 
 \begin{conjecture}[Adaptive reconstruction across cut blocks]\label{conj:direct}
-For every finite list of block sizes, $D(n_1,\ldots,n_r)=\sum_j d_{n_j}$.
+For all block sizes, $D(n_1,\ldots,n_r)=\sum_j d_{n_j}$.
 \end{conjecture}
 Four blocks of sizes $4,4,4,5$ leave thirty-one or thirty-two questions. Five four-site blocks leave twenty-nine or thirty. For questions chosen in advance the costs add for every list of blocks by Theorem~\ref{th:fixed}.

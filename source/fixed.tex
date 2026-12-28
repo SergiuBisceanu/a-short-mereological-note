@@ -1,25 +1,26 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Which regions must be tested}
-On four sites in one block, suppose we know the answer at every pair and triple except $ab$ and $cd$. Those two blanks can be filled from the rest of the record. Change the blanks to $ab$ and $ac$ and this ceases to be true. One inventory has atoms at $bcd,ab$, and another has atoms at $bcd,ac$. Both give yes at $bcd$ and at the whole. Their answers differ only at the two unasked pairs.
+We now ask about one exact location at a time. Which questions can we leave out if we must choose the entire list in advance?
 
-Fix a list of exact-location questions before receiving any answers. In a block $C$ call a region $U$ \emph{eligible} if $U\subsetneq C$ and $|U|\ge2$. The full block is always occupied. In a block of at least two sites a singleton cannot be occupied, since its atom would have to meet another atom there and would lose its private site. Say the list tests $U$ \emph{locally} if it asks about $U$ with any number of other whole blocks adjoined. Such a question reads the local answer exactly.
+On four sites in one block, ask about every pair and triple except $ab$ and $cd$. Both blanks can be filled from the answers. Leave out $ab$ and $ac$ instead and two inventories agree on every test. Give both an atom at $bcd$ and put the other atom at $ab$ in one, at $ac$ in the other.
+
+In a block $C$ only regions $U\subsetneq C$ with $|U|\ge2$ need testing. Call them \emph{eligible}. A question tests $U$ \emph{locally} if it names $U$ together with any number of other whole blocks. Those blocks always answer yes.
 
 \principalresult
 \begin{theorem}[Which questions suffice]\label{th:fixed}
-For any known cut partition, a list of exact-location questions distinguishes every compatible inventory if and only if, in each block, the eligible regions left locally untested are pairwise disjoint. On a single block of $n\ge3$ sites the least possible number of questions is
+Given the cut partition, a fixed list distinguishes all compatible inventories iff the eligible regions left locally untested in each block are pairwise disjoint. The minimum adds over blocks. It is zero on one or two sites and on $n\ge3$ sites equals
 \[
                  2^n-n-2-\lfloor n/2\rfloor .
 \]
-The minima add over blocks. Blocks of one or two sites cost no questions.
 \end{theorem}
 \begin{proof}
-If untested $U,V$ share $a\in C$, put $B=C\setminus\{a\}$. The atoms $B,U$ cover $C$, overlap, and each has a private site. The same holds for $B,V$. The resulting inventories differ locally at just $U,V$. Give each other block a single atom. Every question that splits any of those blocks then answers no in both inventories. This proves necessity even for lists that contain questions splitting several blocks at once.
+If untested $U,V$ share $a$, put $B=C\setminus\{a\}$. The atoms $B,U$ cover $C$, overlap and have private sites, as do $B,V$. The answers differ only at $U,V$ locally. Give every other block one atom. Any question splitting such a block then answers no in both inventories.
 
-For sufficiency work in one block. Suppose inventories $F,G$ agree on every test and differ at $U$, occupied in $F$. Every other proper region meeting $U$ has the same answer in both inventories, since two differences would have to be disjoint. If its occupant were compound in $F$, the locations of its atoms would be proper subregions occupied in both inventories. Their union would give an occupant at $U$ in $G$. Thus the part filling $U$ in $F$ is an atom.
+Conversely work inside one block. Suppose $F,G$ agree on the tests and only $F$ has an occupant at $U$. They agree everywhere else that meets $U$. The occupant is an atom, since otherwise its atoms' locations would also be occupied in $G$ and their union would give $U$.
 
-By connectedness, a second atom of $F$ fills a region $T$ meeting $U$. Both $T$ and $W=U\cup T$ are occupied in both inventories, even if $W=C$. Choose a site $x$ private to the atom at $U$ in $F$. Among the atoms that fill $W$ together in $G$, choose an $A$ with $A\atsite x$. Its location meets $U$ and cannot equal $U$, so that location is occupied in $F$ as well. In $F$ the only parts within $W$ that reach $x$ are the atom at $U$ and its fusion with the atom at $T$. Thus $A$ must fill $W$. In $G$ it would then have the proper nonzero part filling $T$, contrary to its being an atom.
+By connectedness another atom of $F$ fills a region $T$ meeting $U$. Both inventories have occupants at $T$ and $W=U\cup T$. Choose $x$ private to the atom at $U$ in $F$. In $G$ some atom of the occupant at $W$ reaches $x$. Its location differs from $U$ and meets it, hence is occupied in $F$. But $W$ in $F$ is the fusion of just two atoms. Only $U$ and $W$ within it are occupied and contain $x$. Thus the atom in $G$ fills $W$, impossible since the occupant at $T$ is a proper nonzero part of it.
 
-There are $2^n-n-2$ eligible regions. At most $\lfloor n/2\rfloor$ of them can be pairwise disjoint, and that many disjoint pairs exist. A question that serves as a local test of an eligible region in one block cannot serve a second block in that capacity. This gives the stated minimum and its additivity.
+Of $2^n-n-2$ eligible regions at most $\lfloor n/2\rfloor$ can be disjoint, attained by pairs. Each local test serves just one block.
 \end{proof}
 
-If questions are selected by size alone, a local size $k$ is tested exactly when $k$ plus the sizes of some other whole blocks is among the queried sizes. For $2\le k<|C|$ an omitted layer contains two intersecting $k$-sets. Thus every such size must be reached, recovering the size criterion. Pairs and single-site deletions guarantee recovery exactly when each block has at most four sites. With the cuts withheld, testing all sizes from $2$ through $|X|-1$ still suffices by the parity argument in passage~\ref{sec:small}, and the two-atom construction makes each size necessary for a uniform guarantee when $|X|\ge3$.
+If we ask by size, a local size $k$ is tested when adding the sizes of some other whole blocks gives a queried size. Every layer $2\le k<|C|$ contains intersecting sets, so all must be reached. Pairs and single-site deletions suffice exactly when every block has at most four sites. Without the cuts, sizes $2$ through $|X|-1$ suffice by the parity argument in passage~\ref{sec:small}. For $|X|\ge3$ the two-atom construction makes each size necessary for a uniform guarantee.

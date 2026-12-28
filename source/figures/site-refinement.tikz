@@ -10,8 +10,8 @@
   \node[tag] at (\x,64) {\textit{\site}};
   \draw[guide] (\x,54)--(\x,5);
 }
-\draw[group line] (215,73)--(215,77)--(254,77)--(254,73);
-\node[smalllabel] at (234.5,83) {\textit{a}};
+\draw[group line,partner/.try] (215,73)--(215,77)--(254,77)--(254,73);
+\node[smalllabel,accent label/.try] at (234.5,83) {\textit{a}};
 \node[tag,anchor=east] at (39,36) {\textit{P}};
 \node[tag,anchor=east] at (39,11) {\textit{T}};
 \node[tag,anchor=east] at (205,46) {\textit{P}\textsubscript{1}};
