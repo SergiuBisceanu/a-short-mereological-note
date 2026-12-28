@@ -1,28 +1,35 @@
 % !TeX root = exact-locations.tex
-% Each panel uses the same three labelled columns. A row lists the
-% complete extent of one atom. Dots are the observed incidences.
-\path[use as bounding box] (0,0) rectangle (396,94);
-\tikzset{register/.style={draw=black!38,line width=.5pt,dash pattern=on 1pt off 2.2pt}}
-\foreach \offset/\title in {98/The simple,298/The compound}{
+% The same incidence data in two forms. Two sites are adjacent precisely
+% when some row has a dot in both columns.
+\path[use as bounding box] (0,0) rectangle (396,89);
+\foreach \offset/\title in {0/The simple,208/The compound}{
   \begin{scope}[shift={(\offset,0)}]
-    \node[heading] at (-12,87) {\title};
-    \node[tag] at (-72,65) {Atom};
-    \node[tag] at (0,65) {\siteheading};
-    % The outline encloses the same two site columns in each account.
-    \draw[draw=black!52,fill=black!4,line width=.54pt,rounded corners=12pt,cut outline/.try]
-      (-55,3) rectangle (11,57);
-    \foreach \column/\site in {-44/a,0/b,44/c}{
-      \node[tag] at (\column,49) {$\site$};
-      \draw[register] (\column,41)--(\column,5);
-    }
-  \end{scope}
-}
-\begin{scope}[shift={(98,0)}]
-  \node[tag] at (-72,23) {$h$};
-  \foreach \column in {-44,0,44}{\node[maximum] at (\column,23) {};}
-\end{scope}
-\begin{scope}[shift={(298,0)}]
-  \node[tag] at (-72,33) {$P$};
-  \node[tag] at (-72,13) {$T$};
-  \foreach \where in {(-44,33),(0,33),(0,13),(44,13)}{\node[maximum] at \where {};}
-\end{scope}
+    \node[heading] at (94,83) {\title};
+    \draw[fill=black!4,draw=black!58,line width=.6pt,cut outline/.try]
+      (15,7) rectangle (63,69);
+    \foreach \x/\site in {27/a,51/b,75/c}{
+      \node[tag] at (\x,59) {$\site$};
+      \draw[black!32,line width=.43pt,dash pattern=on 1pt off 2pt]
+        (\x,49)--(\x,12);}
+    \coordinate (leftsite) at (109,18);
+    \coordinate (joint) at (144,56);
+    \coordinate (rightsite) at (179,18);
+    \ifdim\offset pt=0pt
+      \node[tag] at (6,31) {$h$};
+      \foreach \x in {27,51,75} \node[maximum] at (\x,31) {};
+      \path[edge,fill=black!9] (leftsite)--(joint)--(rightsite)--cycle;
+      \node[tag] at (144,30) {$h$};
+    \else
+      \node[tag] at (6,41) {$P$};
+      \node[tag] at (6,21) {$T$};
+      \foreach \x/\y in {27/41,51/41,51/21,75/21}
+        \node[maximum] at (\x,\y) {};
+      \draw[edge] (leftsite)--(joint)--(rightsite);
+      \node[tag] at (119,43) {$P$};
+      \node[tag] at (169,43) {$T$};
+    \fi
+    \foreach \v in {leftsite,joint,rightsite} \node[maximum] at (\v) {};
+    \node[tag] at (109,7) {$a$};
+    \node[tag] at (144,67) {$b$};
+    \node[tag] at (179,7) {$c$};
+  \end{scope}}

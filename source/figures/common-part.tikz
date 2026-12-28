@@ -1,27 +1,29 @@
 % !TeX root = common-part.tex
-% The left register gives extents of fine atoms. The right register
-% gives membership of each atom in the two saturated occupants.
+% Sites on the left, Boolean atoms in the two occupants on the right.
+% Only H_b is in both occupants. It covers b_1 and b_2 but misses b_0.
 \path[use as bounding box] (0,0) rectangle (384,122);
-\tikzset{register/.style={draw=black!32,line width=.42pt,dash pattern=on 1pt off 2pt},
-         divider/.style={draw=black!52,line width=.45pt}}
-\node[heading] at (128,115) {Sites of the atom};
-\node[heading] at (312,115) {Parts containing it};
-\foreach \x/\name in {63/a,129/b,195/c}{
-    \node[tag] at (\x,96) {\textit{\name}};
-    \draw[divider] (\x-21,89)--(\x+21,89);
+\node[heading] at (101,115) {Sites of the fine atoms};
+\node[heading] at (298,115) {Atoms of the two occupants};
+\fill[black!8,shared field/.try] (35,17) rectangle (201,31);
+\foreach \x/\name in {60/a,118/b,176/c}{
+    \node[tag] at (\x,96) {$\name$};
+    \draw[black!55,line width=.45pt] (\x-21,89)--(\x+21,89);
     \foreach \d/\j in {-15/0,0/1,15/2}{
-      \node[smalllabel] at (\x+\d,80) {\j};
-      \draw[register] (\x+\d,72)--(\x+\d,6);
-    }
-}
-\draw[divider] (247,98)--(247,2);
-\node[tag] at (284,83) {at \textit{ab}};
-\node[tag] at (342,83) {at \textit{bc}};
-\foreach \x in {284,342}{\draw[register] (\x,72)--(\x,6);}
-\foreach \y/\name in {66/{\textit{R}\textsubscript{\textit{ab}}},52/{\textit{R}\textsubscript{\textit{bc}}},38/{\textit{H}\textsubscript{\textit{a}}},24/{\textit{H}\textsubscript{\textit{b}}},10/{\textit{H}\textsubscript{\textit{c}}}}{
-  \node[tag,anchor=east] at (30,\y) {\name};
-}
-\foreach \x/\y in {48/66,78/66,114/66,144/66,114/52,144/52,180/52,210/52,63/38,78/38,129/24,144/24,195/10,210/10}
+      \node[smalllabel] at (\x+\d,80) {$\j$};
+      \draw[black!33,line width=.42pt,dash pattern=on 1pt off 2pt]
+        (\x+\d,72)--(\x+\d,5);}}
+\foreach \y/\name in {66/{R_{ab}},52/{R_{bc}},38/{H_a},24/{H_b},10/{H_c}}
+  \node[tag,anchor=east] at (29,\y) {$\name$};
+\foreach \x/\y in {45/66,75/66,103/66,133/66,103/52,133/52,161/52,191/52,
+                    60/38,75/38,118/24,133/24,176/10,191/10}
   \node[maximum] at (\x,\y) {};
-\foreach \x/\y in {284/66,342/52,284/38,284/24,342/24,342/10}
-  \node[profile,partner/.try] at (\x,\y) {};
+\foreach \x/\name in {270/ab,326/bc}
+  \node[tag] at (\x,96) {at $\name$};
+\begin{scope}
+  \clip (270,47) circle[radius=41pt];
+  \path[fill=black!13,shared field/.try] (326,47) circle[radius=41pt];
+\end{scope}
+\foreach \x in {270,326} \draw[edge] (\x,47) circle[radius=41pt];
+\foreach \x/\y/\name in {260/61/{R_{ab}},260/33/{H_a},336/61/{R_{bc}},336/33/{H_c}}
+  \node[tag] at (\x,\y) {$\name$};
+\node[tag,accent label/.try] at (298,47) {$H_b$};

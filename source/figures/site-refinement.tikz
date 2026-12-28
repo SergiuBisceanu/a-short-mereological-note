@@ -1,21 +1,36 @@
 % !TeX root = site-refinement.tex
-% Columns are fine sites and rows are atom locations. The bracket
-% identifies the two fine columns jointly queried by the old name a.
-\path[use as bounding box] (0,0) rectangle (376,104);
-\tikzset{guide/.style={draw=black!36,line width=.45pt,dash pattern=on 1pt off 2pt},
-         group line/.style={draw=black!72,line width=.55pt}}
-\node[heading] at (92,97) {Three named places};
-\node[heading] at (277,97) {Distinguishing two places at \textit{a}};
-\foreach \x/\site in {54/a,93/b,132/c,220/{a\textsubscript{1}},249/{a\textsubscript{2}},287/b,326/c}{
-  \node[tag] at (\x,64) {\textit{\site}};
-  \draw[guide] (\x,54)--(\x,5);
-}
-\draw[group line,partner/.try] (215,73)--(215,77)--(254,77)--(254,73);
-\node[smalllabel,accent label/.try] at (234.5,83) {\textit{a}};
-\node[tag,anchor=east] at (39,36) {\textit{P}};
-\node[tag,anchor=east] at (39,11) {\textit{T}};
-\node[tag,anchor=east] at (205,46) {\textit{P}\textsubscript{1}};
-\node[tag,anchor=east] at (205,29) {\textit{P}\textsubscript{2}};
-\node[tag,anchor=east] at (205,11) {\textit{T}};
-\foreach \x/\y in {54/36,93/36,93/11,132/11,220/46,287/46,249/29,287/29,287/11,326/11}
-  \node[maximum] at (\x,\y) {};
+% Each edge is a two-site atom. The ellipse is the fibre over a.
+\path[use as bounding box] (0,0) rectangle (376,100);
+\node[heading] at (89,94) {Three sites};
+\node[heading] at (288,94) {Two sites over $a$};
+\foreach \offset in {89,288}{
+  \begin{scope}[shift={(\offset,0)}]
+    \coordinate (joint) at (0,69);
+    \coordinate (last) at (56,16);
+    \draw[edge] (joint)--(last);
+    \node[tag] at (36,49) {$T$};
+    \ifdim\offset pt=89pt
+      \draw[edge,partner/.try] (-56,16)--(joint);
+      \node[tag,accent label/.try] at (-36,49) {$P$};
+      \node[maximum] at (-56,16) {};
+      \node[tag] at (-56,5) {$a$};
+    \else
+      \begin{scope}[shift={(-50,29)},rotate=-39]
+        \draw[fill=black!8,draw=black!60,shared field/.try]
+          (0,0) ellipse[x radius=36pt,y radius=18pt];
+        \coordinate (upper) at (-18,4);
+        \coordinate (lower) at (18,4);
+        \node[tag] at (-18,-7) {$a_1$};
+        \node[tag] at (18,-7) {$a_2$};
+      \end{scope}
+      \draw[edge,partner/.try] (upper)--(joint)--(lower);
+      \node[tag,accent label/.try] at (-37,64) {$P_1$};
+      \node[tag,accent label/.try] at (-8,39) {$P_2$};
+      \node[maximum] at (upper) {};
+      \node[maximum] at (lower) {};
+    \fi
+    \node[maximum] at (joint) {};
+    \node[maximum] at (last) {};
+    \node[tag] at (0,80) {$b$};
+    \node[tag] at (56,5) {$c$};
+  \end{scope}}
