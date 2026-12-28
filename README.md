@@ -2,8 +2,8 @@
 
 The world has a property here and lacks it there. What entitles me to count a second bearer?
 
-- [A short mereological note](a-short-mereological-note.pdf)
 - [Finite reconstruction and the logic of cuts](finite-reconstruction.pdf)
+- [A short mereological note](a-short-mereological-note.pdf)
 
 [LaTeX](source/) · [References](references.md) · [Checks](checks/)
 
