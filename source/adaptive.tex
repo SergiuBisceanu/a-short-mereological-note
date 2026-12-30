@@ -13,7 +13,7 @@ One or two sites cost nothing. The lower bound holds even with at most two atoms
 For the first nonconstant question $V$ choose $a$ outside $V$. Put one atom at $B_a=X\setminus\{a\}$. The other can fill any proper nonsingleton $U$ through $a$. They overlap and each has a private site. All $2^{n-1}-2$ choices give the same first answer, yes iff $V=B_a$. Each later informative question tests one candidate. In the worst case all but one must be tried.
 \end{proof}
 
-Why do more atoms cost us no more questions? Omit one atom from the whole. Exactly its private sites disappear. We can find these sites before knowing how far the atom extends, and leave them out of the search for the next atom's private sites. Passage~\ref{sec:budget} counts the saving.
+The same bound suffices even when there are more atoms. Omitting one atom from the whole removes exactly its private sites. We can identify those sites before we know the full extent of the atom, then exclude them from the search for the next private sites. Passage~\ref{sec:budget} counts the saving.
 
 \begin{center}\small
 \begin{tabular}{@{}lrrrrr@{}}\toprule
@@ -27,7 +27,7 @@ Wiseman gives the inventory counts \cite{wiseman}. Independent decision trees at
 
 \input{budget}
 \section{When questions can cross blocks}\label{sec:joint-questions}
-A four-site block costs six questions and a five-site block fourteen. If we name a region in each, a yes settles both questions. Can we always finish in nineteen? It takes twenty.
+A four-site block costs six questions and a five-site block fourteen. Naming a region in each settles both local questions on a yes. Even with this advantage the worst case still costs twenty questions.
 
 Call the intersection of the queried region with a block its \emph{trace} there. A joint question answers yes iff every trace is occupied. As in product concept learning \cite{caulfield}, we can leave any block unused by naming its whole. Write $D(n_1,\ldots,n_r)$ for the minimum worst-case adaptive cost on known blocks of those sizes, $d_n=2^{n-1}-2$ for $n\ge3$ and $d_1=d_2=0$.
 \newtheorem{jointresult}{Theorem}[theorem]
@@ -67,7 +67,7 @@ Otherwise choose $c\ne a$ outside the second trace in the first block, arbitrari
 
 A three-site block adds exactly two to any collection. Each pair is occupied in two of the four inventories. Answer no at the first informative trace and again when a trace separates the two survivors. Neither answer restricts any other block.
 
-For three larger blocks the difficulty is already visible in the figure. The missing pair now removes an entire line, one point for each inventory of the third block. Can we still charge the full eighteen alongside that block?
+With a third block the missing pair in Figure~\ref{fig:joint-grid} removes an entire line, one point for each possible inventory of that block. The lower bound must account for the full eighteen remaining questions as well as the cost of the third block.
 
 \begin{jointresult}[Three cut blocks]\label{th:three-blocks}
 For any three block sizes $n,m,\ell$, we have $D(n,m,\ell)=d_n+d_m+d_\ell$. The lower bound holds with at most two atoms per block.

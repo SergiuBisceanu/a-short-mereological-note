@@ -4,7 +4,7 @@ An occupied pair with two marks consists of two singleton atoms. With neither en
 
 If only $a$ in an occupied pair $ax$ is marked, $ax$ is an atom and $x$ is shared. Erase $a,x$. Every remaining atom keeps exactly its private sites. The marks on the surviving triple therefore give its deletions, hence its pairs. Parity completes the trace inventory.
 
-Which traces reached $x$? A singleton trace $t$ did iff $tx$ was occupied. A two-site trace did iff its own pair was unoccupied. In either test a private site requires that atom and $x$ alone cannot supply another. A three-site trace is the sole remaining atom and must have shared $x$.
+We can now recover the incidences at $x$. A singleton trace $t$ reached $x$ iff $tx$ was occupied. A two-site trace did iff its own pair was unoccupied. In either test a private site requires that atom and $x$ alone cannot supply another. A three-site trace is the sole remaining atom and must have shared $x$.
 
 Now suppose no pair is occupied. With no marks each atom needs two private sites. A compound must have two atoms, since three need six sites. Disjoint atoms would give a pair and a triple. Thus we choose one shared site and pair the other four in $5\cdot3=15$ ways. All give the same cuts as the simple.
 

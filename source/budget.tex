@@ -1,7 +1,6 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Proof of the adaptive upper bound}\label{sec:budget}
-\noindent\emph{Upper bound in Theorem~\ref{th:adaptive}.}
-Call the private sites of one atom its \emph{private group}. An omission $P$ asks whether $X\setminus P$ is occupied. Among omissions disjoint from the groups already found, the minimal nonempty positives are exactly the remaining groups. Indeed, removing any atoms loses at least their private groups, and removing one loses just its group.
+For the upper bound in Theorem~\ref{th:adaptive}, we first identify each atom's \emph{private group}, the set of sites it alone reaches. An omission $P$ asks whether $X\setminus P$ is occupied. Among omissions disjoint from the groups already found, the minimal nonempty positives are exactly the remaining groups. Indeed, removing any atoms loses at least their private groups, and removing one loses just its group.
 
 Suppose we find $m\ge2$ groups covering $h$ sites, with $s$ singleton groups. Connectedness leaves at least one shared site, so $h\le n-1$. For $m=2$ each atom fills the complement of the other group. Otherwise add any subset of the $n-h$ shared sites to group $i$. Exactly one resulting region is occupied, since any part reaching just this group among the private sites must be atom $i$. Infer the last candidate and skip impossible singleton locations. This costs at most
 \[
@@ -14,22 +13,19 @@ Suppose we find $m\ge2$ groups covering $h$ sites, with $s$ singleton groups. Co
 
 On three sites ask about any two pairs. For $n\ge4$ first ask all $n$ singleton omissions. Count each question only once. Write $B(N,k)=\sum_{j=0}^k\binom Nj$ and $b=\lfloor(n-1)/2\rfloor$.
 
-\smallskip\noindent\emph{At least two singleton groups.}
-Test every nonempty omission avoiding them. This includes $n-s$ earlier questions and finds every remaining group. Since $h\ge s+2(m-s)$, the total is at most
+If $s\ge2$, test every nonempty omission avoiding all singleton groups. This includes $n-s$ earlier questions and finds every remaining group. Since $h\ge s+2(m-s)$, the total is at most
 \[
        s+2^{n-s}-1+L(m,s+2(m-s),s).                         \tag{A}
 \]
 
-\smallskip\noindent\emph{One singleton group $\{a\}$.}
-Test omissions avoiding $a$ by increasing size through $\lfloor(n-2)/2\rfloor$. At the first positive size $k$, finish that layer and choose a positive $k$-set as the next group. Test all omissions avoiding both groups, reusing those through size $k$. Counting the initial scan (including $\{a\}$), new omissions and locations gives
+If $\{a\}$ is the only singleton group, test omissions avoiding $a$ in order of increasing size through $\lfloor(n-2)/2\rfloor$. At the first positive size $k$, finish that layer and choose a positive $k$-set as the next group. Test all omissions avoiding both groups, reusing those through size $k$. Counting the initial scan (including $\{a\}$), new omissions and locations gives
 \[
  B(n-1,k)+2^{n-1-k}-B(n-1-k,k)
                  +L(m,1+(m-1)k,1).                          \tag{B}
 \]
 If none of these layers yields a group, two more groups would exceed the $n-2$ sites available. Thus there are two atoms. Exactly one proper nonsingleton through $a$ is occupied. Try all but one of the $2^{n-1}-2$ candidates. Every earlier question except the omission of $a$ is on this list, so the total fits the budget.
 
-\smallskip\noindent\emph{No singleton groups.}
-Test omissions by increasing size through $b$. Every compound has a group this small. For odd $n$ leave one $b$-set unasked. A compound reaching that layer has exactly two groups, both of size $b$. Thus zero observed positives proves simplicity and one identifies the missing positive.
+If there are no singleton groups, test omissions in order of increasing size through $b$. Every compound has a group this small. For odd $n$ leave one $b$-set unasked. A compound reaching that layer has exactly two groups, both of size $b$. Thus zero observed positives proves simplicity and one identifies the missing positive.
 
 If the first positive size $k$ satisfies $3k\le n-1$, finish the layer and test all omissions avoiding one positive $k$-set. As $h\ge mk$, the bound is
 \[
@@ -40,8 +36,7 @@ If $3k>n-1$ there are just two groups. Finish the layer, with the odd exception 
        B(n,k)-1+\max\{0,\,2^{n-k}-B(n-k,k)-2\}.             \tag{D}
 \]
 
-\smallskip\noindent\emph{Checking the bounds.}
-In (A) two groups cost $2^{n-2}+1$. For $m\ge3$ the bound is
+It remains to compare these counts with the claimed bound. In (A) two groups cost $2^{n-2}+1$. For $m\ge3$ the bound is
 $2^{n-s}+m2^{n-s-2(m-s)}-m-1$.
 The first two terms total at most $(s+1)2^{n-s}\le2^{n-1}$ for $s\ge3$, and at most $(7/16)2^n$ for $s=2$.
 In (B) symmetry bounds the first scan by $2^{n-2}$. The other two costs are at most $2^{n-3}$ and $3\cdot2^{n-5}$ since $k\ge2$ and $m2^{-2(m-1)}$ decreases for $m\ge3$. The sum is at most $(15/32)2^n$.

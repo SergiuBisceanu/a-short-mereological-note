@@ -4,8 +4,7 @@
 
 Call a list of $p$ alternatives an \emph{alphabet} if its tests are equality questions. It adds $p-1$ to any independent experiment by Theorem~\ref{th:joint-pair}. Recall the star at $a$ on $n\ge4$ sites. One atom fills $B_a=X\setminus\{a\}$. The other gives an alphabet of $d=d_n$ letters. A deletion $B_b$ tests one letter unless $b=a$, when it always answers yes. Any other nonempty proper trace missing $a$ answers no. We suppress constant questions and represent unused blocks by their wholes.
 
-\smallskip\noindent\emph{Holes in a grid.}
-In a product of alphabets of sizes $p_i\ge2$ put $L=\sum_i(p_i-1)$. A hole fixing $s$ letters has weight $2^{-s}$. If removing holes of total weight $w$ leaves a grid searchable in depth $h$, then
+We first bound the saving from missing entries in a grid. In a product of alphabets of sizes $p_i\ge2$ put $L=\sum_i(p_i-1)$. A hole fixing $s$ letters has weight $2^{-s}$. If removing holes of total weight $w$ leaves a grid searchable in depth $h$, then
 \[
                             w\ge 1-2^{h-L}.                 \tag{*}
 \]
@@ -21,12 +20,10 @@ When a test names a letter on a larger axis, drop it and follow no. Both $h$ and
 
 If holes in a $p$-by-$q$ grid ($p,q\ge2$) occupy distinct rows and columns, it still adds at least $p+q-3$ alongside any independent experiment. Answer no by dropping a named letter on an axis of size at least three. This lowers the bound by one. For a binary axis keep the opposite letter. The surviving line has at most one hole and adds its length minus two. Neither step restricts the other experiment. Constant grid traces settle the question or pass it on.
 
-\smallskip\noindent\emph{Repeated rows.}
-If $t$ letters each admit every outcome of an outside experiment $G$, keeping just one of these letters lowers depth by exactly $t-1$. Other letters may admit subsets of $G$. For the upper bound test $t-1$ of the unrestricted letters separately. On yes only $G$ remains, already present in the reduced problem.
+Identical unrestricted rows can be counted separately. If $t$ letters each admit every outcome of an outside experiment $G$, keeping just one of these letters lowers depth by exactly $t-1$. Other letters may admit subsets of $G$. For the upper bound test $t-1$ of the unrestricted letters separately. On yes only $G$ remains, already present in the reduced problem.
 
 For the converse track the reduced depth plus the number of redundant letters. While two unrestricted letters remain, answer no to a test naming one of them by dropping it. For a test naming a restricted letter drop that letter too. This lowers reduced depth by at most one, since testing the letter alone would leave a full copy of $G$ on no and at most $G$ on yes. A test confined to $G$ splits the reduced problem, so one answer lowers its depth by at most one. Once only one unrestricted letter remains we face the reduced problem itself.
 
-\smallskip\noindent\emph{One alphabet and one block.}
 Adjoin an alphabet of size $p\ge2$ to a block $C$ of $n\ge4$ sites. Forbid letter $0$ when a marked deletion $A$ is occupied. Call this $K_p$. We prove it still costs $p-1+d$, even with at most two atoms. We shall also need the variant with one \emph{other} deletion already known negative. In that case the cost is $p-1+(d-1)$. Separate searches give both upper bounds, since the block search can begin with any deletion.
 
 Choose three available deletions $A,B,F$. Keep the simple inventory and their three stars, dropping the known negative letter if present. Each star has size $t=d$ or $d-1$. Each pair shares just the inventory with those two deletion atoms. A test at a centre selects its star. Any other informative test misses the simple and the three intersections, hitting at most one letter per star. For $t>2$ a no therefore lets us shorten all three stars to $t-1$, preserving their intersections. Trim an arbitrary nonintersection letter wherever the test missed.
@@ -37,8 +34,7 @@ Induct on $t$ for the bound $p-1+t$. Collapse the $p-1$ unrestricted letters to 
 
 It remains to test the unrestricted row $1$ jointly with $B$, say. On no the rows exclude $A$ and $B$ respectively. They cost at least $t$ by induction. At $t=2$ four possibilities remain. Pure tests away from the centres allow shortening. A test naming a row can keep the other, and a pure test at $A$ or $B$ can keep the row excluding it. A pure test at $F$ can retain its star in both rows, with holes in distinct columns. Each case leaves at least $t-1$ further questions.
 
-\smallskip\noindent\emph{One missing pair and a third block.}
-For $p,q\ge2$ a $p$-by-$q$ grid missing one pair still costs $p+q-2+d$ together with a full block $C$. Collapse the unrestricted rows and columns, charging $p+q-4$. Three pairs $u,v,w$ remain. Even allowing tests of any subset of these labels we need $d+2$ questions.
+We now combine two alphabets with a third block. For $p,q\ge2$ a $p$-by-$q$ grid missing one pair still costs $p+q-2+d$ together with a full block $C$. Collapse the unrestricted rows and columns, charging $p+q-4$. Three pairs $u,v,w$ remain. Even allowing tests of any subset of these labels we need $d+2$ questions.
 
 A label test leaves at least two labels on one answer, with $C$ free. A pure block test is constant on a star. A mixed test whose block trace omits at least two sites is negative on such a star. Either star adds $d-1$ to the two label questions. A mixed deletion test naming one label can retain the other two with $C$ free. So suppose it tests $v,w$ jointly with deletion $A$. Answer no. Only $u$ now admits all of $C$.
 
@@ -46,19 +42,16 @@ If the next test repeats $A$, choose any other centre. For a trace omitting at l
 
 For another deletion $B$ tested with $v,w$, keep $u$ and all of $C$. If tested with $u$ alone, keep $v,w$ with $A$ negative. Otherwise one side of the label test contains $u$ and a restricted label. Fix an atom at $B$ and keep those two labels. The resulting two-by-$d$ grid lacks just the restricted label paired with $A$. It costs $d$ by Theorem~\ref{th:joint-pair}.
 
-
 \begin{proof}[Proof of Theorem~\ref{th:three-blocks}]
 Search separately for the upper bound. By passage~\ref{sec:joint-questions} we may assume all sizes are at least four. Write $\delta_i=d_{n_i}$ and $S=\delta_1+\delta_2+\delta_3$. A no to a joint deletion test on blocks $j,k$ leaves depth at least $\delta_j+\delta_k-1$. Indeed, on yes the separate searches can start with the given deletions, saving two. A cheaper no would contradict Theorem~\ref{th:joint-pair}. This works also under the two-atom promise.
 
 Our aim is to spend one question for every unit of depth lost by restricting the inventories. A first question using only block $i$ is constant on a star centred outside its trace. A joint question with a trace omitting at least two sites is negative on such a star. Either costs $1+(\delta_i-1)+\delta_j+\delta_k=S$. Otherwise the opening names deletions in at least two blocks. Answer no.
 
-\smallskip\noindent\emph{Second question.}
-Suppose it repeats a deletion, has a trace missing at least two sites, or uses only one block. Choose the corresponding block $i$. For a repeat, centre a star elsewhere in $i$ and remove the repeated letter. For a trace missing at least two sites choose an omitted centre different from the first centre if any. For a pure test of a fresh deletion centre the star there. In both latter cases drop the first letter if present. The second answer is fixed. If the first question used $i$, we have forced its no too, leaving $\delta_i-2$ plus the other two full costs. Otherwise the star costs $\delta_i-1$ and the opening no on the other two costs at least $\delta_j+\delta_k-1$.
+Suppose the second question repeats a deletion, has a trace missing at least two sites, or uses only one block. Choose the corresponding block $i$. For a repeat, centre a star elsewhere in $i$ and remove the repeated letter. For a trace missing at least two sites choose an omitted centre different from the first centre if any. For a pure test of a fresh deletion centre the star there. In both latter cases drop the first letter if present. The second answer is fixed. If the first question used $i$, we have forced its no too, leaving $\delta_i-2$ plus the other two full costs. Otherwise the star costs $\delta_i-1$ and the opening no on the other two costs at least $\delta_j+\delta_k-1$.
 
 The second question therefore need only be considered for fresh deletions in two or three blocks. If two, centre both stars there and answer yes. If the first question used just these blocks, it removed one corner and the preceding argument with a third block leaves depth $S-2$. Otherwise it used the free block and at least one star. Force its no on these two alone. They form $K_{\delta_i}$, costing $\delta_i-1+\delta_k$, with $\delta_j-1$ more for the independent star.
 
-\smallskip\noindent\emph{Third question.}
-If the second question used all three blocks, answer no. For a repeat in block $i$ choose a centre there different from all earlier centres. For a pure test of a fresh deletion use its own centre. For a trace missing at least two sites choose a fresh omitted centre if possible. In each case drop the earlier letters in $i$. This fixes the third answer and forces each earlier no involving $i$. With two letters dropped we retain $\delta_i-3$ and both other blocks. With one dropped we retain $\delta_i-2$ and the opening no on the other blocks, again totalling at least $S-3$.
+If the second question used all three blocks, answer no and consider the third question. For a repeat in block $i$ choose a centre there different from all earlier centres. For a pure test of a fresh deletion use its own centre. For a trace missing at least two sites choose a fresh omitted centre if possible. In each case drop the earlier letters in $i$. This fixes the third answer and forces each earlier no involving $i$. With two letters dropped we retain $\delta_i-3$ and both other blocks. With one dropped we retain $\delta_i-2$ and the opening no on the other blocks, again totalling at least $S-3$.
 
 The exception is a trace omitting exactly the two earlier centres. Centre the star at the second, drop the first letter and so force the first and third answers to be no. Require the second no on the other blocks. This leaves $(\delta_i-2)+(\delta_j+\delta_k-1)$.
 
@@ -69,7 +62,6 @@ With two stars, if the opening used both, remove one corner for each earlier no.
 
 The same count works for any $r\ge2$ blocks of size at least three if the first $r$ questions along the negative branch all name fresh deletions in every block. Answer no $r-1$ times, centre the stars at the last deletions and answer yes. Each earlier no removes one point. Total weight $(r-1)2^{-r}<1/2$ leaves depth $\sum_i(\delta_i-1)$, giving $\sum_i\delta_i$ in all.
 
-\smallskip\noindent\emph{Why missing corners matter.}
-Three independent two-by-two grids each missing a corner cost two apiece but only five together. Call the surviving points $a=(0,1)$, $b=(1,0)$ and $c=(1,1)$, and the unknown points $x,y,z$. Ask whether $x,y\in\{a,c\}$. A yes leaves two binary choices and one three-way choice, costing four more questions.
+Additivity can fail once corners are missing. Three independent two-by-two grids, each missing one corner, cost two questions apiece but only five together. Call the surviving points $a=(0,1)$, $b=(1,0)$ and $c=(1,1)$, and the unknown points $x,y,z$. Ask whether $x,y\in\{a,c\}$. A yes leaves two binary choices and one three-way choice, costing four more questions.
 
 On no, $x=b$ or $y=b$. Ask whether $x\in\{b,c\}$ and $z\in\{a,c\}$. On yes, learn $z$ in one question. The four pairs $ba,bb,bc,cb$ cost two more. Test $y=b$, then $x=b$ on yes or $y=a$ on no. On no to the second joint question ask $x=a$. If so, $y=b$ and only $z$ remains. Otherwise $z=b$ and the same four pairs remain. Four binary answers cannot distinguish $27$ possibilities. For Conjecture~\ref{conj:direct} it matters how the corners came to be missing.

@@ -1,10 +1,10 @@
 % !TeX root = A_short_mereological_note.tex
 \section{Knowing where a part is and exhibiting it}\label{sec:exhibition}
-I name two proper regions covering $X$. I get one answer, yes if both are occupied and no otherwise. A yes \emph{exhibits} both occupants. Suppose I know the blocks $abc$ and $def$ and may allow one shared site per cover. Can I tell whether $abde$ is occupied?
+I name two proper regions covering $X$. The answer is yes if both are occupied and no otherwise. A yes \emph{exhibits} both occupants. With the two known blocks $abc$ and $def$, allowing one shared site per cover lets me locate a part that I cannot exhibit.
 
 \plate[.83]{two-copies}{Each edge is an atom. Dots mark a part, rings its least partner. A ring around a dot marks a shared site.}{fig:copies}
 
-In Figure~\ref{fig:copies} I get yes for $ab$ with $bcdef$ and for $de$ with $abcef$. So the parts at $ab$ and $de$ fuse to fill $abde$. Yet I cannot exhibit their fusion. To reach $c$ and $f$ its partner must take the atoms at $bc$ and $ef$, sharing both $b$ and $e$. Compare Bittner and Smith on a sum of cells without a cell of its own~\cite[\S3.5]{bittner}.
+In Figure~\ref{fig:copies} I get yes for $ab$ with $bcdef$ and for $de$ with $abcef$. The parts at $ab$ and $de$ therefore fuse to fill $abde$. No permitted cover exhibits that fusion. To reach $c$ and $f$ its partner must take the atoms at $bc$ and $ef$, sharing both $b$ and $e$. Compare Bittner and Smith on a sum of cells without a cell of its own~\cite[\S3.5]{bittner}.
 
 \begingroup\interlinepenalty=10000
 The least partner is $p^*$ since $p\vee q=1$ iff $p^*\le q$. With atom locations as edges, $|E(p)\cap E(p^*)|$ is Robertson and Seymour's connectivity function~\cite[\S3]{robertson}. Its maximum is Max Cut on the dual hypergraph, with atoms as vertices and one edge per site, counting repetitions~\cite[\S1]{maxcut}.\par\endgroup

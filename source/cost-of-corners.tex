@@ -1,6 +1,6 @@
 % !TeX root = Finite_reconstruction.tex
 \section{What it costs to rule out a corner}\label{sec:corner-cost}
-How soon can the three missing corners arise if we start with only the cuts?
+To assess the saving from the three missing corners, we must count the questions needed to exclude them, starting with the cut record alone.
 
 Group the blocks as desired. Let $C_i$ list the possible inventories of group $i$, initially independent. We seek a transcript leaving precisely $\prod_i A_i$ possible, for nonempty $A_i\subseteq C_i$. A local transcript leaving exactly $A_i$ is a \emph{certificate}. Write $p_i,q_i$ for its numbers of positive and negative answers.
 
@@ -23,12 +23,10 @@ Four questions are necessary. In each pair positives alone leave a rectangle, wh
 
 \input{simple-certificate}
 
-\smallskip\noindent\emph{Several early negatives.}
 Suppose two blocks of sizes $n,m\ge4$ each contribute three distinct deletions to the first three questions along the negative branch. Centre a star at a fourth site in each. Strike out the three pairs of earlier letters. This forces all three negatives whatever the other traces. Since the holes occupy distinct rows and columns the stars still add at least $(d_n-1)+(d_m-1)-1$ to the cost elsewhere. The three opening questions cover the entire loss.
 
 For $r\ge5$ blocks of sizes at least four, suppose each of the first $r$ questions on that branch uses every block. Even with repeated traces these questions force the full separate cost. Choose star centres independently and uniformly. In a block of size $n$ a deletion is always positive at one centre and tests one letter at the others. Its mean weight in~$(*)$ is $(n+1)/(2n)\le5/8$. Any other active trace $U$ tests a letter at centres in $U$ and is negative elsewhere, of mean weight $|U|/(2n)$. A constantly negative trace excludes nothing. The expected total weight is at most $r(5/8)^r<1/2$. Some choice of centres therefore leaves depth $S-r$ after the $r$ negatives.
 
-\smallskip\noindent\emph{Known negative deletions.}
 Within a block of $n\ge4$ sites, $t\le n-2$ specified negative deletions leave depth exactly $d_n-t$. Ask them first in the optimal search. For the lower bound choose two centres outside the $t$ sites. Each star retains $d_n-t$ letters and they share just the inventory with those two deletion atoms. The two-star argument of passage~\ref{sec:three-block-proof} applies.
 
 For two blocks of sizes $n,m\ge4$ a known no at $B_a$ in the first leaves depth exactly $d_n-1+d_m$. Separate searches suffice. For the lower bound use Theorem~\ref{th:joint-pair} with first stars centred away from $a$ and their $B_a$ letter removed. A pure opening or a trace missing at least two sites still gives a constant answer on such a star or a full star in the other block.

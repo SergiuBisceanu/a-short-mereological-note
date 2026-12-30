@@ -1,6 +1,6 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Containment outside a site}
-With atoms $ab,bcd$, nothing fills $acd$. Yet $ab$ fits wholly outside $c$. What if we ask only whether \emph{some nonzero part} fits outside a given site~\cite[\S1]{angluin}? An atom suffices as a witness. If we could ask about containment in every region, the minimal yeses would locate all atoms.
+With atoms $ab,bcd$, nothing fills $acd$, although $ab$ fits wholly outside $c$. Replace exact occupation by the weaker test of whether \emph{some nonzero part} fits outside a given site~\cite[\S1]{angluin}. An atom suffices as a witness. If we could test containment in every region, the minimal positive regions would locate all atoms.
 
 With several blocks another block always supplies a witness. On one block of at most three sites the recovery criterion agrees with that for deletions in passage~\ref{sec:small}. On a block of $n\ge4$ sites, write $N$ for the sites answering no. Every atom reaches all of $N$. A consistent record determines the inventory in just two cases.
 
@@ -11,14 +11,14 @@ With several blocks another block always supplies a witness. On one block of at 
 
 With only noes and at least two unasked sites, use two as private sites and share the rest, or take the simple. With a yes and at least three sites outside nonempty $N$, adjoin $N$ to both classes of any bipartition of its complement. If $N$ is empty and a site is unasked, share that site and partition the rest. Finally, all yeses preclude a site common to all atoms. On four sites this is impossible, since two atoms must meet and three must share the only site left after their private sites are counted. Whenever all yeses are possible, interchanging a private site and a shared one changes the inventory and preserves the answers.
 
-\section{What one shared site buys}
+\section{Recovery with one shared site}
 Allow two proper regions covering $X$ to share at most $k$ sites. We get a single yes if both are occupied, a no otherwise. A yes \emph{exhibits} both parts.
 
 \plate[.82]{two-copies}{Each edge is an atom. Dots mark a part, rings its least partner. In the last picture the partner needs $bc$ and $ef$, sharing both $b$ and $e$.}{fig:copies}
 
 Suppose the blocks are $abc$ and $def$. Try $ab$ with $bcdef$. A yes means the two atoms in the first block meet at $b$. Try $a$ and $c$ in turn as meeting sites. Three noes give the simple. Repeat on the second block. These six questions distinguish all sixteen inventories with one shared site per question. The first two drawings in Figure~\ref{fig:copies} locate the fusion at $abde$. Exhibiting it takes two shared sites at once. Compare Bittner and Smith on a sum of cells without a cell of its own~\cite[\S3.5]{bittner}.
 
-Why must the partner reach so far? The least partner of $p$ is its material complement, since
+The material complement of $p$ sets a lower bound on the reach of every partner. It is the least partner, since
 \[
   E(p)\cup E(r)=X\quad\Longleftrightarrow\quad p\vee r=1
   \quad\Longleftrightarrow\quad p^*\le r .

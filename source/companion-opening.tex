@@ -1,10 +1,10 @@
 % !TeX root = Finite_reconstruction.tex
 \section{Sites, cuts, and the first reconstruction}\label{sec:companion-opening}
-I mark three sites $a,b,c$. Can I draw a line leaving a part on either side, each filling its own side exactly? In both drawings every such cut fails. Yet if I ask just whether a part fills $ab=\{a,b\}$, I get different answers.
+I mark three sites $a,b,c$. In neither drawing can I divide the sites into two nonempty regions with a part filling each region exactly. Yet the drawings give different answers as soon as I ask about one side alone. A part fills $ab=\{a,b\}$ only in the drawing on the right.
 
 \plate[.78]{exact-locations}{Each row locates one atom. Join two sites if a row contains both. The box encloses $ab$. On the right $P$ fills it and $T$ crosses its boundary.}{fig:wholes}
 
-Suppose I lose the drawing and keep the answers to the cuts. Can I recover the rows? On three sites two more questions suffice. On five, even if I know that two regions are occupied, I may still wonder whether their occupants have a common part. And once I have recovered every row, what happens if I can distinguish two places at $a$?
+If I lose the drawing and keep only the answers to the cuts, two further questions recover the rows on three sites. On five sites, knowing that two regions are occupied can leave it undecided whether their occupants share a part. Even a complete list of rows leaves room for further division when I distinguish several places at a single site.
 
 Fix a finite nonempty set $X$ of named sites. Write $p\atsite x$ when $p$ is present at $x$. Its \emph{exact location} is $E(p)=\{x:p\atsite x\}$. A region $U\subseteq X$ is \emph{occupied} if $E(p)=U$ for some $p$. I take the parts to form a finite Boolean algebra with distinct locations and
 \[
@@ -12,7 +12,7 @@ Fix a finite nonempty set $X$ of named sites. Write $p\atsite x$ when $p$ is pre
 \]
 Here $1$ is the whole, $p\vee q$ the fusion and $p^*$ the material complement of $p$. Inclusion of locations recovers parthood. If $E(p)\subseteq E(q)$ then $E(p\vee q)=E(q)$, so $p\le q$. The converse follows by union.
 
-List just the atoms, the minimal nonzero parts. Their locations cover $X$. Each atom has a \emph{private site}, one it alone reaches, since removing it changes the location of the whole. Conversely any cover in which each member has a private site gives such an inventory. Distinct selections have distinct unions~\cite[\S2]{hearne}. We count inventories up to renaming the atoms, keeping the sites fixed.
+It suffices to list the atoms, the minimal nonzero parts. Their locations cover $X$. Each atom has a \emph{private site}, one it alone reaches, since removing it changes the location of the whole. Conversely any cover in which each member has a private site gives such an inventory. Distinct selections have distinct unions~\cite[\S2]{hearne}. We count inventories up to renaming the atoms, keeping the sites fixed.
 
 A cut $U\mid X\setminus U$ succeeds if both sides are occupied. Their occupants must together take every atom, so none can cross. Conversely if none crosses, fuse the atoms on each side. Join two sites when an atom reaches both. The successful sides are just the unions of connected components~\cite[Prop.~3.5]{jarvinen}. These components, the \emph{cut blocks}, are therefore the minimal nonempty successful sides.
 
